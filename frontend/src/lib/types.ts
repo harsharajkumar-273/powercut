@@ -416,6 +416,8 @@ export interface AgentFile {
   wall_s?: number
   exit_code?: number
   routing_note?: string
+  /** Backend model ids the gateway reported per message, with message counts. */
+  models_observed?: Record<string, { messages: number; input_tokens: number; output_tokens: number }>
   prompt_sha256?: string
   text_sha256?: string
   reply_chars?: number

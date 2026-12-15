@@ -85,7 +85,15 @@ function VerificationCard({ label, arm, runId }: { label: string; arm: Verificat
   )
 }
 
-function AgentTelemetry({ agent, candidate }: { agent: AgentFile | null; candidate: RepairCandidate }) {
+function AgentTelemetry({
+  agent,
+  candidate,
+  served,
+}: {
+  agent: AgentFile | null
+  candidate: RepairCandidate
+  served?: Record<string, { messages: number; input_tokens: number; output_tokens: number }>
+}) {
   const model = agent?.model_reported ?? candidate.agent.model_reported
   const input = agent?.input_tokens ?? candidate.agent.input_tokens
   const output = agent?.output_tokens ?? candidate.agent.output_tokens
@@ -125,6 +133,16 @@ function AgentTelemetry({ agent, candidate }: { agent: AgentFile | null; candida
         {agent?.cache_read_tokens !== undefined ? (
           <InfoRow label="Cache read" mono>
             {tokens(agent.cache_read_tokens)}
+          </InfoRow>
+        ) : null}
+        {served && Object.keys(served).length > 0 ? (
+          <InfoRow label="Served models">
+            <span className="font-mono text-[11px]">
+              {Object.entries(served)
+                .sort((a, b) => b[1].messages - a[1].messages)
+                .map(([name, row]) => `${name} ×${row.messages}`)
+                .join(' · ')}
+            </span>
           </InfoRow>
         ) : null}
         {agent?.routing_note ? (
@@ -192,6 +210,13 @@ export function Repair({
   const repair = detail.repair
   const candidate = repair?.candidates.find((entry) => entry.iteration === selected) ?? null
   const agentFile = agent.data ? (JSON.parse(agent.data.text) as AgentFile) : null
+  // The API recomputes the served-model split from the recorded event stream, so
+  // iterations captured before the field existed still show which model ran.
+  const served =
+    (agent.data?.derived?.models_observed as Record<
+      string,
+      { messages: number; input_tokens: number; output_tokens: number }
+    >) ?? agentFile?.models_observed
   const verificationFile = verification.data ? (JSON.parse(verification.data.text) as VerificationFile) : null
 
   if (!repair) {
@@ -321,7 +346,7 @@ export function Repair({
 
               <div className="mt-4 border-t border-line pt-3">
                 <p className="label mb-2">Agent telemetry (as recorded)</p>
-                <AgentTelemetry agent={agentFile} candidate={candidate} />
+                <AgentTelemetry agent={agentFile} candidate={candidate} served={served} />
               </div>
             </Panel>
           ) : (

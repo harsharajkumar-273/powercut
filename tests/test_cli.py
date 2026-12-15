@@ -108,3 +108,42 @@ def test_prune_never_deletes_runs_with_repair_records(tmp_path, monkeypatch):
 
     assert repaired.exists()
     assert (repaired / "repair").is_dir()
+
+
+def _event(model, tokens=1, messages=1):
+    lines = []
+    for _ in range(messages):
+        lines.append(json.dumps({
+            "type": "assistant",
+            "message": {"model": model, "usage": {"input_tokens": tokens,
+                                                  "output_tokens": 1},
+                        "content": [{"type": "text", "text": "ok"}]},
+        }))
+    return "\n".join(lines)
+
+
+def test_routes_reports_the_models_the_gateway_named(tmp_path, capsys):
+    repair = tmp_path / ".powercut/runs/run-1/repair/iteration-1"
+    repair.mkdir(parents=True)
+    (repair / "agent-events.jsonl").write_text(_event("glm-5p3", messages=2))
+    dev = tmp_path / "docs/nexus-development/task"
+    dev.mkdir(parents=True)
+    (dev / "agent-events.jsonl").write_text(_event("deepseek-v4p1-flash-1017-ultrafast"))
+
+    from powercut.agents import routing
+
+    result = routing.report(tmp_path)
+    assert result["calls_scanned"] == 2
+    assert result["messages"] == 3
+    assert list(result["models"]) == ["glm-5p3", "deepseek-v4p1-flash-1017-ultrafast"]
+    assert result["models"]["glm-5p3"]["messages"] == 2
+    assert result["messages_by_use"]["repair"] == {"glm-5p3": 2}
+    assert "glm-5p3" in routing.table(result)
+
+
+def test_routes_handles_an_empty_repository(tmp_path):
+    from powercut.agents import routing
+
+    result = routing.report(tmp_path)
+    assert result["models"] == {}
+    assert "no recorded Nexus event streams" in routing.table(result)

@@ -96,9 +96,24 @@ def run_file(run_id: str, path: str) -> dict:
     if not str(target).startswith(str(directory.resolve())) or not target.is_file():
         raise HTTPException(status_code=404, detail="no such artifact")
     try:
-        return {"path": path, "text": target.read_text(encoding="utf-8")[:200_000]}
+        payload = {"path": path, "text": target.read_text(encoding="utf-8")[:200_000]}
     except UnicodeDecodeError:
-        return {"path": path, "text": f"<binary {target.stat().st_size} bytes>"}
+        payload = {"path": path, "text": f"<binary {target.stat().st_size} bytes>"}
+    # A repair call's agent.json predates `models_observed`, but its event stream is
+    # on disk beside it, so the served-model breakdown is recomputed here instead of
+    # only existing for runs recorded after that field was added. Clearly derived:
+    # the artifact text itself is never rewritten.
+    if target.name == "agent.json":
+        events = target.with_name("agent-events.jsonl")
+        if events.is_file():
+            from ..agents.nexus import _collect
+
+            _, telemetry = _collect(events.read_text(encoding="utf-8", errors="replace"))
+            payload["derived"] = {
+                "models_observed": telemetry.get("models_observed") or {},
+                "routing_note": "recomputed from agent-events.jsonl",
+            }
+    return payload
 
 
 @app.get("/api/benchmarks")

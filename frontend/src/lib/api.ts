@@ -118,7 +118,7 @@ export function subscribe(jobId: string, onEvent: (event: ScanEvent) => void): (
 
 /** Read one artifact file of a run (e.g. `target/store.py`, `repair/iteration-1/store.patch`). */
 export function useFile(runId: string | null, path: string | null) {
-  return useApi<{ path: string; text: string }>(
+  return useApi<{ path: string; text: string; derived?: Record<string, unknown> }>(
     runId && path ? `file:${runId}:${path}` : null,
     () => api.file(runId as string, path as string),
   )

@@ -68,6 +68,7 @@ raw event stream (`agent-events.jsonl`). Fields that come from the harness:
 | Field | Source in the stream | Note |
 | --- | --- | --- |
 | `model_reported` | `system/init.model` | the alias the harness reports; `auto` |
+| `models_observed` | `assistant.message.model` | the backend model id the gateway stamps on each message, counted per model with its message input/output tokens |
 | `tools`, `mcp_servers` | `system/init` | proves the tool set actually granted |
 | `steps` | `assistant.tool_use` blocks | empty in `oneshot` mode |
 | `turns` | `result.num_turns` | |
@@ -80,15 +81,25 @@ raw event stream (`agent-events.jsonl`). Fields that come from the harness:
 
 Added by Powercut: `agent` (`Claude Code`), `mode`, `requested_model` (`auto`),
 `gateway` (the inference host Nexus reported), `nexus_cli` (CLI version),
-`prompt_sha256`, `text_sha256`, `reply_chars`, and a `routing_note` stating that
-Nexus Auto chose the backend model and that only the reported alias and usage are
-observable here. The raw stream is passed through a redactor that removes
-`fw_…`/`sk-…` tokens and `authorization`/`bearer`/`api_key` patterns before it is
-written.
+`prompt_sha256`, `text_sha256`, `reply_chars`, and a `routing_note` describing what
+is and is not observable. The raw stream is passed through a redactor that removes
+`fw_…`/`sk-…` tokens, `authorization`/`bearer`/`api_key` patterns and absolute home
+paths before it is written.
+
+### Routing: observed, never inferred
+
+`auto` is the only alias this account can request. `nexus model list --json`
+returns `count: 1`, and asking for a specific id fails with "Model … isn't in this
+account's model list", so a *requested*-model comparison is impossible here. The
+served model is still observable: `assistant.message.model` names the backend on
+every message. `models_observed` aggregates that, and `scripts/routing_report.py`
+replays every saved stream to print it (see the README for the current split across
+81 calls and three models).
 
 What is deliberately not recorded: claims about why a backend model was chosen.
-Powercut reports the alias and the usage and stops there. A reported alias is not
-an attestation of the serving model.
+Powercut reports which model served each message, and the tokens and cost attached
+to it, then stops. Cost is reported by the harness per requested alias, so a
+multi-model call is apportioned by message share and marked apportioned.
 
 ## Where the agent sits in the pipeline
 

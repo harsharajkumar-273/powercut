@@ -244,6 +244,18 @@ def cmd_report(args) -> int:
     return _exit_code(view["status"])
 
 
+def cmd_routes(args) -> int:
+    """Report which Fireworks models served the recorded Nexus calls."""
+    from .agents import routing
+
+    result = routing.report(Path(".").resolve())
+    if args.json:
+        print(json.dumps(result, indent=1))
+        return 0 if result["models"] else 1
+    print(routing.table(result))
+    return 0 if result["models"] else 1
+
+
 def cmd_runs(args) -> int:
     if args.prune is not None:
         summary = artifacts.prune(args.prune)
@@ -397,6 +409,10 @@ def build_parser() -> argparse.ArgumentParser:
                       help="include the campaigns recorded inside benchmarks")
     runs.add_argument("--json", action="store_true")
     runs.set_defaults(func=cmd_runs)
+
+    routes = sub.add_parser("routes", help="which Fireworks models served the agent")
+    routes.add_argument("--json", action="store_true")
+    routes.set_defaults(func=cmd_routes)
 
     doctor = sub.add_parser("doctor", help="check the environment")
     doctor.set_defaults(func=cmd_doctor)

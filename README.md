@@ -301,6 +301,29 @@ reports: the model alias (`auto`), turns, input/output tokens, `total_cost_usd`,
 `duration_api_ms`, wall time, and a redacted event stream. Nexus Auto decides the
 backend model; Powercut never guesses why and never fabricates routing.
 
+### Which model actually ran
+
+`auto` is the only alias this account can request (`nexus model list` returns
+`count: 1`; asking the CLI for a specific id answers "isn't in this account's model
+list"), but the gateway names the backend model on every assistant message, so
+routing is *observable* even when it is not *selectable*. Powercut records those ids
+per message, and `scripts/routing_report.py` replays every saved event stream to
+report them -- no inference, no guessing:
+
+| served model | share of messages | calls | cost (apportioned) |
+| --- | --- | --- | --- |
+| `deepseek-v4p1-flash-1017-ultrafast` | 64.9% | 49 | $9.19 |
+| `glm-5p3` | 29.8% | 27 | $2.43 |
+| `deepseek-v4p1-flash-1214-ultrafast` | 5.2% | 7 | $0.33 |
+
+81 recorded calls, 128 turns, $11.95 total, one task served by three different
+models. Cost is apportioned by message share and marked as such, because the
+harness reports cost per requested alias rather than per served model. Nothing here
+explains *why* Auto chose a model.
+
+Which parts of this repository the agent wrote, with the prompts and diffs, is in
+[docs/nexus-development.md](docs/nexus-development.md).
+
 In the default `oneshot` mode the agent is invoked with **all tools disabled**, so
 it can only return text. That is what makes "the repair agent cannot weaken the
 verifier" an enforced property: it cannot read the contracts, edit the oracle, or
