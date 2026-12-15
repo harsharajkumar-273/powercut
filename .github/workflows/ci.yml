@@ -24,6 +24,10 @@ jobs:
   engine:
     name: engine (real crashes)
     runs-on: ubuntu-latest
+    env:
+      # This job means native Linux ptrace. Unpinned, `auto` would pick the container
+      # on a runner that has Docker, and docker-mode artifacts are owned by root.
+      POWERCUT_SANDBOX: local
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

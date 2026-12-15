@@ -90,6 +90,10 @@ class Sandbox:
     """Runs one campaign. Streams engine events as JSON lines."""
 
     def __init__(self, mode: str = "auto", rebuild: bool = False):
+        # `POWERCUT_SANDBOX` lets CI pin the path it means to exercise. On a machine
+        # with Docker installed, `auto` selects the container even when the job is
+        # called "engine (real crashes)" and intends native ptrace.
+        mode = os.environ.get("POWERCUT_SANDBOX", mode) or mode
         if mode == "auto":
             docker_ok, detail = docker_available()
             if docker_ok:
@@ -99,7 +103,7 @@ class Sandbox:
                 if not local_ok:
                     raise SandboxError(
                         f"no usable sandbox: {detail}; {local_detail}. "
-                        "Start Docker Desktop, or run on Linux with --local.")
+                        "Start Docker Desktop, or run on Linux with --sandbox local.")
                 mode, self.detail = "local", f"local Linux ({local_detail})"
         elif mode == "docker":
             ok, detail = docker_available()
@@ -183,5 +187,11 @@ class Sandbox:
         report = json.loads(report_path.read_text(encoding="utf-8"))
         report["sandbox"] = self.describe()
         report["wall_s"] = round(time.perf_counter() - started, 3)
-        report_path.write_text(json.dumps(report, indent=1), encoding="utf-8")
+        # In docker mode the engine writes this file as root inside the container, so
+        # rewriting it in place fails for the invoking user (EACCES) even though the
+        # directory is ours. Write a sibling and rename over it: the rename only needs
+        # write permission on the directory, and the result is owned by the caller.
+        scratch = report_path.with_name(report_path.name + ".annotated")
+        scratch.write_text(json.dumps(report, indent=1), encoding="utf-8")
+        os.replace(scratch, report_path)
         return report

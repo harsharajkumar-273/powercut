@@ -128,3 +128,27 @@ db.close()
         with patch.dict(os.environ, POWERCUT_TEST_SECRET="fake"):
             result = self.run_code("import os; assert 'POWERCUT_TEST_SECRET' not in os.environ")
         self.assertEqual(result["status"], "complete", result)
+
+
+import pytest
+
+
+def test_sandbox_env_var_pins_the_mode(monkeypatch):
+    """CI pins the sandbox: on a Docker-capable runner, `auto` is not "real ptrace"."""
+    from powercut.sandbox import Sandbox, SandboxError, local_available
+
+    monkeypatch.setenv("POWERCUT_SANDBOX", "local")
+    ok, detail = local_available()
+    if not ok:
+        with pytest.raises(SandboxError):
+            Sandbox()
+        return
+    assert Sandbox().mode == "local", detail
+
+
+def test_unknown_sandbox_env_is_rejected(monkeypatch):
+    from powercut.sandbox import Sandbox, SandboxError
+
+    monkeypatch.setenv("POWERCUT_SANDBOX", "kubernetes")
+    with pytest.raises(SandboxError):
+        Sandbox()
