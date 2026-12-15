@@ -100,3 +100,13 @@ def test_summary_ranks_failure_above_everything():
     assert summarize([{"point_id": "a", "status": "pass"}])["status"] == "pass"
     # No tested boundary is not a pass.
     assert summarize([])["status"] == "inconclusive"
+
+
+def test_summary_counts_boundaries_only():
+    points = [{"point_id": "a", "status": "pass"}, {"point_id": "b", "status": "pass"}]
+    summary = summarize(points, ["pass", "fail"])
+    # the coverage check failed, so the campaign is not a pass ...
+    assert summary["status"] == "fail"
+    # ... but the boundary counts still describe the matrix exactly.
+    assert summary["counts"] == {"pass": 2, "fail": 0, "unsupported": 0, "inconclusive": 0}
+    assert summary["checks"] == {"pass": 1, "fail": 1, "unsupported": 0, "inconclusive": 0}

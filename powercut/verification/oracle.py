@@ -95,25 +95,31 @@ def evaluate(
     }
 
 
-def summarize(points: list[dict[str, Any]], extra: list[str] = ()) -> dict[str, Any]:
-    """Aggregate point statuses. ``fail`` outranks ``unsupported`` outranks
-    ``inconclusive``; a campaign is only ``pass`` when every tested boundary
-    passed and at least one boundary was actually tested."""
-    statuses = [point["status"] for point in points] + list(extra)
-    counts = {key: statuses.count(key) for key in ("pass", "fail", "unsupported", "inconclusive")}
-    if counts["fail"]:
-        status = FAIL
-    elif counts["unsupported"]:
-        status = "unsupported"
-    elif counts["inconclusive"]:
-        status = "inconclusive"
-    elif counts["pass"]:
-        status = PASS
+def summarize(points: list[dict[str, Any]], checks: list[str] = ()) -> dict[str, Any]:
+    """Aggregate a campaign.
+
+    ``counts`` covers tested boundaries only, so it always matches the crash
+    matrix a user is looking at. ``checks`` reports the internal verdicts
+    (acknowledged durability, trace coverage) separately. The overall ``status``
+    considers both: a campaign cannot be a pass because its boundaries passed
+    while its coverage check failed.
+    """
+    boundary_statuses = [point["status"] for point in points]
+    statuses = boundary_statuses + list(checks)
+    counts = {key: boundary_statuses.count(key)
+              for key in ("pass", "fail", "unsupported", "inconclusive")}
+    check_counts = {key: list(checks).count(key)
+                    for key in ("pass", "fail", "unsupported", "inconclusive")}
+    failing = [key for key in ("fail", "unsupported", "inconclusive") if key in statuses]
+    if failing:
+        status = failing[0]
     else:
-        status = "inconclusive"
+        # Every boundary and every check passed, and something was actually tested.
+        status = PASS if points else "inconclusive"
     return {
         "status": status,
         "counts": counts,
+        "checks": check_counts,
         "tested": len(points),
         "failures": [p["point_id"] for p in points if p["status"] == FAIL],
     }

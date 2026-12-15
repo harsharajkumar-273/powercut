@@ -134,7 +134,10 @@ What the counterexample buys is evidence and enforcement, not capability.
 4. A module that wrote next to `__file__` fell outside the traced directory and
    was reported unsupported. Fixed by placing the module inside the application
    directory, so its own directory is in scope.
-5. An earlier revision left dead modules (`powercut/engine.py`, `tracer.py`,
+5. `summary.counts` mixed boundary verdicts with internal check verdicts, so the
+   count line disagreed with the crash matrix. Boundary counts and check counts are
+   now separate fields; the campaign status still considers both.
+6. An earlier revision left dead modules (`powercut/engine.py`, `tracer.py`,
    `worker.py`, `nexus.py`, `contracts.py`, `benchmark.py`) beside the packages
    that replaced them. Removed; nothing imported them.
 

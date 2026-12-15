@@ -368,10 +368,10 @@ def finalize(report: dict) -> dict:
     if "summary" not in report:
         from ..verification.oracle import summarize
 
-        extra = [report["checks"].get("acknowledged", {}).get("status", "inconclusive"),
-                 report["checks"].get("coverage", {}).get("status", "inconclusive")]
+        verdicts = [report["checks"].get("acknowledged", {}).get("status", "inconclusive"),
+                    report["checks"].get("coverage", {}).get("status", "inconclusive")]
         report["summary"] = summarize(report["points"],
-                                      [status for status in extra if status])
+                                      [status for status in verdicts if status])
     report["summary"].setdefault("counts", {})
     return report
 

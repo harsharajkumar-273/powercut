@@ -70,6 +70,17 @@ def timeline(trace: list[dict], limit: int = 40) -> str:
     return "\n".join(rows)
 
 
+def _boundary_counts(points: list[dict]) -> str:
+    """Count the boundaries only. Internal checks are listed separately, so this
+    line always agrees with the crash matrix below it."""
+    order = ("pass", "fail", "unsupported", "inconclusive")
+    tally = {key: sum(p.get("status") == key for p in points) for key in order}
+    if not points:
+        return paint("none tested", "yellow")
+    parts = [f"{tally[key]} {key}" for key in order if tally[key]]
+    return " · ".join(parts) + paint(f"   ({len(points)} tested)", "grey")
+
+
 def crash_matrix(points: list[dict]) -> str:
     glyph = {"pass": ("·", "green"), "fail": ("✗", "red"),
              "unsupported": ("?", "yellow"), "inconclusive": ("~", "yellow")}
@@ -94,10 +105,7 @@ def verdict_block(run_dir_name: str, report: dict) -> str:
                      f"sha256 {str(target.get('source_sha256'))[:12]}"),
         kv("scenario", f"{scenario.get('name')} · {len(scenario.get('initial') or {})} committed "
                        f"records → {len(scenario.get('operation', {}).get('payload') or {})}"),
-        kv("boundaries", f"{counts.get('pass', 0)} passed · "
-                         f"{counts.get('fail', 0)} failed · "
-                         f"{counts.get('unsupported', 0)} unsupported · "
-                         f"{counts.get('inconclusive', 0)} inconclusive"),
+        kv("boundaries", _boundary_counts(report.get("points") or [])),
         kv("matrix", crash_matrix(report.get("points") or [])),
     ]
     functional = checks.get("functional") or {}
