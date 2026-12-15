@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 
 export const VIEWS = [
+  'story',
   'overview',
   'run',
   'timeline',
@@ -13,6 +14,7 @@ export const VIEWS = [
 export type ViewId = (typeof VIEWS)[number]
 
 export const VIEW_LABELS: Record<ViewId, string> = {
+  story: 'The story',
   overview: 'Overview',
   run: 'Run detail',
   timeline: 'Timeline',
@@ -23,6 +25,7 @@ export const VIEW_LABELS: Record<ViewId, string> = {
 }
 
 export const VIEW_HINTS: Record<ViewId, string> = {
+  story: 'Pass → crash → loss → repair → verified',
   overview: 'All recorded campaigns',
   run: 'Verdict, checks, timing',
   timeline: 'Persistence operations in order',
@@ -44,7 +47,7 @@ function isView(value: string): value is ViewId {
 export function parseRoute(hash: string): Route {
   const clean = hash.replace(/^#\/?/, '')
   const [path, query = ''] = clean.split('?')
-  const view = isView(path) && path ? path : 'overview'
+  const view = isView(path) && path ? path : 'story'
   const params = new URLSearchParams(query)
   return { view, runId: params.get('run') }
 }

@@ -79,7 +79,8 @@ credentials and absolute home paths and fails if either survives the scan
 | path | what it proves |
 | --- | --- |
 | `runs/order_desk-orders/` | the demo's claim, literally: a small application whose own six tests pass, whose persistence layer loses two committed orders when one save is interrupted. |
-| `runs/unsafe_json-orders/` | the same defect reduced to a minimal module, plus the agent's `repair/` with per-iteration prompts, patches, telemetry and independent verification. |
+| `runs/unsafe_json-orders/` | the same defect reduced to a minimal module, plus the agent's `repair/` with per-iteration prompts, patches, telemetry and independent verification — this copy is the run that needed **one** iteration. |
+| `runs/unsafe_json-orders-repair-2-iterations/` | the same repair on a fresh run, where the first candidate failed verification and the second passed: **two** iterations. Both are published so the variance is visible; the README quotes this one. |
 | `runs/atomic_json-orders/` | the same test on a staging-file-plus-rename writer: five boundaries, no loss. |
 | `runs/sqlite-orders/` | a transaction-based control: twenty-three boundaries, no loss. |
 | `runs/tinydb-shrink/` | a genuine upstream defect in TinyDB 4.8.2 `JSONStorage`: a shorter replacement leaves a complete new JSON object followed by the stale tail, so the store becomes unreadable. |
@@ -132,6 +133,18 @@ def main() -> int:
             with_repair = [r for r in found if (r / "repair" / "summary.json").exists()]
             found = with_repair or found
         bundle["runs"].append(_copy_run(found[0], name))
+
+    # The README's repair transcript is the two-iteration run; the rule above picks
+    # the newest repaired run, which is a one-iteration retry. Publish both, by id, so
+    # the transcript quoted in the README is reproducible from this bundle and the
+    # run-to-run variance is visible rather than smoothed over.
+    for name, run_id in (("unsafe_json-orders-repair-2-iterations",
+                          "20261215T054935-unsafe-json-orders-abb12d"),):
+        run = RUNS / run_id
+        if (run / "report.json").exists():
+            bundle["runs"].append(_copy_run(run, name))
+        else:
+            print(f"  missing (by id): {run_id}")
 
     for bench in sorted((Path.cwd() / ".powercut").glob("bench-*"), reverse=True):
         results = bench / "results.json"

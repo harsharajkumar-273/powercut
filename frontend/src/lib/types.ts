@@ -12,6 +12,8 @@ export interface RunRow {
   created_at: string | null
   duration_s: number | null
   source_sha256: string
+  has_repair?: boolean
+  repair_verified?: boolean
 }
 
 export interface TargetEntry {

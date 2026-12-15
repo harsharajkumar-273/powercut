@@ -87,7 +87,13 @@ python -m powercut reproduce <run-id>           # replay a recorded campaign
 python -m powercut repair <run-id>              # agent patch + independent verification
 python -m powercut benchmark --tasks 5 --turns 2
 python -m powercut serve                        # dashboard on 127.0.0.1:8000
+python -m powercut routes                       # which Fireworks model served each call
 ```
+
+The dashboard opens on **The story**: one scroll from "a functional test passes" to
+"this is the boundary that loses data" to "the Nexus agent's patch, verified" — every
+figure read from the selected run's artifacts. The Timeline, Crash matrix, Repair
+workspace, Before/after and Benchmark views are where a technical reader drills in.
 
 A target is any Python module with:
 
@@ -221,8 +227,9 @@ model-dependent at all.
 ### Does AI-generated persistence code lose data?
 
 44 independent generations from one Nexus-routed harness (Claude Code, model alias
-`auto`, no tools), one per task from a fixed bank of realistic local-store features,
-each given only its feature request and a passing round-trip test:
+`auto`, no tools) across **16 tasks** from a fixed bank of realistic local-store
+features, 2 to 6 samples per task, each generation given only its feature request
+and a passing round-trip test:
 
 | outcome | count |
 | --- | --- |
@@ -234,11 +241,18 @@ each given only its feature request and a passing round-trip test:
 
 Both unsafe generations made the same mistake: `open(path, "w")` on the live file.
 The other 38 wrote better code than the hypothesis assumed — usually a staging file
-plus `os.replace`. Incidence alone is the weakest way to state this, because the
-blast radius is not small: in an affected module **1 of 3 save boundaries was fatal
-and every committed record was lost**, so once the defect exists, an ordinary crash
-during any save destroys the whole store. 5% of modules × total loss per event is a
-different number from 5% of modules.
+plus `os.replace`. Note what the clustering means: the two defects came from **two
+distinct tasks** (`queue`, `autosave`), and both of those tasks also produced safe
+generations, so this is generation variance rather than a property of the task. The
+Wilson interval assumes independent samples and the samples are nested in tasks, so
+treat 1.4–16.5% as optimistic.
+
+Incidence alone is the weakest way to state this, because the blast radius is not
+small: in an affected module **1 of 3 save boundaries was fatal and every committed
+record was lost**. It is one specific window, not every save — the boundary is the
+`open(path, "w")` call that truncates the live file, and a crash at the completed
+`write` or at `close` on its own is harmless. 5% of modules × total loss in that
+window is a different number from 5% of modules.
 
 **I tested a confound and it did not hold.** A small snapshot can hide a defect,
 because one completed `write(2)` is atomic under a process-kill model. So the same
@@ -287,6 +301,15 @@ verified · repair accepted after 2 iteration(s) · $0.100 of inference
 
 Iteration 1 is shown because it genuinely failed verification: the candidate did
 not make its own boundaries deterministic. Nothing about that iteration is staged.
+The run is
+[`evidence/runs/unsafe_json-orders-repair-2-iterations/`](evidence/runs/unsafe_json-orders-repair-2-iterations/)
+(`repair/iteration-1` rejected, `repair/iteration-2` verified).
+
+A later, fresh run of the same command on the same failure needed **one**
+iteration and $0.041
+([`evidence/runs/unsafe_json-orders/`](evidence/runs/unsafe_json-orders/)). Both are
+published because the spread is the honest result: at this budget the loop is
+"one or two calls, $0.04–$0.10", not a fixed cost.
 
 The first patch above was authored by the agent, and it is worth reading what
 Powercut did and did not contribute: the model knew the temp-file pattern; it did

@@ -4,6 +4,7 @@ import { useRoute } from './lib/route'
 import { useTheme } from './lib/theme'
 import type { Health, RunDetail as RunDetailData, RunRow, TargetEntry } from './lib/types'
 import { Layout } from './components/Layout'
+import { Story } from './views/Story'
 import { Overview } from './views/Overview'
 import { RunDetail } from './views/RunDetail'
 import { Timeline } from './views/Timeline'
@@ -19,10 +20,17 @@ export default function App() {
 
   const health = useApi<Health>('/health', () => api.health())
   const targets = useApi<{ targets: TargetEntry[] }>('/targets', () => api.targets())
-  const runs = useApi<{ runs: RunRow[] }>('/runs?limit=40', () => api.runs(40))
+  const runs = useApi<{ runs: RunRow[] }>('/runs?limit=200', () => api.runs(200))
 
   const runRows = useMemo(() => runs.data?.runs ?? [], [runs.data])
-  const selectedRunId = route.runId ?? runRows[0]?.run_id ?? null
+  // The landing view is a narrative, so it opens on a run that tells one: the newest
+  // failing campaign with a repair, else the newest failing one, else whatever exists.
+  const landing = useMemo(() => {
+    const repaired = runRows.find((row) => row.has_repair && row.status === 'fail')
+    return (repaired ?? runRows.find((row) => row.status === 'fail') ?? runRows[0])?.run_id ?? null
+  }, [runRows])
+  const selectedRunId =
+    route.runId ?? (route.view === 'story' ? landing : runRows[0]?.run_id) ?? null
 
   const detail = useApi<RunDetailData>(
     selectedRunId ? `/runs/${selectedRunId}` : null,
@@ -36,6 +44,16 @@ export default function App() {
 
   const view = () => {
     switch (route.view) {
+      case 'story':
+        return (
+          <Story
+            detail={detail.data}
+            runId={selectedRunId}
+            runs={runRows}
+            loading={detail.loading}
+            error={detail.error}
+          />
+        )
       case 'overview':
         return (
           <Overview
@@ -76,6 +94,7 @@ export default function App() {
     <Layout
       route={route}
       runs={runRows}
+      activeRunId={selectedRunId}
       health={health.data}
       theme={theme}
       onToggleTheme={toggle}

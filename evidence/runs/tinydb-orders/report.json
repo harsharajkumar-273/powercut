@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "run_id": "20261215T172554-tinydb-orders-fb0809",
+ "run_id": "20261215T180037-tinydb-orders-fb0809",
  "target": {
   "name": "tinydb",
   "kind": "upstream-adapter",
@@ -68,7 +68,9 @@
   },
   "recovery_readonly": {
    "status": "pass",
-   "changed": []
+   "changed": [],
+   "basis": "2 file(s) present in the seed state",
+   "ignored": []
   },
   "functional": {
    "status": "pass",
@@ -90,7 +92,9 @@
   },
   "recovery_readonly_after_save": {
    "status": "pass",
-   "changed": []
+   "changed": [],
+   "basis": "2 file(s) present in the seed state",
+   "ignored": []
   },
   "coverage": {
    "status": "pass",
@@ -137,10 +141,10 @@
   }
  },
  "timing": {
-  "plain_save_s": 0.0844,
-  "traced_save_s": 0.1665,
-  "total_s": 7.483,
-  "overhead_ratio": 1.97
+  "plain_save_s": 0.1689,
+  "traced_save_s": 0.2908,
+  "total_s": 15.295,
+  "overhead_ratio": 1.72
  },
  "trace": [
   {
@@ -247,7 +251,7 @@
       "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAicGFja2VkIn19fQ==",
       "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
      },
-     "duration_s": 0.4887
+     "duration_s": 0.9023
     },
     {
      "status": "pass",
@@ -289,7 +293,7 @@
       "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAicGFja2VkIn19fQ==",
       "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
      },
-     "duration_s": 0.4936
+     "duration_s": 0.5991
     }
    ],
    "recovered": [
@@ -374,7 +378,7 @@
       "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAicGFja2VkIn19fQ==",
       "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
      },
-     "duration_s": 0.4991
+     "duration_s": 0.5681
     },
     {
      "status": "pass",
@@ -416,7 +420,7 @@
       "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAicGFja2VkIn19fQ==",
       "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
      },
-     "duration_s": 0.5124
+     "duration_s": 0.9308
     }
    ],
    "recovered": [
@@ -504,7 +508,7 @@
       "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAicGFja2VkIiwgIk9SRC0xMDMiOiAibmV3In19fQ==",
       "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
      },
-     "duration_s": 0.5053
+     "duration_s": 0.8312
     },
     {
      "status": "pass",
@@ -548,7 +552,7 @@
       "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAicGFja2VkIiwgIk9SRC0xMDMiOiAibmV3In19fQ==",
       "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
      },
-     "duration_s": 0.4737
+     "duration_s": 0.5453
     }
    ],
    "recovered": [
@@ -637,7 +641,7 @@
       "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAicGFja2VkIiwgIk9SRC0xMDMiOiAibmV3In19fQ==",
       "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
      },
-     "duration_s": 0.4828
+     "duration_s": 1.3342
     },
     {
      "status": "pass",
@@ -681,7 +685,7 @@
       "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAicGFja2VkIiwgIk9SRC0xMDMiOiAibmV3In19fQ==",
       "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
      },
-     "duration_s": 0.4978
+     "duration_s": 1.2678
     }
    ],
    "recovered": [
@@ -771,7 +775,7 @@
       "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAicGFja2VkIiwgIk9SRC0xMDMiOiAibmV3In19fQ==",
       "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
      },
-     "duration_s": 0.4998
+     "duration_s": 1.6785
     },
     {
      "status": "pass",
@@ -815,7 +819,7 @@
       "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAicGFja2VkIiwgIk9SRC0xMDMiOiAibmV3In19fQ==",
       "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
      },
-     "duration_s": 0.4941
+     "duration_s": 1.4436
     }
    ],
    "recovered": [
@@ -904,7 +908,7 @@
       "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAicGFja2VkIiwgIk9SRC0xMDMiOiAibmV3In19fQ==",
       "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
      },
-     "duration_s": 0.4984
+     "duration_s": 1.258
     },
     {
      "status": "pass",
@@ -948,7 +952,7 @@
       "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAicGFja2VkIiwgIk9SRC0xMDMiOiAibmV3In19fQ==",
       "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
      },
-     "duration_s": 0.5868
+     "duration_s": 1.1689
     }
    ],
    "recovered": [
@@ -980,6 +984,12 @@
  ],
  "status": "pass",
  "detail": null,
+ "observation": {
+  "mutating_boundaries": 0,
+  "points": 6,
+  "point_ids": [],
+  "detail": "recovery rewrote files that held committed data; those verdicts describe the state after recovery ran, not the raw crash image"
+ },
  "summary": {
   "status": "pass",
   "counts": {
@@ -1000,17 +1010,17 @@
  "sandbox": {
   "mode": "docker",
   "detail": "docker linux container (linux)",
-  "image": "powercut-engine:83eaedfb74b0",
-  "image_digest": "powercut-engine@sha256:2ab8745fb921715169266260fc85d170f58bea661c84bf963f37d0944745b9d5",
-  "engine_fingerprint": "83eaedfb74b0"
+  "image": "powercut-engine:394afb3de809",
+  "image_digest": "powercut-engine@sha256:02f1b14036d42a28d69cec05df042fd09d3bf441a97497bb7e64e4229f2b11ba",
+  "engine_fingerprint": "394afb3de809"
  },
- "wall_s": 7.859,
+ "wall_s": 16.037,
  "meta": {
-  "created_at": "2026-12-15T17:26:02+00:00",
+  "created_at": "2026-12-15T18:00:53+00:00",
   "command": "~/Downloads/fireworks/powercut/__main__.py suite",
   "scenario": "orders",
   "repeats": 2,
   "powercut_version": "0.1.0",
-  "reproduce": "powercut reproduce 20261215T172554-tinydb-orders-fb0809"
+  "reproduce": "powercut reproduce 20261215T180037-tinydb-orders-fb0809"
  }
 }

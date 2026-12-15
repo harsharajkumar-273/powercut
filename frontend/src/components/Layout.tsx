@@ -46,6 +46,7 @@ function NavItem({
 export function Layout({
   route,
   runs,
+  activeRunId,
   health,
   theme,
   onToggleTheme,
@@ -53,12 +54,13 @@ export function Layout({
 }: {
   route: Route
   runs: RunRow[]
+  activeRunId?: string | null
   health: Health | null
   theme: 'light' | 'dark'
   onToggleTheme: () => void
   children: React.ReactNode
 }) {
-  const selected = route.runId ?? runs[0]?.run_id ?? null
+  const selected = activeRunId ?? route.runId ?? runs[0]?.run_id ?? null
   const runViews: ViewId[] = ['run', 'timeline', 'matrix', 'repair', 'compare']
   const runDisabled = runs.length === 0
 
