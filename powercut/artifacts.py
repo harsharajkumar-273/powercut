@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import shutil
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -131,3 +132,28 @@ def verdict(run_dir: Path) -> dict:
 def reproduce_command(run_dir: Path, point_id: str | None = None) -> str:
     command = f"powercut reproduce {run_dir.name}"
     return f"{command} --point {point_id}" if point_id else command
+
+
+def _is_evidence(directory: Path) -> bool:
+    """Reproducible failures and accepted/rejected patches must outlive cleanup."""
+    report = read(directory, "report.json") or {}
+    failures = (report.get("summary") or {}).get("failures") or []
+    return bool(failures) or (directory / "repair").is_dir()
+
+
+def prune(keep: int) -> dict:
+    """Delete the oldest runs so at most `keep` ordinary runs remain.
+
+    Evidence runs are excluded from the count so pruning can never discard them,
+    even when `keep` is smaller than the number of evidence runs.
+    """
+    directories = sorted((d for d in root().iterdir() if d.is_dir()), reverse=True)
+    evidence = [d for d in directories if _is_evidence(d)]
+    ordinary = [d for d in directories if not _is_evidence(d)]
+    removed = ordinary[keep:]
+    for directory in removed:
+        shutil.rmtree(directory)
+    return {
+        "removed": [d.name for d in removed],
+        "kept_as_evidence": [d.name for d in evidence],
+    }

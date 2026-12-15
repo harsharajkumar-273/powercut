@@ -81,8 +81,15 @@ def main() -> int:
         encoding="utf-8")
     (out / "reply.md").write_text(nexus.redact(reply["text"]), encoding="utf-8")
 
-    changed = [line.split()[-1] for line in diff.splitlines() if line.strip().endswith("|")
-               or "|" in line and line.split()[0:1] and line.split()[0].isdigit()]
+    # `git diff --stat` is unreliable to parse (patch lines contain "|" too), so
+    # take the file list from porcelain output: tracked + untracked, no guessing.
+    changed = sorted({
+        line[3:].strip().split(" -> ")[-1]
+        for line in git("status", "--porcelain").splitlines()
+        if len(line) > 3 and not line[3:].strip().endswith("/")
+    } - {f"docs/nexus-development/{slug}/{n}"
+          for n in ("prompt.md", "changes.diff", "reply.md", "record.json",
+                    "verify.log", "agent-events.jsonl")})
     record = {
         "task": Path(args.task).name,
         "slug": slug,
@@ -90,8 +97,7 @@ def main() -> int:
         "tools": tools,
         "verify_command": args.verify,
         "verify_exit": verify.returncode,
-        "files_changed": sorted({line.split("|")[0].strip() for line in diff.splitlines()
-                                 if "|" in line and not line.startswith(" ")}) or changed,
+        "files_changed": changed,
         "telemetry": telemetry,
         "wall_s": round(time.perf_counter() - started, 1),
     }

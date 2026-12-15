@@ -245,6 +245,11 @@ def cmd_report(args) -> int:
 
 
 def cmd_runs(args) -> int:
+    if args.prune is not None:
+        summary = artifacts.prune(args.prune)
+        print(ui.paint("pruned", "bold")
+              + f" {len(summary['removed'])} run(s) to keep the newest {args.prune}"
+              + ui.paint(f" · {len(summary['kept_as_evidence'])} kept as evidence", "yellow"))
     rows = artifacts.index(args.limit, include_internal=args.all)
     if args.json:
         print(json.dumps(rows, indent=1))
@@ -385,6 +390,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     runs = sub.add_parser("runs", help="list recorded runs")
     runs.add_argument("--limit", type=int, default=20)
+    runs.add_argument("--prune", type=int, default=None, metavar="N",
+                      help="delete the oldest runs, keeping the newest N; runs with "
+                           "reproducible failures or repair records are never deleted")
     runs.add_argument("--all", action="store_true",
                       help="include the campaigns recorded inside benchmarks")
     runs.add_argument("--json", action="store_true")

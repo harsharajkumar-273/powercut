@@ -1,0 +1,5 @@
+$ .venv/bin/python -m pytest tests/test_cli.py -q
+exit 0
+
+.........                                                                [100%]
+

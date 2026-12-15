@@ -1,0 +1,87 @@
+{
+ "task": "prune.md",
+ "slug": "prune",
+ "started_at": "2026-12-15T17:39:51+00:00",
+ "tools": "Read,Write,Edit,Glob,Grep",
+ "verify_command": ".venv/bin/python -m pytest tests/test_cli.py -q",
+ "verify_exit": 0,
+ "files_changed": [
+  "powercut/artifacts.py",
+  "powercut/cli.py",
+  "tests/test_cli.py"
+ ],
+ "telemetry": {
+  "turns": 10,
+  "model_reported": "auto",
+  "tools": [
+   "Edit",
+   "Glob",
+   "Grep",
+   "Read",
+   "Write"
+  ],
+  "mcp_servers": [],
+  "cost_usd": 0.3829405,
+  "input_tokens": 50273,
+  "output_tokens": 3484,
+  "cache_read_tokens": 82181,
+  "duration_api_ms": 32628,
+  "model_usage": {
+   "auto": {
+    "inputTokens": 50885,
+    "outputTokens": 3497,
+    "cacheReadInputTokens": 82181,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.3829405,
+    "contextWindow": 200000,
+    "maxOutputTokens": 32000
+   }
+  },
+  "steps": [
+   {
+    "tool": "Read"
+   },
+   {
+    "tool": "Read"
+   },
+   {
+    "tool": "Read"
+   },
+   {
+    "tool": "Edit"
+   },
+   {
+    "tool": "Edit"
+   },
+   {
+    "tool": "Edit"
+   },
+   {
+    "tool": "Edit"
+   },
+   {
+    "tool": "Edit"
+   },
+   {
+    "tool": "Edit"
+   }
+  ],
+  "is_error": false,
+  "stop_reason": "end_turn",
+  "agent": "Claude Code",
+  "mode": "tools",
+  "requested_model": "auto",
+  "gateway": "api.fireworks.ai",
+  "nexus_cli": "0.12.8",
+  "wall_s": 32.21,
+  "exit_code": 0,
+  "routing_note": "Nexus Auto chose the backend model; only the reported alias and usage are observable here.",
+  "prompt_sha256": "8a70e4ba0d6ad56c05061d6b48668a1cd33ea933e9815c65648dec2249443678",
+  "text_sha256": "1115ef7df50ab5be5bcbd4a8195fe5f70e7c5d6ac635e0b8e737d06a98077adc",
+  "reply_chars": 1259,
+  "events_artifact": "agent-events.jsonl"
+ },
+ "wall_s": 33.4,
+ "files_changed_note": "Corrected after the run: the harness parsed `git diff --stat` incorrectly and recorded []. Values restored from `git status --porcelain` once scripts/nexus_dev.py was fixed; the agent's actual diff is in changes.diff."
+}
