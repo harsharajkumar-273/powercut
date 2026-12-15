@@ -73,7 +73,7 @@ python -m powercut doctor             # checks python, docker, fixtures, Nexus
 
 The engine needs Linux (ptrace + procfs). On macOS it runs inside a Docker
 container that gets one writable directory, no network and no Docker socket. On
-Linux, pass `--local` to skip the container.
+Linux, pass `--sandbox local` to skip the container.
 
 ## Quick start
 

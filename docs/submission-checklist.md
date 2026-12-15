@@ -98,6 +98,13 @@ Checked on 2026-12-15 against the working tree, locally, on macOS.
   `Dockerfile` and `requirements.txt`, and the digest is recorded per report.
 - [x] The engine-free test set passes locally; the tracer and end-to-end tests
   require Linux and are skipped elsewhere by design.
+- [x] **CI command list validated locally, in Linux, before the first push.** The
+  workflow had one real defect: `selfcheck --local` is not a flag (`--sandbox local`
+  is), so the engine job would have failed on its first step — caught by running the
+  job's commands by hand in a Linux container. Re-checked with the corrected flags:
+  62 tests, the example app's 6 tests, `selfcheck` 10/10, the control suite 18/18, the
+  three `verify` gates returning 1/0/1 as the workflow asserts, the Dockerfile
+  building, and the engine image detecting the unsafe writer inside `--network none`.
 - [ ] **CI has never run on a remote.** `.github/workflows/ci.yml` defines unit,
   engine (tracer tests, self-check, control suite, expected-failure gate) and
   docker-image jobs, but it has only been read, not executed on GitHub.

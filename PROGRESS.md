@@ -22,7 +22,8 @@ Last updated: 2026-12-15, after `powercut routes` and `runs --prune`.
 | Held-out verification for every accepted patch | works | `repair/iteration-*/verification.json` |
 | Paired benchmark (baseline vs Powercut) | works | `.powercut/bench-*/results.{json,csv}` |
 | FastAPI + SSE, live campaigns | works | `powercut serve` |
-| React dashboard (7 views, live scan SSE) | works | `frontend/`, `powercut serve` |
+| React dashboard (8 views, live scan SSE) | works | `frontend/`, `powercut serve` |
+| Guided "The story" landing view | works | `frontend/src/views/Story.tsx` |
 | `powercut routes` — observed Nexus routing | works | `powercut routes`, 81 calls |
 | CI (unit, engine, docker image) | written, not yet run on GitHub | `.github/workflows/ci.yml` |
 | Example application with its own passing suite | works | `examples/order_desk` (6 pytest tests pass; Powercut fails it at `open_trunc`) |
@@ -184,6 +185,18 @@ What the counterexample buys is evidence and enforcement, not capability.
 6. An earlier revision left dead modules (`powercut/engine.py`, `tracer.py`,
    `worker.py`, `nexus.py`, `contracts.py`, `benchmark.py`) beside the packages
    that replaced them. Removed; nothing imported them.
+
+## Presentation fixes after review
+
+Four published inconsistencies were reported and all four were real: the generation
+study is 44 attempts over 16 tasks (not one per task, and the two unsafe modules came
+from tasks that also produced safe code), the quoted repair transcript was not the
+run in the evidence bundle (both runs are now published), the checklist still claimed
+zero commits and no committed evidence, and "a crash during any save" overstated a
+single fatal window. The CI workflow also had a defect that would have failed its
+first remote run (`selfcheck --local` is not a flag; it is `--sandbox local`) and the
+README advertised the same non-existent flag. Both fixed, and the whole job list was
+re-validated in Linux before any push.
 
 ## Nexus routing, as observed
 

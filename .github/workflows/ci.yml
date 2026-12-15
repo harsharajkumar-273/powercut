@@ -35,7 +35,7 @@ jobs:
       - name: the example app's own suite passes
         run: python -m pytest examples/order_desk -q
       - name: engine self-check (detects the unsafe writer, clears the controls)
-        run: python -m powercut selfcheck --local
+        run: python -m powercut selfcheck --sandbox local
       - name: control suite
         run: python -m powercut suite --sandbox local
       - name: fail the build when a control is unsafe
