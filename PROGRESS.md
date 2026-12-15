@@ -81,6 +81,23 @@ store cannot be parsed and the previous snapshot is gone. This is a reproduction
 of the documented in-place-rewrite risk (TinyDB #467) at the storage layer, not
 a claim about TinyDB's documented guarantees.
 
+### Field study: real libraries
+
+| target | boundaries | losing committed data | notes |
+| --- | --- | --- | --- |
+| `unsafe_json` | 3 | 1 | minimal control |
+| `dbm_dumb` (stdlib `shelve` + `dbm.dumb`) | 17 | 8–9 | 3 unreadable, 6 restart as an **empty** store |
+| `tinydb` 4.8.2 (PyPI wheel, sha256 pinned) | 6 | 2 | stale tail on the shrink path |
+| `shelve` + `gdbm` | — | — | `unsupported`: shared mmap, outside the fault model |
+
+`dbm.dumb` is not perfectly deterministic: across three runs the trace was 16 or 17
+operations and the failing count was 8 or 9, because its `.bak`/`.dir` rewrite
+schedule varies. The engine reports within-run disagreement as `inconclusive`, the
+`reproduce` command detects across-run drift, and the number is quoted as a range
+rather than a point. `gdbm` is reported as `unsupported` on purpose: it maps the
+database with `MAP_SHARED`, so a process kill cannot tear it and judging it here
+would be a false verdict.
+
 ### Nexus repair loop
 
 `powercut repair <run>` on the unsafe writer, run twice with different samples:

@@ -3,6 +3,16 @@
 What Powercut does not test, does not prove, and cannot support, including the
 places where the tooling itself is weaker than its output suggests.
 
+## A widely used backend that this tool cannot judge
+
+`shelve` with the default `gdbm` backend is reported as `unsupported`, not as a
+pass, because gdbm maps its database file with `MAP_SHARED`. A process kill cannot
+torn a shared mapping the way it tears a `write(2)`, so judging it under this
+fault model would be dishonest. The same applies to memory-mapped stores in
+general (LMDB, some SQLite configurations, many embedded key-value stores). Page
+cache and device-level fault injection needs a different mechanism, which this
+project does not implement.
+
 ## Scope of the guarantee
 
 - **One interface shape.** The contract is whole-snapshot replacement: `save(dict)`

@@ -168,6 +168,8 @@ that large is written in several pieces and can be torn.
 | `tinydb` 4.8.2 | shrink / unicode | 6 | 2 | **fail** (expected on shrink, measured on unicode) |
 | `nexus_orders` — written by the agent during this build | orders / shrink | 5 | 0 | pass (expected) |
 | `nexus_orders` | ledger / unicode | 8 / 5 | 0 | pass (expected) |
+| `dbm_dumb` — stdlib `shelve` over `dbm.dumb` | orders / shrink | 17 | 9 / 6 | **fail** (expected) |
+| `shelve_gdbm` — same API, default gdbm backend | orders / shrink | 0 | — | **unsupported** (shared mmap) |
 
 Instrumentation overhead, measured across 86 recorded campaigns: a traced save
 costs **1.4×–4.4×** an untraced one in the Docker sandbox (median 2.1×) and
@@ -193,6 +195,28 @@ reproduces the documented in-place-rewrite risk (TinyDB issue #467) at the stora
 layer, and does not claim TinyDB promises crash atomicity. When the snapshot grows
 the same code passes, which is exactly why round-trip tests miss this.
 
+### Real libraries, not just fresh generations
+
+Generated code is only one input. The same check runs against code you did not
+write this week, and the result is blunter:
+
+| target | boundaries | losing committed data | failure mode |
+| --- | --- | --- | --- |
+| `unsafe_json` (minimal in-place write) | 3 | 1 | storage unreadable |
+| **`dbm.dumb`** — Python's own stdlib `shelve` backend | 17 | **8–9** | 3 unreadable, 6 **return an empty store, no error** |
+| **TinyDB 4.8.2** — pinned PyPI wheel | 6 | **2** | stale tail, store unreadable on the shrink path |
+| `shelve` with `gdbm` | — | — | **refused**: gdbm uses a shared mmap, outside the fault model |
+
+Every store above ships in production, passes its own tests, and is used through a
+public API that says nothing about crashes. Two of them are in the Python standard
+library. In `dbm.dumb` the worst case is not an exception — it is a process that
+restarts cleanly and shows an **empty order book**, which is the failure mode that
+gets discovered days later in a backup.
+
+That is the result worth leading with. The generation rate below is a secondary
+observation about one harness in one week; the stdlib and TinyDB cases are not
+model-dependent at all.
+
 ### Does AI-generated persistence code lose data?
 
 44 independent generations from one Nexus-routed harness (Claude Code, model alias
@@ -209,8 +233,11 @@ each given only its feature request and a passing round-trip test:
 
 Both unsafe generations made the same mistake: `open(path, "w")` on the live file.
 The other 38 wrote better code than the hypothesis assumed — usually a staging file
-plus `os.replace`. So the premise holds, weakly: a 5% defect rate in persistence code
-is still expensive, but it is not the epidemic a demo would like it to be.
+plus `os.replace`. Incidence alone is the weakest way to state this, because the
+blast radius is not small: in an affected module **1 of 3 save boundaries was fatal
+and every committed record was lost**, so once the defect exists, an ordinary crash
+during any save destroys the whole store. 5% of modules × total loss per event is a
+different number from 5% of modules.
 
 **I tested a confound and it did not hold.** A small snapshot can hide a defect,
 because one completed `write(2)` is atomic under a process-kill model. So the same

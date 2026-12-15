@@ -33,6 +33,7 @@ matrix**, the **Repair workspace** with a verified repair, and **Benchmark**.
 | 1:04 | Before/after view | "Same interface, same tests, and now it survives the crash. Cost: two agent turns, ten cents." |
 | 1:12 | Benchmark view | "Paired arms, same model, same turn budget. The only difference is the evidence the agent gets." |
 | 1:22 | TinyDB run | "This is not a toy: the same check reproduces the in-place-rewrite defect in TinyDB 4.8.2, straight from the PyPI wheel." |
+| 1:32 | `dbm_dumb` run | "And here is Python's own standard library. Nine of seventeen boundaries lose the whole store — six of them by coming back **empty, with no error at all**." |
 
 ## What must be said out loud
 

@@ -41,6 +41,9 @@ fi
 say "6/7  a real library: TinyDB 4.8.2 rewrites its JSON file in place"
 "$PY" -m powercut scan --target tinydb --scenario shrink
 
+say "6b/7 Python's own stdlib: shelve over dbm.dumb"
+"$PY" -m powercut scan --target dbm_dumb --scenario orders
+
 say "7/7  the paired study, if one has been run"
 "$PY" -c "
 import json, pathlib

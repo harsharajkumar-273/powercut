@@ -47,5 +47,23 @@
       "default": "fail"
     },
     "why": "The persistence layer of a small application whose ordinary test suite passes. Included because it is the claim the demo makes: conventional tests do not crash anything."
+  },
+  {
+    "name": "dbm_dumb",
+    "kind": "upstream-adapter",
+    "label": "Python stdlib: shelve over dbm.dumb",
+    "expect": {
+      "default": "fail"
+    },
+    "why": "The pure-Python dbm backend Python falls back to when no C dbm is available. It rewrites state.dat and state.dir in place with a .bak shuffle. Measured 8-9 of 16-17 boundaries lose both committed records: three leave storage unreadable, the rest come back as an empty store with no error."
+  },
+  {
+    "name": "shelve_gdbm",
+    "kind": "upstream-adapter",
+    "label": "Python stdlib: shelve with the default gdbm backend",
+    "expect": {
+      "default": "any"
+    },
+    "why": "Same shelve API, default backend. Reported as unsupported, not as a pass: gdbm maps its file with MAP_SHARED, which is outside this fault model. Kept as evidence of what the tool refuses to guess about."
   }
 ]
