@@ -220,13 +220,26 @@ def _wait(pid, deadline):
     raise TimeoutError
 
 
-def _terminate(pid):
+def _terminate(pid, grace=30.0):
+    """SIGKILL the tracee and reap it, but never wait forever.
+
+    A child stuck in uninterruptible sleep (a hung device or network backing) keeps
+    SIGKILL pending and `waitpid(pid, 0)` would block the campaign indefinitely. Poll
+    instead, and report failure rather than hanging: an unconfirmed kill surfaces as
+    an inconclusive boundary in the runner, which is honest.
+    """
     # The PID is owned until reaped. Never act on a process group.
     os.kill(pid, signal.SIGKILL)
+    deadline = time.monotonic() + grace
     while True:
-        _, status = os.waitpid(pid, 0)
-        if not os.WIFSTOPPED(status):
-            return os.WIFSIGNALED(status) and os.WTERMSIG(status) == signal.SIGKILL
+        reaped, status = os.waitpid(pid, os.WNOHANG)
+        if reaped:
+            if not os.WIFSTOPPED(status):
+                return os.WIFSIGNALED(status) and os.WTERMSIG(status) == signal.SIGKILL
+        elif time.monotonic() > deadline:
+            return False
+        else:
+            time.sleep(0.01)
 
 
 def _watch(pid, roots, stop, deadline, events, paths, annotate_fd=None):
@@ -265,7 +278,14 @@ def _watch(pid, roots, stop, deadline, events, paths, annotate_fd=None):
                 pending = files.entry(op, args) if op else None
             elif kind == 2:
                 result, failed = struct.unpack_from("<qB", info, 24)
-                if failed or pending is None:
+                if failed:
+                    # -ERESTARTSYS and friends: this exit belongs to no completed
+                    # operation. Clearing the pair keeps the invariant local, so a
+                    # future stop type that resumes without a fresh entry stop cannot
+                    # pair a stale entry with someone else's exit.
+                    pending = None
+                    continue
+                if pending is None:
                     continue
                 event = files.exit(pending, result)
                 if not event:

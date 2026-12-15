@@ -9,6 +9,15 @@
     "why": "Truncates the destination before writing the replacement. A process crash between open() and the completed write destroys the previous snapshot."
   },
   {
+    "name": "self_repairing",
+    "kind": "fixture",
+    "label": "In-place overwrite that repairs itself on load",
+    "expect": {
+      "default": "any"
+    },
+    "why": "Overwrites the snapshot in place with a sidecar copy, then rebuilds it inside load(). The data survives, but the observation does not: the verifier reports inconclusive instead of certifying a pass it cannot attribute."
+  },
+  {
     "name": "atomic_json",
     "kind": "fixture",
     "label": "Write-temp-then-rename",

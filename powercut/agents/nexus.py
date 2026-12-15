@@ -37,10 +37,23 @@ _SECRET = re.compile(
     r"|sk-[A-Za-z0-9\-_]{16,}"
     r"|(?i:api[_-]?key|authorization|bearer)\s*[:=]\s*\S+)")
 
+# Event streams carry absolute paths. Evidence in a public repository should not
+# publish somebody's home directory, so the repo root and then the home prefix are
+# replaced. Order matters: "<repo>" is what keeps the paths still readable.
+_HOME = Path.home().as_posix()
+_REPO = Path(__file__).resolve().parents[2].as_posix()
+
+
+_PATH = re.compile(r"/(?:Users|home)/[^/\"\s]+")
+
 
 def redact(text: str) -> str:
-    """Keys and bearer tokens never reach an artifact."""
-    return _SECRET.sub("[redacted]", text or "")
+    """Keys, bearer tokens and home directories never reach an artifact."""
+    text = text or ""
+    if _REPO:
+        text = text.replace(_REPO, "<repo>")
+    text = _PATH.sub("<home>", text)
+    return _SECRET.sub("[redacted]", text)
 
 
 def _env() -> dict:

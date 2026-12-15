@@ -135,3 +135,15 @@ def test_merge_models_sums_across_calls():
              {}]
     assert _merge_models(calls) == {"glm-5p3": {"messages": 3, "input_tokens": 15,
                                                "output_tokens": 3}}
+
+
+@pytest.mark.parametrize("text", [
+    '{"cwd":"/Users/someone/Downloads/fireworks"}',
+    '{"memory_paths":"/Users/someone/.claude/projects/x/"}',
+    "/home/ci/checkout/powercut",
+])
+def test_redaction_covers_home_directories(text):
+    """Event streams carry absolute paths; evidence must not publish a home dir."""
+    cleaned = nexus.redact(text)
+    assert "/Users/" not in cleaned and "/home/" not in cleaned
+    assert "<home>" in cleaned

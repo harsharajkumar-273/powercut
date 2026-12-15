@@ -58,6 +58,29 @@ def test_controls_satisfy_the_contract(name: str):
     assert len(campaign.report["points"]) >= 3
 
 
+def test_recovery_that_rewrites_storage_is_reported_not_hidden():
+    """A store that repairs itself on load passes, and the report says so plainly.
+
+    Its sidecar rebuild is a genuine recovery: the state it lands in is a legal one,
+    so vetoing the pass would be a false alarm -- SQLite does the same thing when it
+    rolls a hot journal back inside `load()`. What the report must never do is stay
+    silent about it, because those verdicts describe the post-repair image rather
+    than the raw crash image.
+    """
+    sandbox = _sandbox()
+    campaign = verify.run_campaign(_fixture("self_repairing"), name="self_repairing",
+                                   kind="fixture", scenario="orders", repeats=2,
+                                   timeout=8.0, budget=300.0, sandbox=sandbox)
+    assert campaign.status == "pass", campaign.report.get("detail")
+    mutating = [point for point in campaign.report["points"]
+                if any(attempt.get("readonly") == "fail" for attempt in point["attempts"])]
+    assert mutating, "the fixture must rewrite storage during recovery"
+    observation = campaign.report["observation"]
+    assert observation["mutating_boundaries"] == len(mutating)
+    assert set(observation["point_ids"]) <= {point["point_id"] for point in mutating}
+    assert "after recovery ran" in observation["detail"]
+
+
 def test_second_run_is_identical(tmp_path: Path):
     sandbox = _sandbox()
     first = verify.run_campaign(_fixture("unsafe_json"), name="unsafe_json", kind="fixture",

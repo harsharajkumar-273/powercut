@@ -90,9 +90,16 @@ project does not implement.
 - **Inference is nondeterministic.** The same prompt can produce a different
   module, a different number of iterations, and a different cost. A verified
   repair is evidence about one candidate, not about the agent's general ability.
-- **Nexus Auto chooses the backend model.** Powercut records the reported alias
-  and the reported usage, and never infers or fabricates why a model was selected.
-  A reported alias is not a serving-model attestation.
+- **Nexus Auto chooses the backend model.** Only the alias `auto` is requestable
+  on this account (`nexus model list --json` reports `count: 1`), so no
+  *requested*-model comparison exists. The served model is recorded from the id the
+  gateway stamps on each assistant message (`powercut routes`), which is attribution
+  and nothing more: Powercut never infers or fabricates *why* a model was selected,
+  and cost is apportioned by message share when one call spans several models.
+- **A per-model quality comparison is missing, and cannot be added here.** With
+  `auto` as the only option, the models that served the benchmark cannot be held
+  constant across arms, so repair-quality differences cannot be attributed to a
+  model.
 - **Cost is the harness's estimate.** `total_cost_usd` is what Claude Code
   reported for that call, not an invoice.
 
@@ -120,13 +127,25 @@ project does not implement.
   Linux there is no campaign, and the CLI says so instead of degrading silently.
 - **Artifacts grow.** Every campaign keeps its seed, data directory and full
   report. `artifacts.prune` removes old runs without recorded failures only.
+- **Recovery that rewrites storage is reported, not vetoed.** A store may repair
+  itself inside `load()`; SQLite does exactly that when it rolls a hot journal
+  back. Its repaired state is a legal one, so the verdict stands, but the report
+  states how many boundaries behaved that way (`observation.mutating_boundaries`)
+  because those verdicts describe the post-recovery image, not the raw crash image.
+  A store whose repair *fabricates* state that happens to equal a legal snapshot
+  would therefore pass. `fixtures/self_repairing` is the control for this.
+- **The trace is content-blind.** A recorded `write` describes its path and byte
+  count, not its offset (except `pwrite`) or its content, and staging files are
+  aliased positionally (`<tmp:N>`). A replay that overwrote where discovery appended
+  the same number of bytes matches the same stop prefix, and behaviour *after* the
+  kill point is unobservable by construction, since the replay dies there.
 - **The dashboard is read-mostly.** It serves recorded artifacts and can start a
   campaign or a repair, but there is no queue, no authentication and no
   multi-user isolation; `powercut serve` binds to `127.0.0.1` by default.
-- **Stale duplicate modules remain in `powercut/`.** The top-level `engine.py`,
-  `tracer.py`, `worker.py`, `nexus.py`, `contracts.py` and `benchmark.py` are an
-  earlier revision and are not imported by any live path. They are documented in
-  [ARCHITECTURE.md](../ARCHITECTURE.md) rather than deleted here.
+- **An earlier revision once left duplicate modules behind.** The top-level
+  `engine.py`, `tracer.py`, `worker.py`, `nexus.py`, `contracts.py` and
+  `benchmark.py` were superseded by packages and were removed; nothing imported
+  them. Any older checkout still carries them.
 
 ## Prior art
 

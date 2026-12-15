@@ -1,0 +1,75 @@
+{
+ "task": "tracer-audit.md",
+ "slug": "tracer-audit",
+ "started_at": "2026-12-15T17:52:21+00:00",
+ "tools": "Read,Glob,Grep",
+ "verify_command": "true",
+ "verify_exit": 0,
+ "files_changed": [],
+ "telemetry": {
+  "turns": 6,
+  "model_reported": "auto",
+  "tools": [
+   "Glob",
+   "Grep",
+   "Read"
+  ],
+  "mcp_servers": [],
+  "cost_usd": 0.9007700000000001,
+  "input_tokens": 30239,
+  "output_tokens": 29360,
+  "cache_read_tokens": 24960,
+  "duration_api_ms": 293784,
+  "model_usage": {
+   "auto": {
+    "inputTokens": 30788,
+    "outputTokens": 29374,
+    "cacheReadInputTokens": 24960,
+    "cacheCreationInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.9007700000000001,
+    "contextWindow": 200000,
+    "maxOutputTokens": 32000
+   }
+  },
+  "steps": [
+   {
+    "tool": "Read"
+   },
+   {
+    "tool": "Read"
+   },
+   {
+    "tool": "Read"
+   },
+   {
+    "tool": "Read"
+   },
+   {
+    "tool": "Read"
+   }
+  ],
+  "models_observed": {
+   "glm-5p3": {
+    "messages": 11,
+    "input_tokens": 102828,
+    "output_tokens": 11
+   }
+  },
+  "is_error": false,
+  "stop_reason": "end_turn",
+  "agent": "Claude Code",
+  "mode": "tools",
+  "requested_model": "auto",
+  "gateway": "api.fireworks.ai",
+  "nexus_cli": "0.12.8",
+  "wall_s": 293.43,
+  "exit_code": 0,
+  "routing_note": "Nexus Auto chose the backend model per request. The alias is \"auto\"; models_observed records the model id the gateway reports on each assistant message. No routing rationale is inferable.",
+  "prompt_sha256": "c44301b623b03d0045bd6e8a21a69fcad387c0d038384cc1d73a78494ccfefb7",
+  "text_sha256": "e233575709a8968264d7ea7046ea7c211ea43e67a2e9ce4cd7099f13ab16a052",
+  "reply_chars": 11970,
+  "events_artifact": "agent-events.jsonl"
+ },
+ "wall_s": 294.2
+}

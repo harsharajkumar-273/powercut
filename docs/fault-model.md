@@ -136,6 +136,13 @@ At boundary `fp<N>-<hash>` the following holds and is recorded in
 6. Every boundary is attempted `repeats` times (default 2). If the attempts
    disagree on their status or on the observed state, the point is
    `inconclusive`, not `pass`.
+7. Recovery is measured, and the measurement is reported rather than silently
+   trusted: if a restart rewrote a file that held committed data, the report counts
+   it in `observation.mutating_boundaries`. A store may legitimately do that — SQLite
+   rolls its hot journal back inside `load()` — so the verdict stands, but those
+   verdicts describe the post-recovery image. The read-only comparison covers the
+   files that existed in the seed state, so a crash artifact the crash itself created
+   is not mistaken for a rewritten store.
 
 ## Verdicts
 

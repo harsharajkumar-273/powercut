@@ -151,7 +151,8 @@ separately. `unsupported` and `inconclusive` never count as a pass.
 
 Control suite (`powercut suite`, 5 targets × 4 scenarios, 2 attempts per
 boundary). Expectations are stated in `fixtures/manifest.json` before measurement;
-20/20 campaigns matched. Rows below are the `orders`/`shrink` pair; `ledger`
+18/18 campaigns matched on the current tree (20/20 on an earlier extended run).
+Rows below are the `orders`/`shrink` pair; `ledger`
 (≈30 KB, several `write(2)` calls) and `unicode` behave the same way — except that
 `unsafe_json` then fails **4 of 6** boundaries instead of 1, because a snapshot
 that large is written in several pieces and can be torn.
@@ -369,12 +370,13 @@ powercut/
   agents/       Nexus invocation, counterexample builder, bounded repair loop
   benchmark/    paired baseline vs Powercut study, task bank
   api/          FastAPI + SSE for the dashboard
-  cli.py        scan · verify · suite · reproduce · report · repair · benchmark · serve
+  cli.py        scan · verify · suite · reproduce · report · runs · routes · repair · benchmark · serve
 examples/       a small app (order desk) whose own tests pass and whose store does not
 fixtures/       unsafe/atomic/SQLite/TinyDB controls + manifest with expectations
 tests/          oracle, workspace, agents, CLI, tracer, end-to-end engine
 frontend/       React + TypeScript dashboard
-docs/           fault model, reproduction, benchmark methodology, Nexus, limitations
+docs/           fault model, reproduction, benchmark methodology, Nexus, limitations,
+                and nexus-development.md -- what the agent wrote, with evidence
 .powercut/      run artifacts (reports, traces, patches, benchmark rows)
 ```
 

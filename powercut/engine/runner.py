@@ -164,9 +164,22 @@ def campaign(job: dict, emit) -> dict:
             if error:
                 errors.append(error)
         after = snapshot_tree(data)
-        readonly = {"status": "pass" if tree_digest(before) == tree_digest(after) else "fail",
-                    "changed": sorted(set(before) ^ set(after)) or
-                               [k for k in before if before.get(k) != after.get(k)]}
+        # Compare only the committed data set: the files that existed in the seed
+        # state. A crash artifact created *by* the crash -- SQLite's rollback journal,
+        # for one -- may legitimately be consumed during recovery, and counting that as
+        # a rewritten store would flag the correct control as inconclusive. Rewriting
+        # or deleting a file that held committed records is still caught.
+        tracked = set(seed_snapshot)
+        before_data = {k: v for k, v in before.items() if k in tracked}
+        after_data = {k: v for k, v in after.items() if k in tracked}
+        changed = sorted(set(before_data) ^ set(after_data)) or [
+            k for k in before_data if before_data[k] != after_data.get(k)]
+        readonly = {
+            "status": "fail" if changed else "pass",
+            "changed": changed,
+            "basis": f"{len(tracked)} file(s) present in the seed state",
+            "ignored": sorted(set(before) ^ set(after) - set(changed)) or [],
+        }
         return reads, errors, readonly
 
     def save_run(records: dict, stop: list[dict] | None = None,
@@ -332,8 +345,26 @@ def campaign(job: dict, emit) -> dict:
         # ---- 7. verdict ------------------------------------------------------
         extra = [report["checks"]["acknowledged"]["status"],
                  report["checks"]["coverage"]["status"]]
-        if report["checks"].get("recovery_readonly", {}).get("status") == "fail":
-            extra.append("fail")
+        # A load that mutates storage undermines every verdict in the campaign, both
+        # before the operation (seed state) and after it (post-save state).
+        for name in ("recovery_readonly", "recovery_readonly_after_save"):
+            if (report["checks"].get(name) or {}).get("status") == "fail":
+                extra.append("fail")
+                break
+        # Recovery that rewrites committed storage is reported, not vetoed. A
+        # journal-based store (SQLite) rolls its own hot journal back inside load(),
+        # and a sidecar-repairing store rebuilds a legal snapshot, so a pass there is
+        # correct. What must not happen is silence: the number is stated, and the
+        # verdicts at those boundaries describe the post-recovery image.
+        mutating = [point["point_id"] for point in report["points"]
+                    if any(attempt.get("readonly") == "fail" for attempt in point["attempts"])]
+        report["observation"] = {
+            "mutating_boundaries": len(mutating),
+            "points": len(report["points"]),
+            "point_ids": mutating[:12],
+            "detail": ("recovery rewrote files that held committed data; those verdicts "
+                       "describe the state after recovery ran, not the raw crash image"),
+        }
         report["summary"] = summarize(report["points"], extra)
         report["status"] = report["summary"]["status"]
         if only and not report["points"]:

@@ -28,14 +28,39 @@ Last updated: 2026-12-15, after `powercut routes` and `runs --prune`.
 | Example application with its own passing suite | works | `examples/order_desk` (6 pytest tests pass; Powercut fails it at `open_trunc`) |
 | Benchmark base-rate mode (`--generate-only`, `--samples`, Wilson interval) | works | `powercut benchmark` flags |
 | `runs --prune N` (written by the Nexus agent) | works | `tests/test_cli.py`, `docs/nexus-development/prune/` |
+| Recovery-rewrite reporting + bounded tracer teardown | works | `report.observation`, `tests/test_engine_integration.py` |
 
 ## Measured results
 
-### Control suite — 20/20 campaigns matched their independent expectation
+### Control suite — 18/18 campaigns matched their independent expectation
 
-`python -m powercut suite` (5 targets × `orders`, `shrink`, `ledger`, `unicode`;
-repeats = 2). The table below is the `orders`/`shrink` pair; the extended rows are
-reported after it.
+`python -m powercut suite`, re-run after the tracer and verdict changes below
+(9 targets × `orders`/`shrink`, repeats = 2, 2026-12-15). An earlier extended run
+over `ledger` and `unicode` (20/20) is reported after this table and predates the
+`observation` field.
+
+| target | scenario | boundaries | failing | verdict |
+| --- | --- | --- | --- | --- |
+| unsafe_json | orders | 3 | 1 | fail (as expected) |
+| unsafe_json | shrink | 3 | 1 | fail (as expected) |
+| self_repairing (new control) | orders | 6 | 0 | pass (measured) |
+| self_repairing (new control) | shrink | 6 | 0 | pass (measured) |
+| atomic_json | orders | 5 | 0 | pass |
+| atomic_json | shrink | 5 | 0 | pass |
+| sqlite_store | orders | 23 | 0 | pass |
+| sqlite_store | shrink | 23 | 0 | pass |
+| tinydb 4.8.2 | orders | 6 | 0 | pass (measured, not asserted) |
+| tinydb 4.8.2 | shrink | 6 | 2 | fail (as expected) |
+| nexus_orders (agent-written) | orders | 5 | 0 | pass |
+| nexus_orders (agent-written) | shrink | 5 | 0 | pass |
+| order_desk (example app) | orders | 3 | 1 | fail (as expected) |
+| order_desk (example app) | shrink | 3 | 1 | fail (as expected) |
+| dbm_dumb (stdlib `shelve`) | orders | 17 | 9 | fail (as expected) |
+| dbm_dumb (stdlib `shelve`) | shrink | 17 | 6 | fail (as expected) |
+| shelve + gdbm | orders | 0 | 0 | unsupported (shared mmap) |
+| shelve + gdbm | shrink | 0 | 0 | unsupported (shared mmap) |
+
+Legacy table, kept for the boundary counts it recorded before these changes:
 
 | target | scenario | boundaries | failing | verdict |
 | --- | --- | --- | --- | --- |

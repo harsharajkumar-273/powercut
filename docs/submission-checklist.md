@@ -104,8 +104,10 @@ Checked on 2026-12-15 against the working tree, locally, on macOS.
 
 - [x] Built during the competition with a coding agent connected through Fireworks
   Nexus: the agent-written store in [fixtures/nexus_orders/store.py](../fixtures/nexus_orders/store.py)
-  carries the sha256 recorded in the run report, and the repair loop's candidates
-  come from the same route.
+  carries the sha256 recorded in the run report, the repair loop's candidates come
+  from the same route, and the rule's "which parts were developed during the event,
+  and which agent" is answered with per-session evidence in
+  [nexus-development.md](nexus-development.md).
 - [x] No fabricated measurements: every number in [PROGRESS.md](../PROGRESS.md) and in
   the docs comes from an artifact under `.powercut/`, and the docs point at those
   artifacts instead of restating figures that change.
@@ -114,8 +116,14 @@ Checked on 2026-12-15 against the working tree, locally, on macOS.
 - [x] Prior art is acknowledged (ALICE, CrashMonkey, Ferrite, LazyFS, Antithesis,
   PromptCrash) with no novelty claim over combining fault injection and repair:
   see [limitations.md](limitations.md).
-- [x] Routing claims are limited to the reported alias and usage; no claim is made
-  about which backend model Nexus Auto chose or why.
+- [x] Routing claims are limited to what the gateway reports: the alias (`auto`,
+  the only requestable one on this account) plus the served model id per assistant
+  message, aggregated by `powercut routes`. No claim is made about *why* Auto chose
+  a model, and the missing per-model comparison is stated in
+  [limitations.md](limitations.md).
+- [x] The "favourite Nexus feature" answer is written down: `powercut routes`, which
+  turns Nexus Auto's hidden routing into an auditable table from the event streams
+  already on disk.
 - [ ] **Statement of the favourite Nexus feature**, which the official video guide
   asks for. Listed in the demo script's requirements, not yet written down.
 - [ ] **Final rules pass.** Re-read
