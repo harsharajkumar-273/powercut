@@ -95,3 +95,27 @@ def test_upstream_tinydb_shrink_is_unsafe():
                                    repeats=2, timeout=8.0, budget=300.0, sandbox=sandbox)
     assert campaign.status == "fail", "expected the documented upstream defect"
     assert campaign.failures[0]["reason"]
+
+
+def test_example_app_passes_its_own_tests_and_fails_powercut():
+    """The demo's opening claim, enforced: the app's suite is green and its
+    persistence layer still loses committed data when a save is interrupted."""
+    import subprocess
+    import sys
+
+    example = REPO / "examples" / "order_desk"
+    if not example.exists():
+        pytest.skip("example app missing")
+    suite = subprocess.run([sys.executable, "-m", "pytest", str(example), "-q"],
+                           capture_output=True, text=True, cwd=str(REPO),
+                           env={"PATH": "/usr/local/bin:/usr/bin:/bin", "LC_ALL": "C.UTF-8",
+                                "PYTHONPATH": str(REPO)})
+    assert suite.returncode == 0, suite.stdout[-800:]
+
+    sandbox = _sandbox()
+    campaign = verify.run_campaign((example / "store.py").read_text(encoding="utf-8"),
+                                   name="order_desk", kind="project", scenario="orders",
+                                   repeats=2, timeout=8.0, budget=300.0, sandbox=sandbox)
+    assert campaign.status == "fail", campaign.report.get("detail")
+    assert campaign.functional, "the store must work when nothing interrupts it"
+    assert campaign.failures[0]["lost_records"] == ["ORD-101", "ORD-102"]

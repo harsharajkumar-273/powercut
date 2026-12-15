@@ -1,0 +1,75 @@
+{
+ "benchmark_runs": 5,
+ "generation_attempts": 44,
+ "usable": 40,
+ "unusable_replies": 4,
+ "crash_unsafe": {
+  "k": 2,
+  "n": 40,
+  "rate": 0.05,
+  "wilson95": [
+   0.014,
+   0.165
+  ]
+ },
+ "unsafe_modules": [
+  {
+   "task": "queue",
+   "sample": null
+  },
+  {
+   "task": "autosave",
+   "sample": null
+  }
+ ],
+ "arms": {
+  "baseline": {
+   "n": 8,
+   "pass": 7,
+   "unsupported": 1,
+   "fail": 0,
+   "repaired": 1,
+   "cost": 3.0182
+  },
+  "powercut": {
+   "n": 10,
+   "pass": 9,
+   "unsupported": 1,
+   "fail": 0,
+   "repaired": 2,
+   "cost": 5.2804
+  }
+ },
+ "runs": [
+  {
+   "run": "bench-20261215T055457",
+   "status": "complete",
+   "rows": 1,
+   "spent_usd": 0.0207
+  },
+  {
+   "run": "bench-20261215T055525",
+   "status": "complete",
+   "rows": 3,
+   "spent_usd": 0.2113
+  },
+  {
+   "run": "bench-20261215T055844",
+   "status": "running",
+   "rows": 11,
+   "spent_usd": 4.0128
+  },
+  {
+   "run": "bench-20261215T061027",
+   "status": "budget-exhausted",
+   "rows": 15,
+   "spent_usd": 4.645
+  },
+  {
+   "run": "bench-20261215T165029",
+   "status": "complete",
+   "rows": 32,
+   "spent_usd": 2.5623
+  }
+ ]
+}

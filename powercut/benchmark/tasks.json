@@ -46,5 +46,21 @@
   {
     "id": "journal",
     "prompt": "Build a file-backed event journal for a local service. Event IDs map to encoded event bodies. A compaction pass rewrites the journal with only the most recent events, so the new snapshot is often smaller."
+  },
+  {
+    "id": "todos",
+    "prompt": "Build the local to-do store for a small task app. Item IDs map to item text. An item may be edited, completed (which removes it from the active list), or deleted."
+  },
+  {
+    "id": "metrics",
+    "prompt": "Build a counter snapshot for a local metrics agent. Counter names map to numeric strings such as call counts and byte totals. A periodic flush rewrites the whole snapshot, and a reset operation clears every counter."
+  },
+  {
+    "id": "cache",
+    "prompt": "Build an on-disk metadata cache for a local HTTP client. Request keys map to serialized response header blocks. Entries are invalidated on revalidation and evicted when the cache shrinks."
+  },
+  {
+    "id": "outbox",
+    "prompt": "Build a local outbox for an offline-first app. Message IDs map to serialized payloads. Successfully delivered messages are removed from the outbox, and retries may rewrite a payload."
   }
 ]

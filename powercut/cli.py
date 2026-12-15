@@ -42,14 +42,14 @@ def resolve_target(spec: str, kind: str | None = None) -> Target:
     if candidate.is_dir():
         candidate = candidate / "store.py"
     if not candidate.exists():
-        for base in (FIXTURES, Path.cwd() / "fixtures"):
+        for base in (FIXTURES, REPO / "examples", Path.cwd() / "fixtures"):
             probe = base / spec / "store.py"
             if probe.exists():
                 candidate = probe
                 break
     if not candidate.exists():
         known = ", ".join(entry["name"] for entry in manifest())
-        raise SystemExit(f"unknown target {spec!r}. Known fixtures: {known}\n"
+        raise SystemExit(f"unknown target {spec!r}. Known fixtures and examples: {known}\n"
                          "Pass a path to a module that defines save(records) and load().")
     entry = next((e for e in manifest() if e["name"] == candidate.parent.name), None)
     inferred = kind or (entry["kind"] if entry else "project")
@@ -408,6 +408,11 @@ def build_parser() -> argparse.ArgumentParser:
     bench = sub.add_parser("benchmark", help="paired baseline vs Powercut workflow study")
     bench.add_argument("--tasks", type=int, default=5)
     bench.add_argument("--turns", type=int, default=2)
+    bench.add_argument("--samples", type=int, default=1,
+                       help="independent generations per task")
+    bench.add_argument("--generate-only", action="store_true",
+                       help="only generate and score modules: measures the base rate "
+                            "without spending inference on the repair arms")
     bench.add_argument("--max-usd", type=float, default=6.0)
     bench.add_argument("--mode", default="oneshot", choices=["oneshot", "tools"])
     bench.add_argument("--sandbox", default="auto", choices=["auto", "docker", "local"])

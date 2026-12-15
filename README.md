@@ -39,6 +39,19 @@ instrumentation       1.92× one save (0.0835s → 0.1604s)
 The application above passes every test its developers wrote. It still silently
 destroys two committed customer orders.
 
+### What Powercut is, in three lines
+
+1. **A verifier, not a linter.** It kills the process at a real syscall boundary and
+   judges what a restart actually recovers. No heuristics, no source inspection.
+2. **A gate, not a suggestion.** A persistence change is not done until the campaign
+   passes — including a held-out scenario the author never saw.
+3. **A counterexample generator.** Every failure carries the operation trace, the
+   source line, the bytes on disk at the crash, and a one-line command that
+   reproduces it.
+
+It is deliberately not a static analyser, not a traffic simulator, and not a
+power-loss test (see [the fault model](docs/fault-model.md)).
+
 ## Why this exists
 
 Coding agents are good at writing code that satisfies tests, and tests do not run
@@ -65,7 +78,9 @@ Linux, pass `--local` to skip the container.
 ## Quick start
 
 ```bash
-python -m powercut scan --target unsafe_json    # a real, reproducible data loss
+python -m pytest examples/order_desk -q         # 6 passed — an ordinary app
+python -m powercut scan --target order_desk     # the same app, one save interrupted: 2 orders lost
+python -m powercut scan --target unsafe_json    # the minimal version of that defect
 python -m powercut scan --target atomic_json    # the same test on a correct writer
 python -m powercut suite                        # every control, checked against its expectation
 python -m powercut reproduce <run-id>           # replay a recorded campaign
@@ -180,33 +195,53 @@ the same code passes, which is exactly why round-trip tests miss this.
 
 ### Does AI-generated persistence code lose data?
 
-Twelve independent generations from one Nexus-routed harness (Claude Code, model
-alias `auto`, no tools), one per task from a fixed bank of realistic local-store
-features, each given only its feature request and a passing round-trip test:
+44 independent generations from one Nexus-routed harness (Claude Code, model alias
+`auto`, no tools), one per task from a fixed bank of realistic local-store features,
+each given only its feature request and a passing round-trip test:
 
 | outcome | count |
 | --- | --- |
-| usable module returned | 10 |
-| reply contained no code (recorded, not hidden) | 2 |
-| passed the functional test but **lost committed data under a crash** | **2 of 10 (20%)** |
+| usable module returned | 40 |
+| reply contained no code (recorded, not hidden) | 4 |
 | failed the functional test | 0 |
+| **passed the functional test but lost committed data under a crash** | **2 of 40 (5%)** |
+| 95% confidence interval (Wilson) | 1.4% – 16.5% |
 
-Both unsafe generations were the same mistake: `open(path, "w")` on the live file.
-So the hypothesis holds, at a modest rate, on a small sample — not a claim about
-AI-generated software in general.
+Both unsafe generations made the same mistake: `open(path, "w")` on the live file.
+The other 38 wrote better code than the hypothesis assumed — usually a staging file
+plus `os.replace`. So the premise holds, weakly: a 5% defect rate in persistence code
+is still expensive, but it is not the epidemic a demo would like it to be.
+
+**I tested a confound and it did not hold.** A small snapshot can hide a defect,
+because one completed `write(2)` is atomic under a process-kill model. So the same
+40 modules were re-scored under a ~30 KB snapshot (several syscalls per save) and
+under a shorter-replacement scenario: `scripts/rescore.py` ran 116 further campaigns
+and found **the same two modules and no others**. The verdict is stable across
+workload sizes for this sample, which means the 5% is not an artefact of a small test
+payload.
 
 The paired experiment is the interesting part, and the result is **negative for
-us**: both arms repaired every failure they were shown. With a comparable budget
-and a plain "review for reliability" instruction, the same model reached
+us**: both arms repaired every failure they were shown. With a comparable budget and
+a plain "review for reliability" instruction, the same model reached
 temp-file-plus-rename without ever seeing a counterexample (baseline repaired 1/1,
-Powercut-assisted repaired 2/2). What Powercut added was not repair capability but
-*evidence and enforcement*: a failure nobody could argue with, a machine-checked
-acceptance criterion, and one Powercut-arm candidate that was rejected because it
-moved storage outside the verified directory (`unsupported`, not a pass).
+Powercut-assisted 2/2). Re-scoring the agent-patched modules independently: 18
+modules, **0 unsafe**, 1 inconclusive (it left the fault model). What Powercut added
+was not repair capability but *evidence and enforcement*: a failure nobody could
+argue with, a machine-checked acceptance criterion, and one Powercut-arm candidate
+that was rejected for moving storage outside the verified directory.
 
-Cost of the study: about $0.28 per generation, $0.26–$0.55 per repair arm, and
-1–3 s of extra wall time per verification campaign. The full rows, including the
-two unusable replies, are in `.powercut/bench-*/results.{json,csv}`.
+Cost, measured from the per-call telemetry: $0.08 per generation, $0.38 per
+baseline arm, $0.53 per Powercut arm, 1–3 s per verification campaign. Reproduce the
+pooled figures with `python scripts/pool_benchmarks.py`.
+
+**What this study does not show.** That Powercut makes an agent smarter, that 5%
+generalises beyond this interface, this harness and this week, or that the repair
+arms differ — at these sample sizes they do not.
+
+**What it does show.** Functional tests are blind to a class of defect real users
+hit; the failure is deterministic and reproducible; a model can be told exactly what
+it missed; and acceptance can be decided by a machine rather than by the author's
+confidence.
 
 ### Agent repair, with the verifier in charge
 
@@ -285,6 +320,7 @@ powercut/
   benchmark/    paired baseline vs Powercut study, task bank
   api/          FastAPI + SSE for the dashboard
   cli.py        scan · verify · suite · reproduce · report · repair · benchmark · serve
+examples/       a small app (order desk) whose own tests pass and whose store does not
 fixtures/       unsafe/atomic/SQLite/TinyDB controls + manifest with expectations
 tests/          oracle, workspace, agents, CLI, tracer, end-to-end engine
 frontend/       React + TypeScript dashboard

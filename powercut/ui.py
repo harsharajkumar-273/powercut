@@ -101,8 +101,8 @@ def verdict_block(run_dir_name: str, report: dict) -> str:
         kv("matrix", crash_matrix(report.get("points") or [])),
     ]
     functional = checks.get("functional") or {}
-    rows.append(kv("ordinary tests", paint("passing", "green") if functional.get("status") == "pass"
-                   else paint("failing", "red")))
+    rows.append(kv("uninterrupted", paint("round-trips", "green")
+                   if functional.get("status") == "pass" else paint("fails", "red")))
     if timing.get("overhead_ratio"):
         rows.append(kv("instrumentation", f"{timing['overhead_ratio']}× one save "
                                           f"({timing.get('plain_save_s')}s → "

@@ -24,6 +24,8 @@ Last updated: 2026-12-15 (build day 1 of 6).
 | FastAPI + SSE, live campaigns | works | `powercut serve` |
 | React dashboard | in progress | `frontend/` |
 | CI (unit, engine, docker image) | written, not yet run on GitHub | `.github/workflows/ci.yml` |
+| Example application with its own passing suite | works | `examples/order_desk` (6 pytest tests pass; Powercut fails it at `open_trunc`) |
+| Benchmark base-rate mode (`--generate-only`, `--samples`, Wilson interval) | works | `powercut benchmark` flags |
 
 ## Measured results
 
@@ -94,28 +96,29 @@ averaged away.
 
 ### Benchmark
 
-Four paired runs, aggregated (one aborted on a transient harness failure — fixed,
-and the rows it had already written are included; one stopped at its budget):
+Pooled over 5 benchmark runs (`python scripts/pool_benchmarks.py`):
 
 | | count |
 | --- | --- |
-| generation attempts | 12 |
-| usable modules | 10 |
-| replies with no code (recorded) | 2 |
+| generation attempts | 44 |
+| usable modules | 40 |
+| replies with no code (recorded) | 4 |
 | functional failures | 0 |
-| **crash-unsafe despite passing functional tests** | **2 of 10 (20%)** |
-| baseline arm final verdicts | 7 pass, 1 unsupported (n=8) |
-| Powercut arm final verdicts | 9 pass, 1 unsupported (n=10) |
-| failures repaired | baseline 1/1, Powercut 2/2 |
+| **crash-unsafe despite passing functional tests** | **2 of 40 (5.0%)** |
+| 95% Wilson interval | 1.4% – 16.5% |
+| baseline arm | n=8 · 7 pass · 1 unsupported · repaired 1 · $3.02 total ($0.38/arm) |
+| Powercut arm | n=10 · 9 pass · 1 unsupported · repaired 2 · $5.28 total ($0.53/arm) |
 
-Honest reading: the central hypothesis (functional tests miss crash-only data
-loss) is supported, at a modest rate and on a small sample. The differentiation
-hypothesis for repair is **not** supported by this data: with a comparable review
+Sensitivity check (`scripts/rescore.py`, 116 campaigns, no inference cost): the same
+40 generated modules re-scored under `ledger` (~30 KB, several writes per save) and
+`shrink` (shorter replacement) produced **the same two unsafe modules and no others**.
+The verdict is stable across workload size, so the 5% is not an artefact of a small
+payload. The 18 agent-patched modules re-scored to 0 unsafe and 1 inconclusive.
+
+Honest reading: the central hypothesis is supported weakly (5%, wide interval). The
+repair differentiation is **not** supported by this data: with a comparable review
 budget and no counterexample, the same harness fixed the one failure it was shown.
-What the counterexample buys is evidence and enforcement, not capability. Cost per
-arm: $0.26–$0.55; per verification campaign: 1–3 s.
-
-Raw rows: `.powercut/bench-*/results.json` and `results.csv`.
+What the counterexample buys is evidence and enforcement, not capability.
 
 ## Bugs found in Powercut itself (kept, because they were real)
 

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "run_id": "20261215T060118-tinydb-shrink-fb0809",
+ "run_id": "20261215T172046-tinydb-shrink-fb0809",
  "target": {
   "name": "tinydb",
   "kind": "upstream-adapter",
@@ -133,10 +133,10 @@
   }
  },
  "timing": {
-  "plain_save_s": 0.0234,
-  "traced_save_s": 0.1045,
-  "total_s": 5.7,
-  "overhead_ratio": 4.47
+  "plain_save_s": 0.0823,
+  "traced_save_s": 0.1619,
+  "total_s": 7.555,
+  "overhead_ratio": 1.97
  },
  "trace": [
   {
@@ -247,7 +247,7 @@
       "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAiYXdhaXRpbmcgc2hpcG1lbnQiLCAiT1JELTEwMyI6ICJjYW5jZWxsZWQifX19",
       "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
      },
-     "duration_s": 0.3549
+     "duration_s": 0.4982
     },
     {
      "status": "pass",
@@ -293,7 +293,7 @@
       "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAiYXdhaXRpbmcgc2hpcG1lbnQiLCAiT1JELTEwMyI6ICJjYW5jZWxsZWQifX19",
       "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
      },
-     "duration_s": 0.2909
+     "duration_s": 0.4953
     }
    ],
    "recovered": [
@@ -384,7 +384,7 @@
       "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAiYXdhaXRpbmcgc2hpcG1lbnQiLCAiT1JELTEwMyI6ICJjYW5jZWxsZWQifX19",
       "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
      },
-     "duration_s": 0.3406
+     "duration_s": 0.4917
     },
     {
      "status": "pass",
@@ -430,7 +430,7 @@
       "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAiYXdhaXRpbmcgc2hpcG1lbnQiLCAiT1JELTEwMyI6ICJjYW5jZWxsZWQifX19",
       "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
      },
-     "duration_s": 0.359
+     "duration_s": 0.4952
     }
    ],
    "recovered": [
@@ -507,8 +507,8 @@
      "unreadable": true,
      "storage_unreadable": true,
      "errors": [
-      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/app/.powercut/runs/20261215T060118-tinydb-shrink-fb0809/engine/data/store.py\", line 15, in load\n    snapshot = storage.read()\n               ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/tinydb/storages.py\", line 136, in read\n    return json.load(self._handle)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 293, in load\n    return loads(fp.read(),\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 341, in decode\n    raise JSONDecodeError(\"Extra data\", s, end)\njson.decoder.JSONDecodeError: Extra data: line 1 column 61 (char 60)",
-      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/app/.powercut/runs/20261215T060118-tinydb-shrink-fb0809/engine/data/store.py\", line 15, in load\n    snapshot = storage.read()\n               ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/tinydb/storages.py\", line 136, in read\n    return json.load(self._handle)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 293, in load\n    return loads(fp.read(),\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 341, in decode\n    raise JSONDecodeError(\"Extra data\", s, end)\njson.decoder.JSONDecodeError: Extra data: line 1 column 61 (char 60)"
+      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/run/data/store.py\", line 15, in load\n    snapshot = storage.read()\n               ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/tinydb/storages.py\", line 136, in read\n    return json.load(self._handle)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 293, in load\n    return loads(fp.read(),\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 341, in decode\n    raise JSONDecodeError(\"Extra data\", s, end)\njson.decoder.JSONDecodeError: Extra data: line 1 column 61 (char 60)",
+      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/run/data/store.py\", line 15, in load\n    snapshot = storage.read()\n               ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/tinydb/storages.py\", line 136, in read\n    return json.load(self._handle)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 293, in load\n    return loads(fp.read(),\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 341, in decode\n    raise JSONDecodeError(\"Extra data\", s, end)\njson.decoder.JSONDecodeError: Extra data: line 1 column 61 (char 60)"
      ],
      "lost_records": [
       "ORD-101"
@@ -519,7 +519,7 @@
       "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAic2VudCJ9fX0gc2hpcG1lbnQiLCAiT1JELTEwMyI6ICJjYW5jZWxsZWQifX19",
       "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
      },
-     "duration_s": 0.3568
+     "duration_s": 0.4898
     },
     {
      "status": "fail",
@@ -550,8 +550,8 @@
      "unreadable": true,
      "storage_unreadable": true,
      "errors": [
-      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/app/.powercut/runs/20261215T060118-tinydb-shrink-fb0809/engine/data/store.py\", line 15, in load\n    snapshot = storage.read()\n               ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/tinydb/storages.py\", line 136, in read\n    return json.load(self._handle)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 293, in load\n    return loads(fp.read(),\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 341, in decode\n    raise JSONDecodeError(\"Extra data\", s, end)\njson.decoder.JSONDecodeError: Extra data: line 1 column 61 (char 60)",
-      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/app/.powercut/runs/20261215T060118-tinydb-shrink-fb0809/engine/data/store.py\", line 15, in load\n    snapshot = storage.read()\n               ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/tinydb/storages.py\", line 136, in read\n    return json.load(self._handle)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 293, in load\n    return loads(fp.read(),\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 341, in decode\n    raise JSONDecodeError(\"Extra data\", s, end)\njson.decoder.JSONDecodeError: Extra data: line 1 column 61 (char 60)"
+      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/run/data/store.py\", line 15, in load\n    snapshot = storage.read()\n               ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/tinydb/storages.py\", line 136, in read\n    return json.load(self._handle)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 293, in load\n    return loads(fp.read(),\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 341, in decode\n    raise JSONDecodeError(\"Extra data\", s, end)\njson.decoder.JSONDecodeError: Extra data: line 1 column 61 (char 60)",
+      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/run/data/store.py\", line 15, in load\n    snapshot = storage.read()\n               ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/tinydb/storages.py\", line 136, in read\n    return json.load(self._handle)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 293, in load\n    return loads(fp.read(),\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 341, in decode\n    raise JSONDecodeError(\"Extra data\", s, end)\njson.decoder.JSONDecodeError: Extra data: line 1 column 61 (char 60)"
      ],
      "lost_records": [
       "ORD-101"
@@ -562,7 +562,7 @@
       "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAic2VudCJ9fX0gc2hpcG1lbnQiLCAiT1JELTEwMyI6ICJjYW5jZWxsZWQifX19",
       "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
      },
-     "duration_s": 0.3813
+     "duration_s": 0.5147
     }
    ],
    "recovered": [
@@ -632,8 +632,8 @@
      "unreadable": true,
      "storage_unreadable": true,
      "errors": [
-      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/app/.powercut/runs/20261215T060118-tinydb-shrink-fb0809/engine/data/store.py\", line 15, in load\n    snapshot = storage.read()\n               ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/tinydb/storages.py\", line 136, in read\n    return json.load(self._handle)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 293, in load\n    return loads(fp.read(),\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 341, in decode\n    raise JSONDecodeError(\"Extra data\", s, end)\njson.decoder.JSONDecodeError: Extra data: line 1 column 61 (char 60)",
-      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/app/.powercut/runs/20261215T060118-tinydb-shrink-fb0809/engine/data/store.py\", line 15, in load\n    snapshot = storage.read()\n               ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/tinydb/storages.py\", line 136, in read\n    return json.load(self._handle)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 293, in load\n    return loads(fp.read(),\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 341, in decode\n    raise JSONDecodeError(\"Extra data\", s, end)\njson.decoder.JSONDecodeError: Extra data: line 1 column 61 (char 60)"
+      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/run/data/store.py\", line 15, in load\n    snapshot = storage.read()\n               ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/tinydb/storages.py\", line 136, in read\n    return json.load(self._handle)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 293, in load\n    return loads(fp.read(),\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 341, in decode\n    raise JSONDecodeError(\"Extra data\", s, end)\njson.decoder.JSONDecodeError: Extra data: line 1 column 61 (char 60)",
+      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/run/data/store.py\", line 15, in load\n    snapshot = storage.read()\n               ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/tinydb/storages.py\", line 136, in read\n    return json.load(self._handle)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 293, in load\n    return loads(fp.read(),\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 341, in decode\n    raise JSONDecodeError(\"Extra data\", s, end)\njson.decoder.JSONDecodeError: Extra data: line 1 column 61 (char 60)"
      ],
      "lost_records": [
       "ORD-101"
@@ -644,7 +644,7 @@
       "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAic2VudCJ9fX0gc2hpcG1lbnQiLCAiT1JELTEwMyI6ICJjYW5jZWxsZWQifX19",
       "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
      },
-     "duration_s": 0.3771
+     "duration_s": 0.5594
     },
     {
      "status": "fail",
@@ -675,8 +675,8 @@
      "unreadable": true,
      "storage_unreadable": true,
      "errors": [
-      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/app/.powercut/runs/20261215T060118-tinydb-shrink-fb0809/engine/data/store.py\", line 15, in load\n    snapshot = storage.read()\n               ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/tinydb/storages.py\", line 136, in read\n    return json.load(self._handle)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 293, in load\n    return loads(fp.read(),\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 341, in decode\n    raise JSONDecodeError(\"Extra data\", s, end)\njson.decoder.JSONDecodeError: Extra data: line 1 column 61 (char 60)",
-      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/app/.powercut/runs/20261215T060118-tinydb-shrink-fb0809/engine/data/store.py\", line 15, in load\n    snapshot = storage.read()\n               ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/tinydb/storages.py\", line 136, in read\n    return json.load(self._handle)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 293, in load\n    return loads(fp.read(),\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 341, in decode\n    raise JSONDecodeError(\"Extra data\", s, end)\njson.decoder.JSONDecodeError: Extra data: line 1 column 61 (char 60)"
+      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/run/data/store.py\", line 15, in load\n    snapshot = storage.read()\n               ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/tinydb/storages.py\", line 136, in read\n    return json.load(self._handle)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 293, in load\n    return loads(fp.read(),\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 341, in decode\n    raise JSONDecodeError(\"Extra data\", s, end)\njson.decoder.JSONDecodeError: Extra data: line 1 column 61 (char 60)",
+      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/run/data/store.py\", line 15, in load\n    snapshot = storage.read()\n               ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/tinydb/storages.py\", line 136, in read\n    return json.load(self._handle)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 293, in load\n    return loads(fp.read(),\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 341, in decode\n    raise JSONDecodeError(\"Extra data\", s, end)\njson.decoder.JSONDecodeError: Extra data: line 1 column 61 (char 60)"
      ],
      "lost_records": [
       "ORD-101"
@@ -687,7 +687,7 @@
       "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAic2VudCJ9fX0gc2hpcG1lbnQiLCAiT1JELTEwMyI6ICJjYW5jZWxsZWQifX19",
       "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
      },
-     "duration_s": 0.3067
+     "duration_s": 0.4964
     }
    ],
    "recovered": [
@@ -769,7 +769,7 @@
       "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAic2VudCJ9fX0=",
       "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
      },
-     "duration_s": 0.3705
+     "duration_s": 0.4923
     },
     {
      "status": "pass",
@@ -811,7 +811,7 @@
       "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAic2VudCJ9fX0=",
       "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
      },
-     "duration_s": 0.4497
+     "duration_s": 0.5377
     }
    ],
    "recovered": [
@@ -896,7 +896,7 @@
       "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAic2VudCJ9fX0=",
       "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
      },
-     "duration_s": 0.7371
+     "duration_s": 0.5036
     },
     {
      "status": "pass",
@@ -938,7 +938,7 @@
       "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAic2VudCJ9fX0=",
       "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
      },
-     "duration_s": 0.3713
+     "duration_s": 0.5103
     }
    ],
    "recovered": [
@@ -983,19 +983,19 @@
   ]
  },
  "sandbox": {
-  "mode": "local",
-  "detail": "local Linux (7.0.14-linuxkit)",
-  "image": null,
-  "image_digest": null,
-  "engine_fingerprint": "e617d01c602e"
+  "mode": "docker",
+  "detail": "docker linux container (linux)",
+  "image": "powercut-engine:7675ba56ad1d",
+  "image_digest": "powercut-engine@sha256:f5c97b49329aa055bfd9e6c06df9df716f640dc7e6a1a9c6010d3ca25f9fcdaa",
+  "engine_fingerprint": "7675ba56ad1d"
  },
- "wall_s": 5.771,
+ "wall_s": 7.848,
  "meta": {
-  "created_at": "2026-12-15T06:01:24+00:00",
-  "command": "/usr/local/lib/python3.12/site-packages/pytest/__main__.py tests -q",
+  "created_at": "2026-12-15T17:20:54+00:00",
+  "command": "~/Downloads/fireworks/powercut/__main__.py suite",
   "scenario": "shrink",
   "repeats": 2,
   "powercut_version": "0.1.0",
-  "reproduce": "powercut reproduce 20261215T060118-tinydb-shrink-fb0809"
+  "reproduce": "powercut reproduce 20261215T172046-tinydb-shrink-fb0809"
  }
 }

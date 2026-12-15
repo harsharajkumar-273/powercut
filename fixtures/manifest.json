@@ -38,5 +38,14 @@
     "label": "Nexus-generated order store (Claude Code through Fireworks)",
     "expect": "pass",
     "why": "Written by the Nexus-connected agent for the order-status task during this build. Kept as a real generated artefact, verdict measured, not assumed."
+  },
+  {
+    "name": "order_desk",
+    "kind": "project",
+    "label": "Example app: order desk (application plus its own passing tests)",
+    "expect": {
+      "default": "fail"
+    },
+    "why": "The persistence layer of a small application whose ordinary test suite passes. Included because it is the claim the demo makes: conventional tests do not crash anything."
   }
 ]

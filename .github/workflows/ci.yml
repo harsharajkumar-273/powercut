@@ -32,6 +32,8 @@ jobs:
       - run: pip install pytest tinydb==4.8.2
       - name: tracer and engine tests
         run: python -m pytest tests -q
+      - name: the example app's own suite passes
+        run: python -m pytest examples/order_desk -q
       - name: engine self-check (detects the unsafe writer, clears the controls)
         run: python -m powercut selfcheck --local
       - name: control suite
@@ -45,6 +47,13 @@ jobs:
           test "$code" -eq 1
       - name: pass the build when a control is safe
         run: python -m powercut verify --target atomic_json --sandbox local --quiet
+      - name: fail the build on the example application
+        run: |
+          set +e
+          python -m powercut verify --target order_desk --sandbox local --quiet
+          code=$?
+          set -e
+          test "$code" -eq 1
 
   docker-image:
     name: engine image builds

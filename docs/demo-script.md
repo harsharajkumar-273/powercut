@@ -8,9 +8,11 @@ machine; no number is typed by hand.
 
 ```bash
 cd /Users/harsharajkumar/Downloads/fireworks
-python -m powercut scan --target unsafe_json     # must print FAIL
-python -m powercut scan --target atomic_json     # must print PASS
-python -m powercut serve --port 8000             # dashboard at 127.0.0.1:8000
+python -m pytest examples/order_desk -q         # 6 passed
+python -m powercut scan --target order_desk     # must print FAIL
+python -m powercut scan --target atomic_json    # must print PASS
+python -m powercut serve --port 8000            # dashboard at 127.0.0.1:8000
+scripts/demo.sh --no-agent                     # rehearse the beats end to end
 ```
 
 Have these tabs ready: **Overview**, a failing run's **Timeline**, the **Crash
@@ -20,7 +22,8 @@ matrix**, the **Repair workspace** with a verified repair, and **Benchmark**.
 
 | Time | On screen | Narration |
 | --- | --- | --- |
-| 0:00 | Terminal: `powercut scan --target unsafe_json` | "This application passes every test its developer wrote. Watch what happens when we interrupt one save." |
+| 0:00 | Terminal: `pytest examples/order_desk -q` → `6 passed` | "This application passes every test its developer wrote." |
+| 0:04 | `powercut scan --target order_desk` | "Watch what happens when we interrupt a single save." |
 | 0:06 | Terminal output: `FAIL fp01-… · 2 records lost` | "Three persistence operations. We crash the process at each one and restart it." |
 | 0:14 | Dashboard timeline | "The crash lands on line 16 — `open(..., 'w')` truncates the file before anything is written. The two committed orders are gone." |
 | 0:24 | Crash matrix, one red cell, click | "Every cell is a real kill and a real restart. The other two pass, and we say so." |

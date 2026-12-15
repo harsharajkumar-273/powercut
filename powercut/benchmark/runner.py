@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -170,6 +171,17 @@ def _row(task: str, arm: str, calls: list[dict], score: dict, initial: dict | No
     }
 
 
+def _wilson(successes: int, trials: int, z: float = 1.96) -> list[float] | None:
+    """95% Wilson score interval: the honest way to report a rate from a small n."""
+    if trials <= 0:
+        return None
+    p = successes / trials
+    denominator = 1 + z * z / trials
+    centre = (p + z * z / (2 * trials)) / denominator
+    spread = z * math.sqrt(p * (1 - p) / trials + z * z / (4 * trials * trials)) / denominator
+    return [round(max(0.0, centre - spread), 3), round(min(1.0, centre + spread), 3)]
+
+
 def _summary(rows: list[dict], repeats: int = 2) -> dict:
     generated = [r for r in rows if r["arm"] == "generated"]
     eligible = [r for r in generated if r["functional"]]
@@ -193,11 +205,19 @@ def _summary(rows: list[dict], repeats: int = 2) -> dict:
             "cost_usd": round(sum(r["cost_usd"] for r in group), 4),
             "inference_s": round(sum(r["inference_s"] for r in group), 1),
         }
+    unsafe = sum(r["failed_points_public"] > 0 for r in eligible)
     return {
         "generated_total": len(generated),
         "generated_functional": len(eligible),
         "generated_functional_rate": round(len(eligible) / len(generated), 3) if generated else None,
-        "generated_with_crash_failures": sum(r["failed_points_public"] > 0 for r in eligible),
+        "generated_with_crash_failures": unsafe,
+        "crash_unsafe": {
+            "k": unsafe,
+            "n": len(eligible),
+            "rate": round(unsafe / len(eligible), 3) if eligible else None,
+            "wilson95": _wilson(unsafe, len(eligible)),
+            "note": "denominator is usable generations; unusable replies are counted separately",
+        },
         "arms": arms,
         "methodology": {
             "public_scenario": PUBLIC_SCENARIO,
@@ -228,6 +248,8 @@ def benchmark(args) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     results = {"run_id": out_dir.name, "status": "running", "limit": limit,
                "turns": args.turns, "mode": args.mode, "max_usd": args.max_usd,
+               "samples": getattr(args, "samples", 1),
+               "generate_only": bool(getattr(args, "generate_only", False)),
                "nexus": detail, "rows": [], "started_at": _now()}
     from ..sandbox import Sandbox
 
@@ -247,17 +269,23 @@ def benchmark(args) -> int:
                 for row in rows:
                     writer.writerow({k: row.get(k) for k in fields})
 
+    shape = (f"{limit} tasks × {getattr(args, 'samples', 1)} samples"
+             if getattr(args, "generate_only", False)
+             else f"{limit} tasks × {args.turns} turns")
     print(ui.paint("POWERCUT benchmark", "bold")
-          + ui.paint(f" · {limit} tasks × {args.turns} turns · budget ${args.max_usd:.2f}", "grey"))
+          + ui.paint(f" · {shape} · budget ${args.max_usd:.2f}", "grey"))
     print(ui.kv("agent", detail))
 
     try:
-        for index, task in enumerate(TASK_BANK[:limit]):
+        samples = max(1, getattr(args, "samples", 1))
+        plan = [(task, sample) for task in TASK_BANK[:limit] for sample in range(samples)]
+        for index, (task, sample) in enumerate(plan):
             if spent > args.max_usd:
                 results["status"] = "budget-exhausted"
                 print(ui.paint(f"budget exhausted after {index} tasks", "yellow"))
                 break
-            directory = out_dir / task["id"]
+            directory = out_dir / (task["id"] if samples == 1
+                                   else f"{task['id']}-s{sample + 1}")
             directory.mkdir(exist_ok=True)
             generate_prompt = _prompt_for_generation(task)
             (directory / "generate.prompt.md").write_text(generate_prompt, encoding="utf-8")
@@ -274,7 +302,7 @@ def benchmark(args) -> int:
                     "regression": False, "turns": 0, "input_tokens": None,
                     "output_tokens": None, "inference_s": None, "cost_usd": 0.0,
                     "verification_run": None, "heldout_run": None,
-                    "model_reported": None, "note": failure,
+                    "model_reported": None, "note": failure, "sample": sample + 1,
                 })
                 checkpoint()
                 continue
@@ -298,6 +326,7 @@ def benchmark(args) -> int:
                     "cost_usd": _cost(reply["telemetry"]),
                     "verification_run": None, "heldout_run": None,
                     "model_reported": reply["telemetry"].get("model_reported"),
+                    "sample": sample + 1,
                 })
                 checkpoint()
                 continue
@@ -305,11 +334,15 @@ def benchmark(args) -> int:
             initial = _score(generated, f"{task['id']}-generated", sandbox, args, heldout=False)
             verify.write_json(directory / "generated.json", {
                 k: v for k, v in initial.items() if k != "report"})
-            results["rows"].append(_row(task["id"], "generated", [reply["telemetry"]],
-                                        initial, None, _cost(reply["telemetry"])))
+            row = _row(task["id"], "generated", [reply["telemetry"]], initial, None,
+                       _cost(reply["telemetry"]))
+            row["sample"] = sample + 1
+            results["rows"].append(row)
             checkpoint()
             print(f"  {task['id']:<12} generated · {ui.badge(initial['status'])} · "
                   f"{initial['failed_points']} failed boundary(ies)")
+            if getattr(args, "generate_only", False):
+                continue
             if not initial.get("functional"):
                 print(ui.paint("               functional failure: excluded from the repair arms",
                                "yellow"))
@@ -356,8 +389,10 @@ def benchmark(args) -> int:
                 verify.write_json(arm_dir / "final.json", {
                     k: v for k, v in final.items() if not k.endswith("_report")})
                 (arm_dir / "final.py").write_text(source, encoding="utf-8")
-                results["rows"].append(_row(task["id"], arm, calls, final, initial,
-                                            round(sum(_cost(c) for c in calls), 4)))
+                row = _row(task["id"], arm, calls, final, initial,
+                           round(sum(_cost(c) for c in calls), 4))
+                row["sample"] = sample + 1
+                results["rows"].append(row)
                 checkpoint()
                 print(f"               {arm:<9} {ui.badge(final['status'])} "
                       f"public · {ui.badge((final.get('heldout') or {}).get('status'))} held-out")

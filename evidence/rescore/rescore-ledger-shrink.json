@@ -1,0 +1,1190 @@
+{
+ "scenarios": [
+  "ledger",
+  "shrink"
+ ],
+ "modules": 58,
+ "rows": [
+  {
+   "module": "bench-20261215T055525/queue/generated.py",
+   "scenario": "ledger",
+   "status": "fail",
+   "failed_points": 4,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T170051-queue-ledger-1a6938",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T055525/queue/generated.py",
+   "scenario": "shrink",
+   "status": "fail",
+   "failed_points": 1,
+   "boundaries": 3,
+   "functional": true,
+   "run_id": "20261215T170059-queue-shrink-1a6938",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T055525/queue/baseline/final.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 9,
+   "functional": true,
+   "run_id": "20261215T170103-baseline-ledger-dd19b7",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T055525/queue/baseline/final.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T170114-baseline-shrink-dd19b7",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T055525/queue/powercut/final.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 8,
+   "functional": true,
+   "run_id": "20261215T170122-powercut-ledger-534900",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T055525/queue/powercut/final.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T170135-powercut-shrink-534900",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T055844/autosave/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 8,
+   "functional": true,
+   "run_id": "20261215T170142-autosave-ledger-c780bc",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T055844/autosave/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T170152-autosave-shrink-c780bc",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T055844/cart/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 8,
+   "functional": true,
+   "run_id": "20261215T170200-cart-ledger-b31cce",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T055844/cart/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T170217-cart-shrink-b31cce",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T055844/queue/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 8,
+   "functional": true,
+   "run_id": "20261215T170227-queue-ledger-32203e",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T055844/queue/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T170240-queue-shrink-32203e",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T055844/settings/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T170248-settings-ledger-3196f2",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T055844/settings/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T170256-settings-shrink-3196f2",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T055844/autosave/powercut/final.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 9,
+   "functional": true,
+   "run_id": "20261215T170303-powercut-ledger-0fbab1",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T055844/autosave/powercut/final.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T170319-powercut-shrink-0fbab1",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T055844/cart/baseline/final.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 9,
+   "functional": true,
+   "run_id": "20261215T170347-baseline-ledger-9fe4c5",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T055844/cart/baseline/final.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T170403-baseline-shrink-9fe4c5",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T055844/cart/powercut/final.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 9,
+   "functional": true,
+   "run_id": "20261215T170412-powercut-ledger-49fbc1",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T055844/cart/powercut/final.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T170425-powercut-shrink-49fbc1",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T055844/queue/baseline/final.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 9,
+   "functional": true,
+   "run_id": "20261215T170434-baseline-ledger-6e81c7",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T055844/queue/baseline/final.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T170447-baseline-shrink-6e81c7",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T055844/queue/powercut/final.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 9,
+   "functional": true,
+   "run_id": "20261215T170457-powercut-ledger-6c8686",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T055844/queue/powercut/final.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T170512-powercut-shrink-6c8686",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T055844/settings/baseline/final.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T170522-baseline-ledger-b289a3",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T055844/settings/baseline/final.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T170534-baseline-shrink-b289a3",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T055844/settings/powercut/final.py",
+   "scenario": "ledger",
+   "status": "unsupported",
+   "failed_points": 0,
+   "boundaries": 0,
+   "functional": true,
+   "run_id": "20261215T170547-powercut-ledger-1e5d10",
+   "detail": "the operation issued no traced persistence syscall"
+  },
+  {
+   "module": "bench-20261215T055844/settings/powercut/final.py",
+   "scenario": "shrink",
+   "status": "unsupported",
+   "failed_points": 0,
+   "boundaries": 0,
+   "functional": true,
+   "run_id": "20261215T170549-powercut-shrink-1e5d10",
+   "detail": "the operation issued no traced persistence syscall"
+  },
+  {
+   "module": "bench-20261215T061027/autosave/generated.py",
+   "scenario": "ledger",
+   "status": "fail",
+   "failed_points": 4,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T170554-autosave-ledger-1351d6",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T061027/autosave/generated.py",
+   "scenario": "shrink",
+   "status": "fail",
+   "failed_points": 1,
+   "boundaries": 3,
+   "functional": true,
+   "run_id": "20261215T170607-autosave-shrink-1351d6",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T061027/cart/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T170614-cart-ledger-6c0e72",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T061027/cart/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T170623-cart-shrink-6c0e72",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T061027/downloads/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 8,
+   "functional": true,
+   "run_id": "20261215T170638-downloads-ledger-be0e3b",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T061027/downloads/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T170648-downloads-shrink-be0e3b",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T061027/queue/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 8,
+   "functional": true,
+   "run_id": "20261215T170656-queue-ledger-564ae8",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T061027/queue/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T170706-queue-shrink-564ae8",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T061027/settings/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 7,
+   "functional": true,
+   "run_id": "20261215T170712-settings-ledger-8a1950",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T061027/settings/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 4,
+   "functional": true,
+   "run_id": "20261215T170722-settings-shrink-8a1950",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T061027/autosave/baseline/final.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 9,
+   "functional": true,
+   "run_id": "20261215T170728-baseline-ledger-0e7071",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T061027/autosave/baseline/final.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T170739-baseline-shrink-0e7071",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T061027/autosave/powercut/final.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 9,
+   "functional": true,
+   "run_id": "20261215T170747-powercut-ledger-c21f10",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T061027/autosave/powercut/final.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T170759-powercut-shrink-c21f10",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T061027/cart/baseline/final.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T170807-baseline-ledger-ea3d32",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T061027/cart/baseline/final.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T170815-baseline-shrink-ea3d32",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T061027/cart/powercut/final.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T170825-powercut-ledger-52dc1b",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T061027/cart/powercut/final.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T170833-powercut-shrink-52dc1b",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T061027/downloads/powercut/final.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 9,
+   "functional": true,
+   "run_id": "20261215T170841-powercut-ledger-88bb16",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T061027/downloads/powercut/final.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T170852-powercut-shrink-88bb16",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T061027/queue/baseline/final.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 9,
+   "functional": true,
+   "run_id": "20261215T170900-baseline-ledger-a6e02c",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T061027/queue/baseline/final.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T170909-baseline-shrink-a6e02c",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T061027/queue/powercut/final.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 9,
+   "functional": true,
+   "run_id": "20261215T170916-powercut-ledger-1ef449",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T061027/queue/powercut/final.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T170928-powercut-shrink-1ef449",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T061027/settings/baseline/final.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 9,
+   "functional": true,
+   "run_id": "20261215T170935-baseline-ledger-9fd9d2",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T061027/settings/baseline/final.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T170946-baseline-shrink-9fd9d2",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T061027/settings/powercut/final.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 9,
+   "functional": true,
+   "run_id": "20261215T170954-powercut-ledger-38e425",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T061027/settings/powercut/final.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T171004-powercut-shrink-38e425",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/autosave-s1/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T171012-autosave-s1-ledger-956aae",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/autosave-s1/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T171019-autosave-s1-shrink-956aae",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/autosave-s2/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T171025-autosave-s2-ledger-0d482c",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/autosave-s2/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T171032-autosave-s2-shrink-0d482c",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/cache-s1/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 8,
+   "functional": true,
+   "run_id": "20261215T171039-cache-s1-ledger-9011b7",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/cache-s1/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T171049-cache-s1-shrink-9011b7",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/cache-s2/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T171055-cache-s2-ledger-855e15",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/cache-s2/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T171102-cache-s2-shrink-855e15",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/cart-s1/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 8,
+   "functional": true,
+   "run_id": "20261215T171109-cart-s1-ledger-c94ab9",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/cart-s1/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T171120-cart-s1-shrink-c94ab9",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/cart-s2/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 8,
+   "functional": true,
+   "run_id": "20261215T171127-cart-s2-ledger-ef9a16",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/cart-s2/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T171137-cart-s2-shrink-ef9a16",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/checkpoint-s1/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T171143-checkpoint-s1-ledger-0b2860",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/checkpoint-s1/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T171152-checkpoint-s1-shrink-0b2860",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/checkpoint-s2/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T171200-checkpoint-s2-ledger-e25b21",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/checkpoint-s2/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T171209-checkpoint-s2-shrink-e25b21",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/downloads-s1/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 8,
+   "functional": true,
+   "run_id": "20261215T171217-downloads-s1-ledger-7a20d4",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/downloads-s1/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T171228-downloads-s1-shrink-7a20d4",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/downloads-s2/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T171235-downloads-s2-ledger-7427b4",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/downloads-s2/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T171243-downloads-s2-shrink-7427b4",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/inventory-s1/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 7,
+   "functional": true,
+   "run_id": "20261215T171251-inventory-s1-ledger-21e8f1",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/inventory-s1/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 4,
+   "functional": true,
+   "run_id": "20261215T171259-inventory-s1-shrink-21e8f1",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/inventory-s2/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 8,
+   "functional": true,
+   "run_id": "20261215T171305-inventory-s2-ledger-b86ead",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/inventory-s2/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T171314-inventory-s2-shrink-b86ead",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/journal-s1/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 10,
+   "functional": true,
+   "run_id": "20261215T171322-journal-s1-ledger-38fb54",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/journal-s1/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 10,
+   "functional": true,
+   "run_id": "20261215T171334-journal-s1-shrink-38fb54",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/journal-s2/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T171345-journal-s2-ledger-6afbd3",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/journal-s2/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T171354-journal-s2-shrink-6afbd3",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/ledger-s1/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T171401-ledger-s1-ledger-eb65e8",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/ledger-s1/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T171411-ledger-s1-shrink-eb65e8",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/ledger-s2/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T171419-ledger-s2-ledger-9a6cf4",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/ledger-s2/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T171427-ledger-s2-shrink-9a6cf4",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/metrics-s1/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 9,
+   "functional": true,
+   "run_id": "20261215T171433-metrics-s1-ledger-254571",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/metrics-s1/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T171445-metrics-s1-shrink-254571",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/metrics-s2/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T171453-metrics-s2-ledger-c9b72a",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/metrics-s2/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T171501-metrics-s2-shrink-c9b72a",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/notifications-s1/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T171510-notifications-s1-ledger-7d146c",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/notifications-s1/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T171525-notifications-s1-shrink-7d146c",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/notifications-s2/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 8,
+   "functional": true,
+   "run_id": "20261215T171537-notifications-s2-ledger-9c11d4",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/notifications-s2/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T171553-notifications-s2-shrink-9c11d4",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/outbox-s1/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T171602-outbox-s1-ledger-66ea50",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/outbox-s1/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T171611-outbox-s1-shrink-66ea50",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/outbox-s2/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T171622-outbox-s2-ledger-b0ec57",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/outbox-s2/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T171635-outbox-s2-shrink-b0ec57",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/preferences-s1/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 9,
+   "functional": true,
+   "run_id": "20261215T171642-preferences-s1-ledger-8b20b9",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/preferences-s1/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T171653-preferences-s1-shrink-8b20b9",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/preferences-s2/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T171701-preferences-s2-ledger-941932",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/preferences-s2/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T171708-preferences-s2-shrink-941932",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/queue-s2/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T171716-queue-s2-ledger-b21c82",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/queue-s2/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 6,
+   "functional": true,
+   "run_id": "20261215T171724-queue-s2-shrink-b21c82",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/sessions-s2/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 8,
+   "functional": true,
+   "run_id": "20261215T171733-sessions-s2-ledger-9ca2c5",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/sessions-s2/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T171744-sessions-s2-shrink-9ca2c5",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/settings-s1/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 8,
+   "functional": true,
+   "run_id": "20261215T171750-settings-s1-ledger-9ff613",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/settings-s1/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T171800-settings-s1-shrink-9ff613",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/settings-s2/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 8,
+   "functional": true,
+   "run_id": "20261215T171808-settings-s2-ledger-6fe288",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/settings-s2/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T171819-settings-s2-shrink-6fe288",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/todos-s1/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 8,
+   "functional": true,
+   "run_id": "20261215T171827-todos-s1-ledger-e7c405",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/todos-s1/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T171837-todos-s1-shrink-e7c405",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/todos-s2/generated.py",
+   "scenario": "ledger",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 8,
+   "functional": true,
+   "run_id": "20261215T171843-todos-s2-ledger-eb6e12",
+   "detail": null
+  },
+  {
+   "module": "bench-20261215T165029/todos-s2/generated.py",
+   "scenario": "shrink",
+   "status": "pass",
+   "failed_points": 0,
+   "boundaries": 5,
+   "functional": true,
+   "run_id": "20261215T171852-todos-s2-shrink-eb6e12",
+   "detail": null
+  }
+ ],
+ "duration_s": 1087.7,
+ "summary": {
+  "ledger": {
+   "n": 58,
+   "unsafe": 2,
+   "unsupported": 1,
+   "modules": [
+    "bench-20261215T055525/queue/generated.py",
+    "bench-20261215T061027/autosave/generated.py"
+   ]
+  },
+  "shrink": {
+   "n": 58,
+   "unsafe": 2,
+   "unsupported": 1,
+   "modules": [
+    "bench-20261215T055525/queue/generated.py",
+    "bench-20261215T061027/autosave/generated.py"
+   ]
+  }
+ }
+}
