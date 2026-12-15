@@ -3,7 +3,7 @@
 Living record of what exists, what was measured, and what is still open. All
 numbers below come from artifacts in `.powercut/`; nothing here is projected.
 
-Last updated: 2026-12-15 (build day 1 of 6).
+Last updated: 2026-12-15, after `powercut routes` and `runs --prune`.
 
 ## Working now
 
@@ -22,10 +22,12 @@ Last updated: 2026-12-15 (build day 1 of 6).
 | Held-out verification for every accepted patch | works | `repair/iteration-*/verification.json` |
 | Paired benchmark (baseline vs Powercut) | works | `.powercut/bench-*/results.{json,csv}` |
 | FastAPI + SSE, live campaigns | works | `powercut serve` |
-| React dashboard | in progress | `frontend/` |
+| React dashboard (7 views, live scan SSE) | works | `frontend/`, `powercut serve` |
+| `powercut routes` — observed Nexus routing | works | `powercut routes`, 81 calls |
 | CI (unit, engine, docker image) | written, not yet run on GitHub | `.github/workflows/ci.yml` |
 | Example application with its own passing suite | works | `examples/order_desk` (6 pytest tests pass; Powercut fails it at `open_trunc`) |
 | Benchmark base-rate mode (`--generate-only`, `--samples`, Wilson interval) | works | `powercut benchmark` flags |
+| `runs --prune N` (written by the Nexus agent) | works | `tests/test_cli.py`, `docs/nexus-development/prune/` |
 
 ## Measured results
 
@@ -158,6 +160,24 @@ What the counterexample buys is evidence and enforcement, not capability.
    `worker.py`, `nexus.py`, `contracts.py`, `benchmark.py`) beside the packages
    that replaced them. Removed; nothing imported them.
 
+## Nexus routing, as observed
+
+`nexus model list --json` reports `count: 1` (`auto`); requesting a specific id
+fails with "isn't in this account's model list". The *served* model is still
+reported by the gateway on every assistant message, so `powercut routes` aggregates
+it from the recorded event streams (no inference, 81 calls, 248 messages):
+
+| served model | share | calls | cost (apportioned) |
+| --- | --- | --- | --- |
+| `deepseek-v4p1-flash-1017-ultrafast` | 64.9% | 49 | $9.19 |
+| `glm-5p3` | 29.8% | 27 | $2.43 |
+| `deepseek-v4p1-flash-1214-ultrafast` | 5.2% | 7 | $0.33 |
+
+One pruning task (32 s, $0.38) was served by all three. Cost is apportioned by
+message share because the harness reports cost per requested alias. A per-model
+*quality* comparison is not possible on this account, and no routing rationale is
+claimed.
+
 ## Known limitations
 
 See `docs/limitations.md`. Headlines: process-crash model only (no power loss),
@@ -166,7 +186,8 @@ writer, local filesystem only, the tracer is not a sandbox, small samples.
 
 ## Open items
 
-- Frontend build and the five required views (in progress, delegated).
+- Frontend build and the five required views: done, verified against the live API.
+- `docs/nexus-development.md` — the required log of what the agent wrote.
 - Full 10–12 task benchmark: running; results land in `.powercut/bench-*`.
 - A second genuine upstream reproduction (candidates researched; see
   `docs/reproduction.md`). Time-boxed: the TinyDB case is solid, a second one is
