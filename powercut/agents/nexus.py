@@ -102,14 +102,15 @@ def available() -> tuple[bool, str]:
                   f"{status['inference_host']} · key in {status['key_storage']}")
 
 
-def _command(mode: str, budget: float, workspace: Path | None) -> list[str]:
+def _command(mode: str, budget: float, workspace: Path | None,
+             model: str = "auto", tools: str | None = None) -> list[str]:
     command = [HARNESS, "-p", "--output-format", "stream-json", "--verbose",
-               "--model", "auto", "--strict-mcp-config",
+               "--model", model, "--strict-mcp-config",
                "--no-session-persistence", f"--max-budget-usd={budget:.2f}"]
     if mode == "oneshot":
         command += ["--tools", ""]
     elif mode == "tools":
-        command += ["--tools", "Read,Write,Edit,Bash,Glob,Grep",
+        command += ["--tools", tools or "Read,Write,Edit,Bash,Glob,Grep",
                     "--permission-mode", "acceptEdits"]
         if workspace:
             command += ["--add-dir", str(workspace)]
@@ -180,14 +181,15 @@ def extract_source(text: str) -> str:
 
 def ask(prompt: str, *, workspace: Path | None = None, mode: str = "oneshot",
         budget: float = 0.60, timeout: float = DEFAULT_TIMEOUT,
-        system: str | None = None, evidence: Path | None = None) -> dict:
+        system: str | None = None, evidence: Path | None = None,
+        model: str = "auto", tools: str | None = None) -> dict:
     """One agent call through Nexus. Returns text plus reported telemetry."""
     if mode not in ("oneshot", "tools"):
         raise ValueError(f"unknown mode {mode!r}")
     status = nexus_status()
     if not status["signed_in"]:
         raise RuntimeError("Nexus is not signed in (run `nexus login`)")
-    command = _command(mode, budget, workspace)
+    command = _command(mode, budget, workspace, model, tools)
     if system:
         command += ["--append-system-prompt", system]
     started = time.perf_counter()
@@ -201,13 +203,15 @@ def ask(prompt: str, *, workspace: Path | None = None, mode: str = "oneshot",
     telemetry.update({
         "agent": "Claude Code",
         "mode": mode,
-        "requested_model": "auto",
+        "requested_model": model,
         "gateway": status.get("inference_host") or GATEWAY,
         "nexus_cli": status.get("cli_version"),
         "wall_s": wall,
         "exit_code": result.returncode,
-        "routing_note": "Nexus Auto chose the backend model; only the reported alias and "
-                        "usage are observable here.",
+        "routing_note": ("Nexus Auto chose the backend model; only the reported alias and "
+                         "usage are observable here." if model == "auto" else
+                         "A specific model was requested from the Nexus catalog; the "
+                         "reported alias and usage are what the harness observed."),
         "prompt_sha256": _sha(prompt),
         "text_sha256": _sha(text),
         "reply_chars": len(text),
