@@ -81,11 +81,16 @@ a claim about TinyDB's documented guarantees.
 
 ### Nexus repair loop
 
-`powercut repair <run>` on the unsafe writer: iteration 1 returned a candidate
-that the verifier still could not certify (it discovered boundaries the candidate
-did not make deterministic); iteration 2 was accepted, verified on both the public
-scenario and the held-out scenario. Total: 2 iterations, $0.100 of inference,
-model alias `auto`, no tools.
+`powercut repair <run>` on the unsafe writer, run twice with different samples:
+
+- first run: iteration 1 returned a candidate the verifier would not certify (it
+  left boundaries non-deterministic); iteration 2 was accepted on both the public
+  and the held-out scenario — 2 iterations, $0.100;
+- later run on the same target: accepted in **1 iteration for $0.041**.
+
+Model alias `auto`, no tools, costs as reported by the harness. Both summaries are
+in `repair/summary.json`; the variance is sampling and is reported rather than
+averaged away.
 
 ### Benchmark
 
