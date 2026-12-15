@@ -30,7 +30,7 @@ def test_rejects_a_reply_without_source():
 
 
 @pytest.mark.parametrize("secret", [
-    "fw_BwVQtjxXwJK3MWkcq6Qrg5sEmj3CmNrq5mR2womWupuv",
+    "fw_EXAMPLEfixtureNotARealKey0123456789ab",
     "sk-abcdefghijklmnopqrstuvwx",
     "authorization: Bearer abc",
     "api_key = 1234",

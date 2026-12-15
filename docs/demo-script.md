@@ -7,7 +7,7 @@ machine; no number is typed by hand.
 ## Before recording
 
 ```bash
-cd /Users/harsharajkumar/Downloads/fireworks
+cd ~/code/powercut     # or wherever you cloned it
 python -m pytest examples/order_desk -q         # 6 passed
 python -m powercut scan --target order_desk     # must print FAIL
 python -m powercut scan --target atomic_json    # must print PASS
