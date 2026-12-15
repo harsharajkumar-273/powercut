@@ -22,8 +22,10 @@ Checked on 2026-12-15 against the working tree, locally, on macOS.
   (`license = { text = "MIT" }`); the README closes on the same statement.
 - [x] **First commit.** Branch `main`, committed from the first working vertical
   slice onwards; `git log --oneline` is the record of what landed when.
-- [ ] **Public remote.** No remote is configured yet, so CI has not run on GitHub and
-  nothing is published. Publishing needs the owner's go-ahead.
+- [~] **Remote.** Pushed to `github.com/harsharajkumar-273/powercut` as a **private**
+  repository on the owner's instruction. CI runs green there (unit, engine, image).
+  Flipping it public is one command the owner runs: `gh repo edit --visibility public
+  --accept-visibility-change-consequences`.
 
 ## 2. README
 
@@ -105,7 +107,13 @@ Checked on 2026-12-15 against the working tree, locally, on macOS.
   62 tests, the example app's 6 tests, `selfcheck` 10/10, the control suite 18/18, the
   three `verify` gates returning 1/0/1 as the workflow asserts, the Dockerfile
   building, and the engine image detecting the unsafe writer inside `--network none`.
-- [ ] **CI has never run on a remote.** `.github/workflows/ci.yml` defines unit,
+- [x] **CI has run on a remote and is green.** Run
+  [49618372362](https://github.com/harsharajkumar-273/powercut/actions/runs/49618372362):
+  unit, engine (native ptrace) and docker-image all pass. The first run failed for two
+  real reasons, both fixed before the second: `auto` selected the container on a
+  Docker-capable runner, and in container mode the engine's `report.json` came back
+  root-owned so the annotate step hit `EACCES`. `POWERCUT_SANDBOX` now pins the mode.
+- [x] **Historical note.** `.github/workflows/ci.yml` defines unit,
   engine (tracer tests, self-check, control suite, expected-failure gate) and
   docker-image jobs, but it has only been read, not executed on GitHub.
 

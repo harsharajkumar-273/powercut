@@ -186,6 +186,15 @@ What the counterexample buys is evidence and enforcement, not capability.
    `worker.py`, `nexus.py`, `contracts.py`, `benchmark.py`) beside the packages
    that replaced them. Removed; nothing imported them.
 
+## Remote CI
+
+Pushed to a private GitHub repository (owner's choice) and the workflow is green
+there: unit, engine (native Linux ptrace, pinned with `POWERCUT_SANDBOX=local`) and
+the Docker-image job, run 49618372362. The first remote run failed and earned its
+keep: `auto` silently chose the container on a Docker-capable runner, and in
+container mode the engine's `report.json` is root-owned, so annotating it raised
+`EACCES` for the invoking user. Both are fixed; the second run is green.
+
 ## Presentation fixes after review
 
 Four published inconsistencies were reported and all four were real: the generation
