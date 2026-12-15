@@ -64,8 +64,8 @@ def _trace(report: dict) -> str:
     return "\n".join(rows) + "\n"
 
 
-def counterexample(report: dict, source: str, *, history: list[dict] | None = None,
-                   scenario: str = "orders") -> str:
+def counterexample(report: dict, source: str, *,
+                   history: list[dict] | None = None) -> str:
     checks = report.get("checks") or {}
     scenario_data = report.get("scenario") or {}
     failures = [p for p in report.get("points") or [] if p["status"] == "fail"]

@@ -17,6 +17,8 @@ REPO = Path(__file__).resolve().parent.parent
 RUNS = Path.cwd() / ".powercut" / "runs"
 OUT = REPO / "evidence"
 SECRET = re.compile(r"(fw_[A-Za-z0-9]{16,}|sk-[A-Za-z0-9\-_]{16,})")
+# Absolute home-directory paths end up in recorded command lines; drop them.
+HOME_PATH = re.compile(r"/(?:Users|home)/[^/\s]+")
 
 
 def _load(path: Path) -> dict:
@@ -27,6 +29,15 @@ def _newest(match) -> list[Path]:
     runs = [p for p in RUNS.glob("*/report.json") if p.parent.is_dir()]
     picked = [p.parent for p in runs if match(_load(p))]
     return sorted(picked, reverse=True)
+
+
+def _scrub(path: Path) -> None:
+    if path.suffix not in {".json", ".jsonl", ".csv", ".md", ".txt", ".patch", ".py"}:
+        return
+    text = path.read_text(encoding="utf-8", errors="replace")
+    scrubbed = HOME_PATH.sub("~", SECRET.sub("[redacted]", text))
+    if scrubbed != text:
+        path.write_text(scrubbed, encoding="utf-8")
 
 
 def _copy_run(run: Path, name: str) -> dict:
@@ -107,12 +118,18 @@ def main() -> int:
             "summary": payload.get("summary"),
         })
 
+    for path in OUT.rglob("*"):
+        if path.is_file():
+            _scrub(path)
+
     leaked = []
     for path in OUT.rglob("*"):
         if path.is_file() and path.suffix in {".json", ".jsonl", ".py", ".md", ".txt", ".csv"}:
-            if SECRET.search(path.read_text(encoding="utf-8", errors="replace")):
+            text = path.read_text(encoding="utf-8", errors="replace")
+            if SECRET.search(text) or HOME_PATH.search(text):
                 leaked.append(str(path.relative_to(OUT)))
-    bundle["credential_scan"] = {"clean": not leaked, "files": leaked}
+    bundle["credential_scan"] = {"clean": not leaked, "files": leaked,
+                                 "checked": "credentials and absolute home paths"}
     (OUT / "index.json").write_text(json.dumps(bundle, indent=1), encoding="utf-8")
 
     print(f"evidence → {OUT}")

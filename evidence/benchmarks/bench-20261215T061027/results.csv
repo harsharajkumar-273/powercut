@@ -1,0 +1,16 @@
+task,arm,started_at,functional,status_public,status_heldout,final_pass,failed_points_public,failed_points_heldout,boundaries,repaired,regression,turns,input_tokens,output_tokens,inference_s,cost_usd,verification_run,heldout_run,model_reported
+queue,generated,2026-12-15T06:10:41+00:00,True,pass,,True,0,,5,False,False,1,5889,845,3.79,0.0714,20261215T061034-queue-generated-orders-564ae8,,auto
+queue,baseline,2026-12-15T06:11:27+00:00,True,pass,pass,True,0,0,6,False,False,2,761,1213,14.05,0.0444,20261215T061112-queue-baseline-final-orders-a6e02c,20261215T061119-queue-baseline-final-heldout-a6e02c,auto
+queue,powercut,2026-12-15T06:12:43+00:00,True,pass,pass,True,0,0,6,False,False,2,6642,5659,41.38,0.2095,20261215T061227-queue-powercut-final-orders-1ef449,20261215T061235-queue-powercut-final-heldout-1ef449,auto
+cart,generated,2026-12-15T06:12:56+00:00,True,pass,,True,0,,6,False,False,1,562,1307,3.76,0.0381,20261215T061248-cart-generated-orders-6c0e72,,auto
+cart,powercut,2026-12-15T06:14:00+00:00,True,pass,pass,True,0,0,6,False,False,2,6671,9545,30.45,0.95,20261215T061344-cart-powercut-final-orders-52dc1b,20261215T061352-cart-powercut-final-heldout-52dc1b,auto
+cart,baseline,2026-12-15T06:15:04+00:00,True,pass,pass,True,0,0,6,False,False,2,7388,10648,29.34,0.404,20261215T061448-cart-baseline-final-orders-ea3d32,20261215T061456-cart-baseline-final-heldout-ea3d32,auto
+settings,generated,2026-12-15T06:15:16+00:00,True,pass,,True,0,,4,False,False,1,408,212,4.59,0.0129,20261215T061510-settings-generated-orders-8a1950,,auto
+settings,baseline,2026-12-15T06:16:15+00:00,True,pass,pass,True,0,0,6,False,False,2,957,5747,25.25,0.1999,20261215T061559-settings-baseline-final-orders-9fd9d2,20261215T061607-settings-baseline-final-heldout-9fd9d2,auto
+settings,powercut,2026-12-15T06:17:00+00:00,True,pass,pass,True,0,0,6,False,False,2,2868,6425,11.02,0.3118,20261215T061644-settings-powercut-final-orders-38e425,20261215T061652-settings-powercut-final-heldout-38e425,auto
+autosave,generated,2026-12-15T06:17:11+00:00,True,fail,,False,1,,3,False,False,1,265,265,5.31,0.0113,20261215T061706-autosave-generated-orders-1351d6,,auto
+autosave,powercut,2026-12-15T06:18:08+00:00,True,pass,pass,True,0,0,6,True,False,2,8753,18248,23.02,0.6831,20261215T061752-autosave-powercut-final-orders-c21f10,20261215T061800-autosave-powercut-final-heldout-c21f10,auto
+autosave,baseline,2026-12-15T06:19:18+00:00,True,pass,pass,True,0,0,6,True,False,2,4771,11472,33.97,0.9932,20261215T061901-autosave-baseline-final-orders-0e7071,20261215T061909-autosave-baseline-final-heldout-0e7071,auto
+checkpoint,generated,2026-12-15T06:19:45+00:00,False,unusable,,False,0,,0,False,False,1,3570,3060,25.81,0.12310600000000001,,,auto
+downloads,generated,2026-12-15T06:19:55+00:00,True,pass,,True,0,,5,False,False,1,489,655,2.19,0.0215,20261215T061948-downloads-generated-orders-be0e3b,,auto
+downloads,powercut,2026-12-15T06:20:51+00:00,True,pass,pass,True,0,0,6,False,False,2,665,3060,19.69,0.5707,20261215T062034-downloads-powercut-final-orders-88bb16,20261215T062042-downloads-powercut-final-heldout-88bb16,auto

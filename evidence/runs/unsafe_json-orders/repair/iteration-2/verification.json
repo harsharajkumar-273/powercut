@@ -1,0 +1,142 @@
+{
+ "public": {
+  "status": "pass",
+  "detail": null,
+  "functional": "pass",
+  "acknowledged": "pass",
+  "boundaries": 1,
+  "counts": {
+   "pass": 2,
+   "fail": 0,
+   "unsupported": 0,
+   "inconclusive": 0
+  },
+  "failures": [],
+  "unreached": [],
+  "trace": [
+   {
+    "op": "rename",
+    "path": "orders.json",
+    "src": "orders.json.tmp",
+    "flags": 0,
+    "phase": "exit",
+    "index": 1,
+    "line": 23
+   }
+  ],
+  "timing": {
+   "plain_save_s": 0.0796,
+   "traced_save_s": 0.1698,
+   "total_s": 2.352,
+   "overhead_ratio": 2.13
+  },
+  "scenario": {
+   "name": "orders",
+   "notes": "Growth: the operation appends one committed record.",
+   "operation": {
+    "kind": "save",
+    "payload": {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    }
+   },
+   "initial": {
+    "ORD-101": "paid",
+    "ORD-102": "packed"
+   },
+   "allowed_recovery": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    }
+   ],
+   "protected": {
+    "ORD-101": "paid",
+    "ORD-102": "packed"
+   },
+   "deleted": {},
+   "contract_sha256": "a73fc99ec128634a14108699ffb69a5b78135088359ab99824958cf1332a2ac0"
+  },
+  "run_id": "20261215T055004-unsafe-json-orders-2652ff"
+ },
+ "heldout": {
+  "status": "pass",
+  "detail": null,
+  "functional": "pass",
+  "acknowledged": "pass",
+  "boundaries": 1,
+  "counts": {
+   "pass": 2,
+   "fail": 0,
+   "unsupported": 0,
+   "inconclusive": 0
+  },
+  "failures": [],
+  "unreached": [],
+  "trace": [
+   {
+    "op": "rename",
+    "path": "orders.json",
+    "src": "orders.json.tmp",
+    "flags": 0,
+    "phase": "exit",
+    "index": 1,
+    "line": 23
+   }
+  ],
+  "timing": {
+   "plain_save_s": 0.0786,
+   "traced_save_s": 0.1634,
+   "total_s": 2.366,
+   "overhead_ratio": 2.08
+  },
+  "scenario": {
+   "name": "heldout",
+   "notes": "Held-out case. Never shown to a repair agent; used only for final scoring.",
+   "operation": {
+    "kind": "save",
+    "payload": {
+     "a": "\u03a9",
+     "b": "y",
+     "z": "7",
+     "d": "kept"
+    }
+   },
+   "initial": {
+    "a": "\u03a9",
+    "b": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "c": "0",
+    "d": "kept"
+   },
+   "allowed_recovery": [
+    {
+     "a": "\u03a9",
+     "b": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "c": "0",
+     "d": "kept"
+    },
+    {
+     "a": "\u03a9",
+     "b": "y",
+     "z": "7",
+     "d": "kept"
+    }
+   ],
+   "protected": {
+    "a": "\u03a9",
+    "d": "kept"
+   },
+   "deleted": {
+    "c": "0"
+   },
+   "contract_sha256": "333ea0e820b930a8d3d1e7a740421a57edcd1937bd91a3b237308fb05b2cd6ae"
+  },
+  "run_id": "20261215T055007-unsafe-json-heldout-2652ff"
+ }
+}

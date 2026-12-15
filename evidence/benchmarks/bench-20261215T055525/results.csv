@@ -1,0 +1,4 @@
+task,arm,started_at,functional,status_public,status_heldout,final_pass,failed_points_public,failed_points_heldout,boundaries,repaired,regression,turns,input_tokens,output_tokens,inference_s,cost_usd,verification_run,heldout_run,model_reported
+queue,generated,2026-12-15T05:55:37+00:00,True,fail,,False,1,,3,False,False,1,497,1725,4.61,0.0969,20261215T055532-queue-generated-orders-1a6938,,auto
+queue,baseline,2026-12-15T05:55:49+00:00,True,unsupported,unsupported,False,0,0,0,False,False,1,5938,2757,5.73,0.1955,20261215T055545-queue-baseline-final-orders-dd19b7,20261215T055547-queue-baseline-final-heldout-dd19b7,auto
+queue,powercut,2026-12-15T05:56:17+00:00,True,pass,pass,True,0,0,5,True,False,1,778,376,5.91,0.2113,20261215T055603-queue-powercut-final-orders-534900,20261215T055610-queue-powercut-final-heldout-534900,auto

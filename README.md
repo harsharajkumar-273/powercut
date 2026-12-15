@@ -134,18 +134,25 @@ separately. `unsupported` and `inconclusive` never count as a pass.
 
 ## Measured results
 
-Control suite (`powercut suite`, 5 targets × 2 scenarios, 2 attempts per
+Control suite (`powercut suite`, 5 targets × 4 scenarios, 2 attempts per
 boundary). Expectations are stated in `fixtures/manifest.json` before measurement;
-10/10 campaigns matched.
+20/20 campaigns matched. Rows below are the `orders`/`shrink` pair; `ledger`
+(≈30 KB, several `write(2)` calls) and `unicode` behave the same way — except that
+`unsafe_json` then fails **4 of 6** boundaries instead of 1, because a snapshot
+that large is written in several pieces and can be torn.
 
 | target | scenario | boundaries | failing | verdict |
 | --- | --- | --- | --- | --- |
 | `unsafe_json` — in-place overwrite | orders / shrink | 3 | 1 | **fail** (expected) |
+| `unsafe_json` | ledger / unicode | 6 / 3 | 4 / 1 | **fail** (expected) |
 | `atomic_json` — staging + rename | orders / shrink | 5 | 0 | pass (expected) |
+| `atomic_json` | ledger / unicode | 8 / 5 | 0 | pass (expected) |
 | `sqlite_store` — transaction, DELETE journal, `synchronous=FULL` | orders / shrink | 23 | 0 | pass (expected) |
+| `sqlite_store` | ledger / unicode | 63 / 23 | 0 | pass (expected) |
 | `tinydb` 4.8.2 — `JSONStorage` (PyPI wheel, sha256 pinned) | orders (growth) | 6 | 0 | pass (measured) |
-| `tinydb` 4.8.2 | shrink | 6 | 2 | **fail** (expected) |
+| `tinydb` 4.8.2 | shrink / unicode | 6 | 2 | **fail** (expected on shrink, measured on unicode) |
 | `nexus_orders` — written by the agent during this build | orders / shrink | 5 | 0 | pass (expected) |
+| `nexus_orders` | ledger / unicode | 8 / 5 | 0 | pass (expected) |
 
 Instrumentation overhead, measured across 86 recorded campaigns: a traced save
 costs **1.4×–4.4×** an untraced one in the Docker sandbox (median 2.1×) and
@@ -171,6 +178,36 @@ reproduces the documented in-place-rewrite risk (TinyDB issue #467) at the stora
 layer, and does not claim TinyDB promises crash atomicity. When the snapshot grows
 the same code passes, which is exactly why round-trip tests miss this.
 
+### Does AI-generated persistence code lose data?
+
+Twelve independent generations from one Nexus-routed harness (Claude Code, model
+alias `auto`, no tools), one per task from a fixed bank of realistic local-store
+features, each given only its feature request and a passing round-trip test:
+
+| outcome | count |
+| --- | --- |
+| usable module returned | 10 |
+| reply contained no code (recorded, not hidden) | 2 |
+| passed the functional test but **lost committed data under a crash** | **2 of 10 (20%)** |
+| failed the functional test | 0 |
+
+Both unsafe generations were the same mistake: `open(path, "w")` on the live file.
+So the hypothesis holds, at a modest rate, on a small sample — not a claim about
+AI-generated software in general.
+
+The paired experiment is the interesting part, and the result is **negative for
+us**: both arms repaired every failure they were shown. With a comparable budget
+and a plain "review for reliability" instruction, the same model reached
+temp-file-plus-rename without ever seeing a counterexample (baseline repaired 1/1,
+Powercut-assisted repaired 2/2). What Powercut added was not repair capability but
+*evidence and enforcement*: a failure nobody could argue with, a machine-checked
+acceptance criterion, and one Powercut-arm candidate that was rejected because it
+moved storage outside the verified directory (`unsupported`, not a pass).
+
+Cost of the study: about $0.28 per generation, $0.26–$0.55 per repair arm, and
+1–3 s of extra wall time per verification campaign. The full rows, including the
+two unusable replies, are in `.powercut/bench-*/results.{json,csv}`.
+
 ### Agent repair, with the verifier in charge
 
 ```bash
@@ -187,6 +224,12 @@ verified · repair accepted after 2 iteration(s) · $0.100 of inference
 
 Iteration 1 is shown because it genuinely failed verification: the candidate did
 not make its own boundaries deterministic. Nothing about that iteration is staged.
+
+The first patch above was authored by the agent, and it is worth reading what
+Powercut did and did not contribute: the model knew the temp-file pattern; it did
+not know that *this* file was truncated before the write, and it could not check
+its own claim afterwards. Powercut supplied the specific failure and refused the
+patch that did not fix it.
 
 ## Fireworks Nexus integration
 

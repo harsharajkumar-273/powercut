@@ -1,0 +1,160 @@
+{
+ "run_id": "bench-20261215T055525",
+ "status": "complete",
+ "limit": 1,
+ "turns": 1,
+ "mode": "oneshot",
+ "max_usd": 0.8,
+ "nexus": "Nexus 0.12.8 \u00b7 claude \u2192 api.fireworks.ai \u00b7 key in macos-keychain",
+ "rows": [
+  {
+   "task": "queue",
+   "arm": "generated",
+   "started_at": "2026-12-15T05:55:37+00:00",
+   "functional": true,
+   "status_public": "fail",
+   "status_heldout": null,
+   "final_pass": false,
+   "failed_points_public": 1,
+   "failed_points_heldout": null,
+   "boundaries": 3,
+   "repaired": false,
+   "regression": false,
+   "turns": 1,
+   "input_tokens": 497,
+   "output_tokens": 1725,
+   "inference_s": 4.61,
+   "cost_usd": 0.0969,
+   "verification_run": "20261215T055532-queue-generated-orders-1a6938",
+   "heldout_run": null,
+   "model_reported": "auto"
+  },
+  {
+   "task": "queue",
+   "arm": "baseline",
+   "started_at": "2026-12-15T05:55:49+00:00",
+   "functional": true,
+   "status_public": "unsupported",
+   "status_heldout": "unsupported",
+   "final_pass": false,
+   "failed_points_public": 0,
+   "failed_points_heldout": 0,
+   "boundaries": 0,
+   "repaired": false,
+   "regression": false,
+   "turns": 1,
+   "input_tokens": 5938,
+   "output_tokens": 2757,
+   "inference_s": 5.73,
+   "cost_usd": 0.1955,
+   "verification_run": "20261215T055545-queue-baseline-final-orders-dd19b7",
+   "heldout_run": "20261215T055547-queue-baseline-final-heldout-dd19b7",
+   "model_reported": "auto"
+  },
+  {
+   "task": "queue",
+   "arm": "powercut",
+   "started_at": "2026-12-15T05:56:17+00:00",
+   "functional": true,
+   "status_public": "pass",
+   "status_heldout": "pass",
+   "final_pass": true,
+   "failed_points_public": 0,
+   "failed_points_heldout": 0,
+   "boundaries": 5,
+   "repaired": true,
+   "regression": false,
+   "turns": 1,
+   "input_tokens": 778,
+   "output_tokens": 376,
+   "inference_s": 5.91,
+   "cost_usd": 0.2113,
+   "verification_run": "20261215T055603-queue-powercut-final-orders-534900",
+   "heldout_run": "20261215T055610-queue-powercut-final-heldout-534900",
+   "model_reported": "auto"
+  }
+ ],
+ "started_at": "2026-12-15T05:55:25+00:00",
+ "summary": {
+  "generated_total": 1,
+  "generated_functional": 1,
+  "generated_functional_rate": 1.0,
+  "generated_with_crash_failures": 1,
+  "arms": {
+   "generated": {
+    "n": 1,
+    "final_pass": 0,
+    "status": {
+     "pass": 0,
+     "fail": 1,
+     "unsupported": 0,
+     "inconclusive": 0
+    },
+    "functional_failures": 0,
+    "failed_points": 1,
+    "repaired": 0,
+    "regressions": 0,
+    "turns": 1,
+    "input_tokens": 497,
+    "output_tokens": 1725,
+    "cost_usd": 0.0969,
+    "inference_s": 4.6
+   },
+   "baseline": {
+    "n": 1,
+    "final_pass": 0,
+    "status": {
+     "pass": 0,
+     "fail": 0,
+     "unsupported": 1,
+     "inconclusive": 0
+    },
+    "functional_failures": 0,
+    "failed_points": 0,
+    "repaired": 0,
+    "regressions": 0,
+    "turns": 1,
+    "input_tokens": 5938,
+    "output_tokens": 2757,
+    "cost_usd": 0.1955,
+    "inference_s": 5.7
+   },
+   "powercut": {
+    "n": 1,
+    "final_pass": 1,
+    "status": {
+     "pass": 1,
+     "fail": 0,
+     "unsupported": 0,
+     "inconclusive": 0
+    },
+    "functional_failures": 0,
+    "failed_points": 0,
+    "repaired": 1,
+    "regressions": 0,
+    "turns": 1,
+    "input_tokens": 778,
+    "output_tokens": 376,
+    "cost_usd": 0.2113,
+    "inference_s": 5.9
+   }
+  },
+  "methodology": {
+   "public_scenario": "orders",
+   "heldout_scenario": "heldout",
+   "repeats_per_boundary": null,
+   "fault_model": "SIGKILL at a successful Linux syscall exit, then restart",
+   "verifier": "independent oracle; identical for both arms and for generation",
+   "difference_between_arms": "evidence only: functional results vs crash counterexamples",
+   "same_model_and_budget": true
+  },
+  "limitations": [
+   "Small sample: do not extrapolate to all AI-generated software.",
+   "One persistence interface (whole-snapshot replacement) and one fault model.",
+   "The process-crash model cannot lose data already in page cache; power loss is not tested.",
+   "Generation and review share one Nexus-routed harness; routing is chosen by Nexus Auto."
+  ]
+ },
+ "spent_usd": 0.2113,
+ "finished_at": "2026-12-15T05:56:17+00:00"
+}

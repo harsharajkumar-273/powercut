@@ -1,0 +1,1001 @@
+{
+ "schema": 1,
+ "run_id": "20261215T060118-tinydb-shrink-fb0809",
+ "target": {
+  "name": "tinydb",
+  "kind": "upstream-adapter",
+  "source_sha256": "fb080947c21f13b84608cc6b2c7e89f1fd26be3fd5467c4feaae6455ed3cbbe3",
+  "source_bytes": 651,
+  "source_lines": 24
+ },
+ "fault_model": {
+  "name": "process-crash",
+  "signal": "SIGKILL",
+  "boundary": "successful Linux syscall exit",
+  "scope": "target data directory only",
+  "power_loss": false,
+  "note": "Page cache and device caches survive. This is not a power-failure model."
+ },
+ "scenario": {
+  "name": "shrink",
+  "notes": "Shrink: stale suffix from the old snapshot must not survive.",
+  "operation": {
+   "kind": "save",
+   "payload": {
+    "ORD-101": "paid",
+    "ORD-102": "sent"
+   }
+  },
+  "initial": {
+   "ORD-101": "paid",
+   "ORD-102": "awaiting shipment",
+   "ORD-103": "cancelled"
+  },
+  "allowed_recovery": [
+   {
+    "ORD-101": "paid",
+    "ORD-102": "awaiting shipment",
+    "ORD-103": "cancelled"
+   },
+   {
+    "ORD-101": "paid",
+    "ORD-102": "sent"
+   }
+  ],
+  "protected": {
+   "ORD-101": "paid"
+  },
+  "deleted": {
+   "ORD-103": "cancelled"
+  },
+  "contract_sha256": "c6b2e93754ff239efc05fd32475e996688e4aa7112ef3aa5d1c84da0373b2aae"
+ },
+ "environment": {
+  "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.41",
+  "python": "3.12.16",
+  "executable": "/usr/local/bin/python",
+  "sqlite": "3.46.1",
+  "machine": "aarch64",
+  "processor": ""
+ },
+ "checks": {
+  "seed": {
+   "status": "pass",
+   "files": [
+    "orders.json",
+    "store.py"
+   ],
+   "digest": "1e1beab199bf8d2472ac223bc5b94318a77fadec95e16f949a848e259c8aa789"
+  },
+  "recovery_readonly": {
+   "status": "pass",
+   "changed": []
+  },
+  "functional": {
+   "status": "pass",
+   "ack": "ack",
+   "exit_code": 0,
+   "recovered": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "sent"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "sent"
+    }
+   ],
+   "errors": []
+  },
+  "recovery_readonly_after_save": {
+   "status": "pass",
+   "changed": []
+  },
+  "coverage": {
+   "status": "pass",
+   "changed": [
+    "orders.json"
+   ],
+   "traced": [
+    "orders.json"
+   ],
+   "gap": []
+  },
+  "acknowledged": {
+   "status": "pass",
+   "reason": null,
+   "acknowledged": true,
+   "stable": true,
+   "recovered": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "sent"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "sent"
+    }
+   ],
+   "allowed": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "sent"
+    }
+   ],
+   "missing": {},
+   "corrupted": {},
+   "resurrected": {},
+   "unexpected": {},
+   "unreadable": false,
+   "storage_unreadable": false,
+   "errors": [],
+   "lost_records": []
+  }
+ },
+ "timing": {
+  "plain_save_s": 0.0234,
+  "traced_save_s": 0.1045,
+  "total_s": 5.7,
+  "overhead_ratio": 4.47
+ },
+ "trace": [
+  {
+   "op": "open_create",
+   "path": "orders.json",
+   "phase": "exit",
+   "index": 1,
+   "line": 22
+  },
+  {
+   "op": "close",
+   "path": "orders.json",
+   "phase": "exit",
+   "index": 2,
+   "line": 22
+  },
+  {
+   "op": "write",
+   "path": "orders.json",
+   "bytes": 59,
+   "phase": "exit",
+   "index": 3,
+   "line": 23
+  },
+  {
+   "op": "fsync",
+   "path": "orders.json",
+   "phase": "exit",
+   "index": 4,
+   "line": 23
+  },
+  {
+   "op": "ftruncate",
+   "path": "orders.json",
+   "length": 59,
+   "phase": "exit",
+   "index": 5,
+   "line": 23
+  },
+  {
+   "op": "close",
+   "path": "orders.json",
+   "phase": "exit",
+   "index": 6,
+   "line": 23
+  }
+ ],
+ "points": [
+  {
+   "index": 1,
+   "point_id": "fp01-7f180722e5",
+   "status": "pass",
+   "reproducible": true,
+   "boundary": {
+    "boundary": "syscall-exit",
+    "signal": "SIGKILL"
+   },
+   "event": {
+    "op": "open_create",
+    "path": "orders.json",
+    "phase": "exit",
+    "index": 1,
+    "line": 22
+   },
+   "line": 22,
+   "attempts": [
+    {
+     "status": "pass",
+     "reason": null,
+     "acknowledged": false,
+     "stable": true,
+     "recovered": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "awaiting shipment",
+       "ORD-103": "cancelled"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "awaiting shipment",
+       "ORD-103": "cancelled"
+      }
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "awaiting shipment",
+       "ORD-103": "cancelled"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "sent"
+      }
+     ],
+     "missing": {},
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {
+      "ORD-102": "sent"
+     },
+     "unreadable": false,
+     "storage_unreadable": false,
+     "errors": [],
+     "lost_records": [],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAiYXdhaXRpbmcgc2hpcG1lbnQiLCAiT1JELTEwMyI6ICJjYW5jZWxsZWQifX19",
+      "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
+     },
+     "duration_s": 0.3549
+    },
+    {
+     "status": "pass",
+     "reason": null,
+     "acknowledged": false,
+     "stable": true,
+     "recovered": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "awaiting shipment",
+       "ORD-103": "cancelled"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "awaiting shipment",
+       "ORD-103": "cancelled"
+      }
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "awaiting shipment",
+       "ORD-103": "cancelled"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "sent"
+      }
+     ],
+     "missing": {},
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {
+      "ORD-102": "sent"
+     },
+     "unreadable": false,
+     "storage_unreadable": false,
+     "errors": [],
+     "lost_records": [],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAiYXdhaXRpbmcgc2hpcG1lbnQiLCAiT1JELTEwMyI6ICJjYW5jZWxsZWQifX19",
+      "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
+     },
+     "duration_s": 0.2909
+    }
+   ],
+   "recovered": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "awaiting shipment",
+     "ORD-103": "cancelled"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "awaiting shipment",
+     "ORD-103": "cancelled"
+    }
+   ],
+   "expected": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "awaiting shipment",
+     "ORD-103": "cancelled"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "sent"
+    }
+   ],
+   "lost_records": [],
+   "reason": null
+  },
+  {
+   "index": 2,
+   "point_id": "fp02-4b06581580",
+   "status": "pass",
+   "reproducible": true,
+   "boundary": {
+    "boundary": "syscall-exit",
+    "signal": "SIGKILL"
+   },
+   "event": {
+    "op": "close",
+    "path": "orders.json",
+    "phase": "exit",
+    "index": 2,
+    "line": 22
+   },
+   "line": 22,
+   "attempts": [
+    {
+     "status": "pass",
+     "reason": null,
+     "acknowledged": false,
+     "stable": true,
+     "recovered": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "awaiting shipment",
+       "ORD-103": "cancelled"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "awaiting shipment",
+       "ORD-103": "cancelled"
+      }
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "awaiting shipment",
+       "ORD-103": "cancelled"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "sent"
+      }
+     ],
+     "missing": {},
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {
+      "ORD-102": "sent"
+     },
+     "unreadable": false,
+     "storage_unreadable": false,
+     "errors": [],
+     "lost_records": [],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAiYXdhaXRpbmcgc2hpcG1lbnQiLCAiT1JELTEwMyI6ICJjYW5jZWxsZWQifX19",
+      "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
+     },
+     "duration_s": 0.3406
+    },
+    {
+     "status": "pass",
+     "reason": null,
+     "acknowledged": false,
+     "stable": true,
+     "recovered": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "awaiting shipment",
+       "ORD-103": "cancelled"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "awaiting shipment",
+       "ORD-103": "cancelled"
+      }
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "awaiting shipment",
+       "ORD-103": "cancelled"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "sent"
+      }
+     ],
+     "missing": {},
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {
+      "ORD-102": "sent"
+     },
+     "unreadable": false,
+     "storage_unreadable": false,
+     "errors": [],
+     "lost_records": [],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAiYXdhaXRpbmcgc2hpcG1lbnQiLCAiT1JELTEwMyI6ICJjYW5jZWxsZWQifX19",
+      "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
+     },
+     "duration_s": 0.359
+    }
+   ],
+   "recovered": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "awaiting shipment",
+     "ORD-103": "cancelled"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "awaiting shipment",
+     "ORD-103": "cancelled"
+    }
+   ],
+   "expected": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "awaiting shipment",
+     "ORD-103": "cancelled"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "sent"
+    }
+   ],
+   "lost_records": [],
+   "reason": null
+  },
+  {
+   "index": 3,
+   "point_id": "fp03-d62f7bc153",
+   "status": "fail",
+   "reproducible": true,
+   "boundary": {
+    "boundary": "syscall-exit",
+    "signal": "SIGKILL"
+   },
+   "event": {
+    "op": "write",
+    "path": "orders.json",
+    "bytes": 59,
+    "phase": "exit",
+    "index": 3,
+    "line": 23
+   },
+   "line": 23,
+   "attempts": [
+    {
+     "status": "fail",
+     "reason": "restarted application could not read its own storage",
+     "acknowledged": false,
+     "stable": false,
+     "recovered": [
+      null,
+      null
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "awaiting shipment",
+       "ORD-103": "cancelled"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "sent"
+      }
+     ],
+     "missing": {
+      "ORD-101": "paid"
+     },
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {},
+     "unreadable": true,
+     "storage_unreadable": true,
+     "errors": [
+      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/app/.powercut/runs/20261215T060118-tinydb-shrink-fb0809/engine/data/store.py\", line 15, in load\n    snapshot = storage.read()\n               ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/tinydb/storages.py\", line 136, in read\n    return json.load(self._handle)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 293, in load\n    return loads(fp.read(),\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 341, in decode\n    raise JSONDecodeError(\"Extra data\", s, end)\njson.decoder.JSONDecodeError: Extra data: line 1 column 61 (char 60)",
+      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/app/.powercut/runs/20261215T060118-tinydb-shrink-fb0809/engine/data/store.py\", line 15, in load\n    snapshot = storage.read()\n               ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/tinydb/storages.py\", line 136, in read\n    return json.load(self._handle)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 293, in load\n    return loads(fp.read(),\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 341, in decode\n    raise JSONDecodeError(\"Extra data\", s, end)\njson.decoder.JSONDecodeError: Extra data: line 1 column 61 (char 60)"
+     ],
+     "lost_records": [
+      "ORD-101"
+     ],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAic2VudCJ9fX0gc2hpcG1lbnQiLCAiT1JELTEwMyI6ICJjYW5jZWxsZWQifX19",
+      "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
+     },
+     "duration_s": 0.3568
+    },
+    {
+     "status": "fail",
+     "reason": "restarted application could not read its own storage",
+     "acknowledged": false,
+     "stable": false,
+     "recovered": [
+      null,
+      null
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "awaiting shipment",
+       "ORD-103": "cancelled"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "sent"
+      }
+     ],
+     "missing": {
+      "ORD-101": "paid"
+     },
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {},
+     "unreadable": true,
+     "storage_unreadable": true,
+     "errors": [
+      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/app/.powercut/runs/20261215T060118-tinydb-shrink-fb0809/engine/data/store.py\", line 15, in load\n    snapshot = storage.read()\n               ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/tinydb/storages.py\", line 136, in read\n    return json.load(self._handle)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 293, in load\n    return loads(fp.read(),\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 341, in decode\n    raise JSONDecodeError(\"Extra data\", s, end)\njson.decoder.JSONDecodeError: Extra data: line 1 column 61 (char 60)",
+      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/app/.powercut/runs/20261215T060118-tinydb-shrink-fb0809/engine/data/store.py\", line 15, in load\n    snapshot = storage.read()\n               ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/tinydb/storages.py\", line 136, in read\n    return json.load(self._handle)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 293, in load\n    return loads(fp.read(),\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 341, in decode\n    raise JSONDecodeError(\"Extra data\", s, end)\njson.decoder.JSONDecodeError: Extra data: line 1 column 61 (char 60)"
+     ],
+     "lost_records": [
+      "ORD-101"
+     ],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAic2VudCJ9fX0gc2hpcG1lbnQiLCAiT1JELTEwMyI6ICJjYW5jZWxsZWQifX19",
+      "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
+     },
+     "duration_s": 0.3813
+    }
+   ],
+   "recovered": [
+    null,
+    null
+   ],
+   "expected": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "awaiting shipment",
+     "ORD-103": "cancelled"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "sent"
+    }
+   ],
+   "lost_records": [
+    "ORD-101"
+   ],
+   "reason": "restarted application could not read its own storage"
+  },
+  {
+   "index": 4,
+   "point_id": "fp04-d5972c02bf",
+   "status": "fail",
+   "reproducible": true,
+   "boundary": {
+    "boundary": "syscall-exit",
+    "signal": "SIGKILL"
+   },
+   "event": {
+    "op": "fsync",
+    "path": "orders.json",
+    "phase": "exit",
+    "index": 4,
+    "line": 23
+   },
+   "line": 23,
+   "attempts": [
+    {
+     "status": "fail",
+     "reason": "restarted application could not read its own storage",
+     "acknowledged": false,
+     "stable": false,
+     "recovered": [
+      null,
+      null
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "awaiting shipment",
+       "ORD-103": "cancelled"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "sent"
+      }
+     ],
+     "missing": {
+      "ORD-101": "paid"
+     },
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {},
+     "unreadable": true,
+     "storage_unreadable": true,
+     "errors": [
+      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/app/.powercut/runs/20261215T060118-tinydb-shrink-fb0809/engine/data/store.py\", line 15, in load\n    snapshot = storage.read()\n               ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/tinydb/storages.py\", line 136, in read\n    return json.load(self._handle)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 293, in load\n    return loads(fp.read(),\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 341, in decode\n    raise JSONDecodeError(\"Extra data\", s, end)\njson.decoder.JSONDecodeError: Extra data: line 1 column 61 (char 60)",
+      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/app/.powercut/runs/20261215T060118-tinydb-shrink-fb0809/engine/data/store.py\", line 15, in load\n    snapshot = storage.read()\n               ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/tinydb/storages.py\", line 136, in read\n    return json.load(self._handle)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 293, in load\n    return loads(fp.read(),\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 341, in decode\n    raise JSONDecodeError(\"Extra data\", s, end)\njson.decoder.JSONDecodeError: Extra data: line 1 column 61 (char 60)"
+     ],
+     "lost_records": [
+      "ORD-101"
+     ],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAic2VudCJ9fX0gc2hpcG1lbnQiLCAiT1JELTEwMyI6ICJjYW5jZWxsZWQifX19",
+      "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
+     },
+     "duration_s": 0.3771
+    },
+    {
+     "status": "fail",
+     "reason": "restarted application could not read its own storage",
+     "acknowledged": false,
+     "stable": false,
+     "recovered": [
+      null,
+      null
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "awaiting shipment",
+       "ORD-103": "cancelled"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "sent"
+      }
+     ],
+     "missing": {
+      "ORD-101": "paid"
+     },
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {},
+     "unreadable": true,
+     "storage_unreadable": true,
+     "errors": [
+      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/app/.powercut/runs/20261215T060118-tinydb-shrink-fb0809/engine/data/store.py\", line 15, in load\n    snapshot = storage.read()\n               ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/tinydb/storages.py\", line 136, in read\n    return json.load(self._handle)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 293, in load\n    return loads(fp.read(),\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 341, in decode\n    raise JSONDecodeError(\"Extra data\", s, end)\njson.decoder.JSONDecodeError: Extra data: line 1 column 61 (char 60)",
+      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/app/.powercut/runs/20261215T060118-tinydb-shrink-fb0809/engine/data/store.py\", line 15, in load\n    snapshot = storage.read()\n               ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/tinydb/storages.py\", line 136, in read\n    return json.load(self._handle)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 293, in load\n    return loads(fp.read(),\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 341, in decode\n    raise JSONDecodeError(\"Extra data\", s, end)\njson.decoder.JSONDecodeError: Extra data: line 1 column 61 (char 60)"
+     ],
+     "lost_records": [
+      "ORD-101"
+     ],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAic2VudCJ9fX0gc2hpcG1lbnQiLCAiT1JELTEwMyI6ICJjYW5jZWxsZWQifX19",
+      "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
+     },
+     "duration_s": 0.3067
+    }
+   ],
+   "recovered": [
+    null,
+    null
+   ],
+   "expected": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "awaiting shipment",
+     "ORD-103": "cancelled"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "sent"
+    }
+   ],
+   "lost_records": [
+    "ORD-101"
+   ],
+   "reason": "restarted application could not read its own storage"
+  },
+  {
+   "index": 5,
+   "point_id": "fp05-f9b9018386",
+   "status": "pass",
+   "reproducible": true,
+   "boundary": {
+    "boundary": "syscall-exit",
+    "signal": "SIGKILL"
+   },
+   "event": {
+    "op": "ftruncate",
+    "path": "orders.json",
+    "length": 59,
+    "phase": "exit",
+    "index": 5,
+    "line": 23
+   },
+   "line": 23,
+   "attempts": [
+    {
+     "status": "pass",
+     "reason": null,
+     "acknowledged": false,
+     "stable": true,
+     "recovered": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "sent"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "sent"
+      }
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "awaiting shipment",
+       "ORD-103": "cancelled"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "sent"
+      }
+     ],
+     "missing": {},
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {},
+     "unreadable": false,
+     "storage_unreadable": false,
+     "errors": [],
+     "lost_records": [],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAic2VudCJ9fX0=",
+      "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
+     },
+     "duration_s": 0.3705
+    },
+    {
+     "status": "pass",
+     "reason": null,
+     "acknowledged": false,
+     "stable": true,
+     "recovered": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "sent"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "sent"
+      }
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "awaiting shipment",
+       "ORD-103": "cancelled"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "sent"
+      }
+     ],
+     "missing": {},
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {},
+     "unreadable": false,
+     "storage_unreadable": false,
+     "errors": [],
+     "lost_records": [],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAic2VudCJ9fX0=",
+      "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
+     },
+     "duration_s": 0.4497
+    }
+   ],
+   "recovered": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "sent"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "sent"
+    }
+   ],
+   "expected": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "awaiting shipment",
+     "ORD-103": "cancelled"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "sent"
+    }
+   ],
+   "lost_records": [],
+   "reason": null
+  },
+  {
+   "index": 6,
+   "point_id": "fp06-95411ea005",
+   "status": "pass",
+   "reproducible": true,
+   "boundary": {
+    "boundary": "syscall-exit",
+    "signal": "SIGKILL"
+   },
+   "event": {
+    "op": "close",
+    "path": "orders.json",
+    "phase": "exit",
+    "index": 6,
+    "line": 23
+   },
+   "line": 23,
+   "attempts": [
+    {
+     "status": "pass",
+     "reason": null,
+     "acknowledged": false,
+     "stable": true,
+     "recovered": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "sent"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "sent"
+      }
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "awaiting shipment",
+       "ORD-103": "cancelled"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "sent"
+      }
+     ],
+     "missing": {},
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {},
+     "unreadable": false,
+     "storage_unreadable": false,
+     "errors": [],
+     "lost_records": [],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAic2VudCJ9fX0=",
+      "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
+     },
+     "duration_s": 0.7371
+    },
+    {
+     "status": "pass",
+     "reason": null,
+     "acknowledged": false,
+     "stable": true,
+     "recovered": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "sent"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "sent"
+      }
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "awaiting shipment",
+       "ORD-103": "cancelled"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "sent"
+      }
+     ],
+     "missing": {},
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {},
+     "unreadable": false,
+     "storage_unreadable": false,
+     "errors": [],
+     "lost_records": [],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.json": "eyJfZGVmYXVsdCI6IHsiMSI6IHsiT1JELTEwMSI6ICJwYWlkIiwgIk9SRC0xMDIiOiAic2VudCJ9fX0=",
+      "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueURCIEpTT05TdG9yYWdlIHdpdGggb25lIGRvY3VtZW50IGNvbnRhaW5pbmcgYWxsIG9yZGVycy4iIiIKCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY2xvc2luZwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCmZyb20gdGlueWRiLnN0b3JhZ2VzIGltcG9ydCBKU09OU3RvcmFnZQoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICB3aXRoIGNsb3NpbmcoSlNPTlN0b3JhZ2Uoc3RyKERBVEEpLCBlbmNvZGluZz0idXRmLTgiKSkgYXMgc3RvcmFnZToKICAgICAgICBzbmFwc2hvdCA9IHN0b3JhZ2UucmVhZCgpCiAgICAgICAgaWYgc25hcHNob3QgaXMgTm9uZToKICAgICAgICAgICAgcmV0dXJuIHt9CiAgICAgICAgcmV0dXJuIHNuYXBzaG90WyJfZGVmYXVsdCJdWyIxIl0KCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggY2xvc2luZyhKU09OU3RvcmFnZShzdHIoREFUQSksIGVuY29kaW5nPSJ1dGYtOCIpKSBhcyBzdG9yYWdlOgogICAgICAgIHN0b3JhZ2Uud3JpdGUoeyJfZGVmYXVsdCI6IHsiMSI6IHJlY29yZHN9fSkK"
+     },
+     "duration_s": 0.3713
+    }
+   ],
+   "recovered": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "sent"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "sent"
+    }
+   ],
+   "expected": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "awaiting shipment",
+     "ORD-103": "cancelled"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "sent"
+    }
+   ],
+   "lost_records": [],
+   "reason": null
+  }
+ ],
+ "status": "fail",
+ "detail": null,
+ "summary": {
+  "status": "fail",
+  "counts": {
+   "pass": 6,
+   "fail": 2,
+   "unsupported": 0,
+   "inconclusive": 0
+  },
+  "tested": 6,
+  "failures": [
+   "fp03-d62f7bc153",
+   "fp04-d5972c02bf"
+  ]
+ },
+ "sandbox": {
+  "mode": "local",
+  "detail": "local Linux (7.0.14-linuxkit)",
+  "image": null,
+  "image_digest": null,
+  "engine_fingerprint": "e617d01c602e"
+ },
+ "wall_s": 5.771,
+ "meta": {
+  "created_at": "2026-12-15T06:01:24+00:00",
+  "command": "/usr/local/lib/python3.12/site-packages/pytest/__main__.py tests -q",
+  "scenario": "shrink",
+  "repeats": 2,
+  "powercut_version": "0.1.0",
+  "reproduce": "powercut reproduce 20261215T060118-tinydb-shrink-fb0809"
+ }
+}

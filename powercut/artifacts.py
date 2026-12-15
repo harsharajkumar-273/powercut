@@ -4,7 +4,6 @@ from __future__ import annotations
 import hashlib
 import json
 import os
-import shutil
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -69,7 +68,12 @@ def find(run_id: str) -> Path:
         f"{run_id!r} is ambiguous: {', '.join(p.name for p in matches[:5])}")
 
 
-def index(limit: int | None = None) -> list[dict]:
+# Campaigns inside a benchmark are summarised by the benchmark itself; listing
+# every one of them would bury the runs a developer actually opened.
+INTERNAL_KINDS = ("benchmark", "benchmark-heldout")
+
+
+def index(limit: int | None = None, *, include_internal: bool = False) -> list[dict]:
     rows = []
     for directory in sorted(root().iterdir(), reverse=True):
         if not directory.is_dir():
@@ -78,10 +82,13 @@ def index(limit: int | None = None) -> list[dict]:
         meta = read(directory, "meta.json", {})
         if report is None:
             continue
+        kind = (report.get("target") or {}).get("kind")
+        if kind in INTERNAL_KINDS and not include_internal:
+            continue
         rows.append({
             "run_id": directory.name,
             "target": (report.get("target") or {}).get("name"),
-            "kind": (report.get("target") or {}).get("kind"),
+            "kind": kind,
             "scenario": (report.get("scenario") or {}).get("name"),
             "status": report.get("status"),
             "points": len(report.get("points") or []),
@@ -124,15 +131,3 @@ def verdict(run_dir: Path) -> dict:
 def reproduce_command(run_dir: Path, point_id: str | None = None) -> str:
     command = f"powercut reproduce {run_dir.name}"
     return f"{command} --point {point_id}" if point_id else command
-
-
-def prune(keep: int = 40) -> int:
-    directories = [p for p in sorted(root().iterdir()) if p.is_dir()]
-    removed = 0
-    for directory in directories[:-keep] if len(directories) > keep else []:
-        report = read(directory, "report.json") or {}
-        if (report.get("summary") or {}).get("failures"):
-            continue
-        shutil.rmtree(directory, ignore_errors=True)
-        removed += 1
-    return removed

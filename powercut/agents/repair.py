@@ -73,13 +73,19 @@ def repair_run(args) -> int:
         (directory / "prompt.md").write_text(prompt, encoding="utf-8")
         print(f"\n{ui.paint(f'iteration {iteration}', 'bold')} "
               f"{ui.paint(f'· budget ${remaining:.2f}', 'grey')}")
-        try:
-            reply = nexus.ask(prompt, mode=args.mode, budget=remaining,
-                              evidence=directory / "agent-events.jsonl",
-                              workspace=directory if args.mode == "tools" else None)
-        except RuntimeError as exc:
-            print(ui.paint(f"  agent call failed: {exc}", "red"))
-            outcome["error"] = str(exc)
+        reply = None
+        for attempt in (1, 2):
+            try:
+                reply = nexus.ask(prompt, mode=args.mode, budget=remaining,
+                                  evidence=directory / "agent-events.jsonl",
+                                  workspace=directory if args.mode == "tools" else None)
+                break
+            except RuntimeError as exc:
+                outcome["error"] = str(exc)
+                print(ui.paint(f"  agent call failed (attempt {attempt}): {exc}", "red"))
+                if attempt == 1:
+                    time.sleep(3)
+        if reply is None:
             break
         spent += _cost(reply["telemetry"])
         outcome["spent_usd"] = round(spent, 4)

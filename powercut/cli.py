@@ -245,7 +245,7 @@ def cmd_report(args) -> int:
 
 
 def cmd_runs(args) -> int:
-    rows = artifacts.index(args.limit)
+    rows = artifacts.index(args.limit, include_internal=args.all)
     if args.json:
         print(json.dumps(rows, indent=1))
         return 0
@@ -385,6 +385,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     runs = sub.add_parser("runs", help="list recorded runs")
     runs.add_argument("--limit", type=int, default=20)
+    runs.add_argument("--all", action="store_true",
+                      help="include the campaigns recorded inside benchmarks")
     runs.add_argument("--json", action="store_true")
     runs.set_defaults(func=cmd_runs)
 

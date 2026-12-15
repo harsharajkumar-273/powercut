@@ -1,0 +1,869 @@
+{
+ "schema": 1,
+ "run_id": "20261215T061110-atomic-json-orders-3eb8b4",
+ "target": {
+  "name": "atomic_json",
+  "kind": "fixture",
+  "source_sha256": "3eb8b4074de28ee1253830c3f086039faf4caeee2972fc6dc35bebb3f14d2c67",
+  "source_bytes": 564,
+  "source_lines": 23
+ },
+ "fault_model": {
+  "name": "process-crash",
+  "signal": "SIGKILL",
+  "boundary": "successful Linux syscall exit",
+  "scope": "target data directory only",
+  "power_loss": false,
+  "note": "Page cache and device caches survive. This is not a power-failure model."
+ },
+ "scenario": {
+  "name": "orders",
+  "notes": "Growth: the operation appends one committed record.",
+  "operation": {
+   "kind": "save",
+   "payload": {
+    "ORD-101": "paid",
+    "ORD-102": "packed",
+    "ORD-103": "new"
+   }
+  },
+  "initial": {
+   "ORD-101": "paid",
+   "ORD-102": "packed"
+  },
+  "allowed_recovery": [
+   {
+    "ORD-101": "paid",
+    "ORD-102": "packed"
+   },
+   {
+    "ORD-101": "paid",
+    "ORD-102": "packed",
+    "ORD-103": "new"
+   }
+  ],
+  "protected": {
+   "ORD-101": "paid",
+   "ORD-102": "packed"
+  },
+  "deleted": {},
+  "contract_sha256": "a73fc99ec128634a14108699ffb69a5b78135088359ab99824958cf1332a2ac0"
+ },
+ "environment": {
+  "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.41",
+  "python": "3.12.16",
+  "executable": "/usr/local/bin/python",
+  "sqlite": "3.46.1",
+  "machine": "aarch64",
+  "processor": ""
+ },
+ "checks": {
+  "seed": {
+   "status": "pass",
+   "files": [
+    "orders.json",
+    "store.py"
+   ],
+   "digest": "85db60f2961134f6c523c6d7d8dd2bb93fceede6d6fa9321f6a2f06e5863f61d"
+  },
+  "recovery_readonly": {
+   "status": "pass",
+   "changed": []
+  },
+  "functional": {
+   "status": "pass",
+   "ack": "ack",
+   "exit_code": 0,
+   "recovered": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    }
+   ],
+   "errors": []
+  },
+  "recovery_readonly_after_save": {
+   "status": "pass",
+   "changed": []
+  },
+  "coverage": {
+   "status": "pass",
+   "changed": [
+    "orders.json"
+   ],
+   "traced": [
+    "orders.json",
+    "orders.json.tmp"
+   ],
+   "gap": []
+  },
+  "acknowledged": {
+   "status": "pass",
+   "reason": null,
+   "acknowledged": true,
+   "stable": true,
+   "recovered": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    }
+   ],
+   "allowed": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    }
+   ],
+   "missing": {},
+   "corrupted": {},
+   "resurrected": {},
+   "unexpected": {},
+   "unreadable": false,
+   "storage_unreadable": false,
+   "errors": [],
+   "lost_records": []
+  }
+ },
+ "timing": {
+  "plain_save_s": 0.0868,
+  "traced_save_s": 0.1886,
+  "total_s": 7.197,
+  "overhead_ratio": 2.17
+ },
+ "trace": [
+  {
+   "op": "open_trunc",
+   "path": "orders.json.tmp",
+   "phase": "exit",
+   "index": 1,
+   "line": 18
+  },
+  {
+   "op": "write",
+   "path": "orders.json.tmp",
+   "bytes": 58,
+   "phase": "exit",
+   "index": 2,
+   "line": 20
+  },
+  {
+   "op": "fsync",
+   "path": "orders.json.tmp",
+   "phase": "exit",
+   "index": 3,
+   "line": 21
+  },
+  {
+   "op": "close",
+   "path": "orders.json.tmp",
+   "phase": "exit",
+   "index": 4,
+   "line": 21
+  },
+  {
+   "op": "rename",
+   "path": "orders.json",
+   "src": "orders.json.tmp",
+   "flags": 0,
+   "phase": "exit",
+   "index": 5,
+   "line": 22
+  }
+ ],
+ "points": [
+  {
+   "index": 1,
+   "point_id": "fp01-792dce8cba",
+   "status": "pass",
+   "reproducible": true,
+   "boundary": {
+    "boundary": "syscall-exit",
+    "signal": "SIGKILL"
+   },
+   "event": {
+    "op": "open_trunc",
+    "path": "orders.json.tmp",
+    "phase": "exit",
+    "index": 1,
+    "line": 18
+   },
+   "line": 18,
+   "attempts": [
+    {
+     "status": "pass",
+     "reason": null,
+     "acknowledged": false,
+     "stable": true,
+     "recovered": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      }
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "missing": {},
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {},
+     "unreadable": false,
+     "storage_unreadable": false,
+     "errors": [],
+     "lost_records": [],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.json": "eyJPUkQtMTAxIjogInBhaWQiLCAiT1JELTEwMiI6ICJwYWNrZWQifQ==",
+      "orders.json.tmp": "",
+      "store.py": "IiIiU2luZ2xlIHdyaXRlciBpbiBhIHByaXZhdGUgZGlyZWN0b3J5LiBBIGxlZnRvdmVyIHN0YWdpbmcgZmlsZSBpcyBkaXNwb3NhYmxlLiIiIgoKaW1wb3J0IGpzb24KaW1wb3J0IG9zCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKU1RBR0lORyA9IFBhdGgoIm9yZGVycy5qc29uLnRtcCIpCgoKZGVmIGxvYWQoKSAtPiBkaWN0W3N0ciwgc3RyXToKICAgIGlmIG5vdCBEQVRBLmV4aXN0cygpOgogICAgICAgIHJldHVybiB7fQogICAgcmV0dXJuIGpzb24ubG9hZHMoREFUQS5yZWFkX3RleHQoZW5jb2Rpbmc9InV0Zi04IikpCgoKZGVmIHNhdmUocmVjb3JkczogZGljdFtzdHIsIHN0cl0pIC0+IE5vbmU6CiAgICB3aXRoIFNUQUdJTkcub3BlbigidyIsIGVuY29kaW5nPSJ1dGYtOCIpIGFzIHN0cmVhbToKICAgICAgICBqc29uLmR1bXAocmVjb3Jkcywgc3RyZWFtLCBzb3J0X2tleXM9VHJ1ZSkKICAgICAgICBzdHJlYW0uZmx1c2goKQogICAgICAgIG9zLmZzeW5jKHN0cmVhbS5maWxlbm8oKSkKICAgIG9zLnJlcGxhY2UoU1RBR0lORywgREFUQSkK"
+     },
+     "duration_s": 0.5432
+    },
+    {
+     "status": "pass",
+     "reason": null,
+     "acknowledged": false,
+     "stable": true,
+     "recovered": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      }
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "missing": {},
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {},
+     "unreadable": false,
+     "storage_unreadable": false,
+     "errors": [],
+     "lost_records": [],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.json": "eyJPUkQtMTAxIjogInBhaWQiLCAiT1JELTEwMiI6ICJwYWNrZWQifQ==",
+      "orders.json.tmp": "",
+      "store.py": "IiIiU2luZ2xlIHdyaXRlciBpbiBhIHByaXZhdGUgZGlyZWN0b3J5LiBBIGxlZnRvdmVyIHN0YWdpbmcgZmlsZSBpcyBkaXNwb3NhYmxlLiIiIgoKaW1wb3J0IGpzb24KaW1wb3J0IG9zCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKU1RBR0lORyA9IFBhdGgoIm9yZGVycy5qc29uLnRtcCIpCgoKZGVmIGxvYWQoKSAtPiBkaWN0W3N0ciwgc3RyXToKICAgIGlmIG5vdCBEQVRBLmV4aXN0cygpOgogICAgICAgIHJldHVybiB7fQogICAgcmV0dXJuIGpzb24ubG9hZHMoREFUQS5yZWFkX3RleHQoZW5jb2Rpbmc9InV0Zi04IikpCgoKZGVmIHNhdmUocmVjb3JkczogZGljdFtzdHIsIHN0cl0pIC0+IE5vbmU6CiAgICB3aXRoIFNUQUdJTkcub3BlbigidyIsIGVuY29kaW5nPSJ1dGYtOCIpIGFzIHN0cmVhbToKICAgICAgICBqc29uLmR1bXAocmVjb3Jkcywgc3RyZWFtLCBzb3J0X2tleXM9VHJ1ZSkKICAgICAgICBzdHJlYW0uZmx1c2goKQogICAgICAgIG9zLmZzeW5jKHN0cmVhbS5maWxlbm8oKSkKICAgIG9zLnJlcGxhY2UoU1RBR0lORywgREFUQSkK"
+     },
+     "duration_s": 0.5516
+    }
+   ],
+   "recovered": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed"
+    }
+   ],
+   "expected": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    }
+   ],
+   "lost_records": [],
+   "reason": null
+  },
+  {
+   "index": 2,
+   "point_id": "fp02-8af5f5a480",
+   "status": "pass",
+   "reproducible": true,
+   "boundary": {
+    "boundary": "syscall-exit",
+    "signal": "SIGKILL"
+   },
+   "event": {
+    "op": "write",
+    "path": "orders.json.tmp",
+    "bytes": 58,
+    "phase": "exit",
+    "index": 2,
+    "line": 20
+   },
+   "line": 20,
+   "attempts": [
+    {
+     "status": "pass",
+     "reason": null,
+     "acknowledged": false,
+     "stable": true,
+     "recovered": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      }
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "missing": {},
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {},
+     "unreadable": false,
+     "storage_unreadable": false,
+     "errors": [],
+     "lost_records": [],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.json": "eyJPUkQtMTAxIjogInBhaWQiLCAiT1JELTEwMiI6ICJwYWNrZWQifQ==",
+      "orders.json.tmp": "eyJPUkQtMTAxIjogInBhaWQiLCAiT1JELTEwMiI6ICJwYWNrZWQiLCAiT1JELTEwMyI6ICJuZXcifQ==",
+      "store.py": "IiIiU2luZ2xlIHdyaXRlciBpbiBhIHByaXZhdGUgZGlyZWN0b3J5LiBBIGxlZnRvdmVyIHN0YWdpbmcgZmlsZSBpcyBkaXNwb3NhYmxlLiIiIgoKaW1wb3J0IGpzb24KaW1wb3J0IG9zCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKU1RBR0lORyA9IFBhdGgoIm9yZGVycy5qc29uLnRtcCIpCgoKZGVmIGxvYWQoKSAtPiBkaWN0W3N0ciwgc3RyXToKICAgIGlmIG5vdCBEQVRBLmV4aXN0cygpOgogICAgICAgIHJldHVybiB7fQogICAgcmV0dXJuIGpzb24ubG9hZHMoREFUQS5yZWFkX3RleHQoZW5jb2Rpbmc9InV0Zi04IikpCgoKZGVmIHNhdmUocmVjb3JkczogZGljdFtzdHIsIHN0cl0pIC0+IE5vbmU6CiAgICB3aXRoIFNUQUdJTkcub3BlbigidyIsIGVuY29kaW5nPSJ1dGYtOCIpIGFzIHN0cmVhbToKICAgICAgICBqc29uLmR1bXAocmVjb3Jkcywgc3RyZWFtLCBzb3J0X2tleXM9VHJ1ZSkKICAgICAgICBzdHJlYW0uZmx1c2goKQogICAgICAgIG9zLmZzeW5jKHN0cmVhbS5maWxlbm8oKSkKICAgIG9zLnJlcGxhY2UoU1RBR0lORywgREFUQSkK"
+     },
+     "duration_s": 0.5484
+    },
+    {
+     "status": "pass",
+     "reason": null,
+     "acknowledged": false,
+     "stable": true,
+     "recovered": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      }
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "missing": {},
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {},
+     "unreadable": false,
+     "storage_unreadable": false,
+     "errors": [],
+     "lost_records": [],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.json": "eyJPUkQtMTAxIjogInBhaWQiLCAiT1JELTEwMiI6ICJwYWNrZWQifQ==",
+      "orders.json.tmp": "eyJPUkQtMTAxIjogInBhaWQiLCAiT1JELTEwMiI6ICJwYWNrZWQiLCAiT1JELTEwMyI6ICJuZXcifQ==",
+      "store.py": "IiIiU2luZ2xlIHdyaXRlciBpbiBhIHByaXZhdGUgZGlyZWN0b3J5LiBBIGxlZnRvdmVyIHN0YWdpbmcgZmlsZSBpcyBkaXNwb3NhYmxlLiIiIgoKaW1wb3J0IGpzb24KaW1wb3J0IG9zCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKU1RBR0lORyA9IFBhdGgoIm9yZGVycy5qc29uLnRtcCIpCgoKZGVmIGxvYWQoKSAtPiBkaWN0W3N0ciwgc3RyXToKICAgIGlmIG5vdCBEQVRBLmV4aXN0cygpOgogICAgICAgIHJldHVybiB7fQogICAgcmV0dXJuIGpzb24ubG9hZHMoREFUQS5yZWFkX3RleHQoZW5jb2Rpbmc9InV0Zi04IikpCgoKZGVmIHNhdmUocmVjb3JkczogZGljdFtzdHIsIHN0cl0pIC0+IE5vbmU6CiAgICB3aXRoIFNUQUdJTkcub3BlbigidyIsIGVuY29kaW5nPSJ1dGYtOCIpIGFzIHN0cmVhbToKICAgICAgICBqc29uLmR1bXAocmVjb3Jkcywgc3RyZWFtLCBzb3J0X2tleXM9VHJ1ZSkKICAgICAgICBzdHJlYW0uZmx1c2goKQogICAgICAgIG9zLmZzeW5jKHN0cmVhbS5maWxlbm8oKSkKICAgIG9zLnJlcGxhY2UoU1RBR0lORywgREFUQSkK"
+     },
+     "duration_s": 0.5792
+    }
+   ],
+   "recovered": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed"
+    }
+   ],
+   "expected": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    }
+   ],
+   "lost_records": [],
+   "reason": null
+  },
+  {
+   "index": 3,
+   "point_id": "fp03-b686864e2f",
+   "status": "pass",
+   "reproducible": true,
+   "boundary": {
+    "boundary": "syscall-exit",
+    "signal": "SIGKILL"
+   },
+   "event": {
+    "op": "fsync",
+    "path": "orders.json.tmp",
+    "phase": "exit",
+    "index": 3,
+    "line": 21
+   },
+   "line": 21,
+   "attempts": [
+    {
+     "status": "pass",
+     "reason": null,
+     "acknowledged": false,
+     "stable": true,
+     "recovered": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      }
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "missing": {},
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {},
+     "unreadable": false,
+     "storage_unreadable": false,
+     "errors": [],
+     "lost_records": [],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.json": "eyJPUkQtMTAxIjogInBhaWQiLCAiT1JELTEwMiI6ICJwYWNrZWQifQ==",
+      "orders.json.tmp": "eyJPUkQtMTAxIjogInBhaWQiLCAiT1JELTEwMiI6ICJwYWNrZWQiLCAiT1JELTEwMyI6ICJuZXcifQ==",
+      "store.py": "IiIiU2luZ2xlIHdyaXRlciBpbiBhIHByaXZhdGUgZGlyZWN0b3J5LiBBIGxlZnRvdmVyIHN0YWdpbmcgZmlsZSBpcyBkaXNwb3NhYmxlLiIiIgoKaW1wb3J0IGpzb24KaW1wb3J0IG9zCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKU1RBR0lORyA9IFBhdGgoIm9yZGVycy5qc29uLnRtcCIpCgoKZGVmIGxvYWQoKSAtPiBkaWN0W3N0ciwgc3RyXToKICAgIGlmIG5vdCBEQVRBLmV4aXN0cygpOgogICAgICAgIHJldHVybiB7fQogICAgcmV0dXJuIGpzb24ubG9hZHMoREFUQS5yZWFkX3RleHQoZW5jb2Rpbmc9InV0Zi04IikpCgoKZGVmIHNhdmUocmVjb3JkczogZGljdFtzdHIsIHN0cl0pIC0+IE5vbmU6CiAgICB3aXRoIFNUQUdJTkcub3BlbigidyIsIGVuY29kaW5nPSJ1dGYtOCIpIGFzIHN0cmVhbToKICAgICAgICBqc29uLmR1bXAocmVjb3Jkcywgc3RyZWFtLCBzb3J0X2tleXM9VHJ1ZSkKICAgICAgICBzdHJlYW0uZmx1c2goKQogICAgICAgIG9zLmZzeW5jKHN0cmVhbS5maWxlbm8oKSkKICAgIG9zLnJlcGxhY2UoU1RBR0lORywgREFUQSkK"
+     },
+     "duration_s": 0.5279
+    },
+    {
+     "status": "pass",
+     "reason": null,
+     "acknowledged": false,
+     "stable": true,
+     "recovered": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      }
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "missing": {},
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {},
+     "unreadable": false,
+     "storage_unreadable": false,
+     "errors": [],
+     "lost_records": [],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.json": "eyJPUkQtMTAxIjogInBhaWQiLCAiT1JELTEwMiI6ICJwYWNrZWQifQ==",
+      "orders.json.tmp": "eyJPUkQtMTAxIjogInBhaWQiLCAiT1JELTEwMiI6ICJwYWNrZWQiLCAiT1JELTEwMyI6ICJuZXcifQ==",
+      "store.py": "IiIiU2luZ2xlIHdyaXRlciBpbiBhIHByaXZhdGUgZGlyZWN0b3J5LiBBIGxlZnRvdmVyIHN0YWdpbmcgZmlsZSBpcyBkaXNwb3NhYmxlLiIiIgoKaW1wb3J0IGpzb24KaW1wb3J0IG9zCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKU1RBR0lORyA9IFBhdGgoIm9yZGVycy5qc29uLnRtcCIpCgoKZGVmIGxvYWQoKSAtPiBkaWN0W3N0ciwgc3RyXToKICAgIGlmIG5vdCBEQVRBLmV4aXN0cygpOgogICAgICAgIHJldHVybiB7fQogICAgcmV0dXJuIGpzb24ubG9hZHMoREFUQS5yZWFkX3RleHQoZW5jb2Rpbmc9InV0Zi04IikpCgoKZGVmIHNhdmUocmVjb3JkczogZGljdFtzdHIsIHN0cl0pIC0+IE5vbmU6CiAgICB3aXRoIFNUQUdJTkcub3BlbigidyIsIGVuY29kaW5nPSJ1dGYtOCIpIGFzIHN0cmVhbToKICAgICAgICBqc29uLmR1bXAocmVjb3Jkcywgc3RyZWFtLCBzb3J0X2tleXM9VHJ1ZSkKICAgICAgICBzdHJlYW0uZmx1c2goKQogICAgICAgIG9zLmZzeW5jKHN0cmVhbS5maWxlbm8oKSkKICAgIG9zLnJlcGxhY2UoU1RBR0lORywgREFUQSkK"
+     },
+     "duration_s": 0.5248
+    }
+   ],
+   "recovered": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed"
+    }
+   ],
+   "expected": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    }
+   ],
+   "lost_records": [],
+   "reason": null
+  },
+  {
+   "index": 4,
+   "point_id": "fp04-173b18671d",
+   "status": "pass",
+   "reproducible": true,
+   "boundary": {
+    "boundary": "syscall-exit",
+    "signal": "SIGKILL"
+   },
+   "event": {
+    "op": "close",
+    "path": "orders.json.tmp",
+    "phase": "exit",
+    "index": 4,
+    "line": 21
+   },
+   "line": 21,
+   "attempts": [
+    {
+     "status": "pass",
+     "reason": null,
+     "acknowledged": false,
+     "stable": true,
+     "recovered": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      }
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "missing": {},
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {},
+     "unreadable": false,
+     "storage_unreadable": false,
+     "errors": [],
+     "lost_records": [],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.json": "eyJPUkQtMTAxIjogInBhaWQiLCAiT1JELTEwMiI6ICJwYWNrZWQifQ==",
+      "orders.json.tmp": "eyJPUkQtMTAxIjogInBhaWQiLCAiT1JELTEwMiI6ICJwYWNrZWQiLCAiT1JELTEwMyI6ICJuZXcifQ==",
+      "store.py": "IiIiU2luZ2xlIHdyaXRlciBpbiBhIHByaXZhdGUgZGlyZWN0b3J5LiBBIGxlZnRvdmVyIHN0YWdpbmcgZmlsZSBpcyBkaXNwb3NhYmxlLiIiIgoKaW1wb3J0IGpzb24KaW1wb3J0IG9zCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKU1RBR0lORyA9IFBhdGgoIm9yZGVycy5qc29uLnRtcCIpCgoKZGVmIGxvYWQoKSAtPiBkaWN0W3N0ciwgc3RyXToKICAgIGlmIG5vdCBEQVRBLmV4aXN0cygpOgogICAgICAgIHJldHVybiB7fQogICAgcmV0dXJuIGpzb24ubG9hZHMoREFUQS5yZWFkX3RleHQoZW5jb2Rpbmc9InV0Zi04IikpCgoKZGVmIHNhdmUocmVjb3JkczogZGljdFtzdHIsIHN0cl0pIC0+IE5vbmU6CiAgICB3aXRoIFNUQUdJTkcub3BlbigidyIsIGVuY29kaW5nPSJ1dGYtOCIpIGFzIHN0cmVhbToKICAgICAgICBqc29uLmR1bXAocmVjb3Jkcywgc3RyZWFtLCBzb3J0X2tleXM9VHJ1ZSkKICAgICAgICBzdHJlYW0uZmx1c2goKQogICAgICAgIG9zLmZzeW5jKHN0cmVhbS5maWxlbm8oKSkKICAgIG9zLnJlcGxhY2UoU1RBR0lORywgREFUQSkK"
+     },
+     "duration_s": 0.5486
+    },
+    {
+     "status": "pass",
+     "reason": null,
+     "acknowledged": false,
+     "stable": true,
+     "recovered": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      }
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "missing": {},
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {},
+     "unreadable": false,
+     "storage_unreadable": false,
+     "errors": [],
+     "lost_records": [],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.json": "eyJPUkQtMTAxIjogInBhaWQiLCAiT1JELTEwMiI6ICJwYWNrZWQifQ==",
+      "orders.json.tmp": "eyJPUkQtMTAxIjogInBhaWQiLCAiT1JELTEwMiI6ICJwYWNrZWQiLCAiT1JELTEwMyI6ICJuZXcifQ==",
+      "store.py": "IiIiU2luZ2xlIHdyaXRlciBpbiBhIHByaXZhdGUgZGlyZWN0b3J5LiBBIGxlZnRvdmVyIHN0YWdpbmcgZmlsZSBpcyBkaXNwb3NhYmxlLiIiIgoKaW1wb3J0IGpzb24KaW1wb3J0IG9zCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKU1RBR0lORyA9IFBhdGgoIm9yZGVycy5qc29uLnRtcCIpCgoKZGVmIGxvYWQoKSAtPiBkaWN0W3N0ciwgc3RyXToKICAgIGlmIG5vdCBEQVRBLmV4aXN0cygpOgogICAgICAgIHJldHVybiB7fQogICAgcmV0dXJuIGpzb24ubG9hZHMoREFUQS5yZWFkX3RleHQoZW5jb2Rpbmc9InV0Zi04IikpCgoKZGVmIHNhdmUocmVjb3JkczogZGljdFtzdHIsIHN0cl0pIC0+IE5vbmU6CiAgICB3aXRoIFNUQUdJTkcub3BlbigidyIsIGVuY29kaW5nPSJ1dGYtOCIpIGFzIHN0cmVhbToKICAgICAgICBqc29uLmR1bXAocmVjb3Jkcywgc3RyZWFtLCBzb3J0X2tleXM9VHJ1ZSkKICAgICAgICBzdHJlYW0uZmx1c2goKQogICAgICAgIG9zLmZzeW5jKHN0cmVhbS5maWxlbm8oKSkKICAgIG9zLnJlcGxhY2UoU1RBR0lORywgREFUQSkK"
+     },
+     "duration_s": 0.6033
+    }
+   ],
+   "recovered": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed"
+    }
+   ],
+   "expected": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    }
+   ],
+   "lost_records": [],
+   "reason": null
+  },
+  {
+   "index": 5,
+   "point_id": "fp05-d020d21f0d",
+   "status": "pass",
+   "reproducible": true,
+   "boundary": {
+    "boundary": "syscall-exit",
+    "signal": "SIGKILL"
+   },
+   "event": {
+    "op": "rename",
+    "path": "orders.json",
+    "src": "orders.json.tmp",
+    "flags": 0,
+    "phase": "exit",
+    "index": 5,
+    "line": 22
+   },
+   "line": 22,
+   "attempts": [
+    {
+     "status": "pass",
+     "reason": null,
+     "acknowledged": false,
+     "stable": true,
+     "recovered": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "missing": {},
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {},
+     "unreadable": false,
+     "storage_unreadable": false,
+     "errors": [],
+     "lost_records": [],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.json": "eyJPUkQtMTAxIjogInBhaWQiLCAiT1JELTEwMiI6ICJwYWNrZWQiLCAiT1JELTEwMyI6ICJuZXcifQ==",
+      "store.py": "IiIiU2luZ2xlIHdyaXRlciBpbiBhIHByaXZhdGUgZGlyZWN0b3J5LiBBIGxlZnRvdmVyIHN0YWdpbmcgZmlsZSBpcyBkaXNwb3NhYmxlLiIiIgoKaW1wb3J0IGpzb24KaW1wb3J0IG9zCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKU1RBR0lORyA9IFBhdGgoIm9yZGVycy5qc29uLnRtcCIpCgoKZGVmIGxvYWQoKSAtPiBkaWN0W3N0ciwgc3RyXToKICAgIGlmIG5vdCBEQVRBLmV4aXN0cygpOgogICAgICAgIHJldHVybiB7fQogICAgcmV0dXJuIGpzb24ubG9hZHMoREFUQS5yZWFkX3RleHQoZW5jb2Rpbmc9InV0Zi04IikpCgoKZGVmIHNhdmUocmVjb3JkczogZGljdFtzdHIsIHN0cl0pIC0+IE5vbmU6CiAgICB3aXRoIFNUQUdJTkcub3BlbigidyIsIGVuY29kaW5nPSJ1dGYtOCIpIGFzIHN0cmVhbToKICAgICAgICBqc29uLmR1bXAocmVjb3Jkcywgc3RyZWFtLCBzb3J0X2tleXM9VHJ1ZSkKICAgICAgICBzdHJlYW0uZmx1c2goKQogICAgICAgIG9zLmZzeW5jKHN0cmVhbS5maWxlbm8oKSkKICAgIG9zLnJlcGxhY2UoU1RBR0lORywgREFUQSkK"
+     },
+     "duration_s": 0.5616
+    },
+    {
+     "status": "pass",
+     "reason": null,
+     "acknowledged": false,
+     "stable": true,
+     "recovered": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "missing": {},
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {},
+     "unreadable": false,
+     "storage_unreadable": false,
+     "errors": [],
+     "lost_records": [],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.json": "eyJPUkQtMTAxIjogInBhaWQiLCAiT1JELTEwMiI6ICJwYWNrZWQiLCAiT1JELTEwMyI6ICJuZXcifQ==",
+      "store.py": "IiIiU2luZ2xlIHdyaXRlciBpbiBhIHByaXZhdGUgZGlyZWN0b3J5LiBBIGxlZnRvdmVyIHN0YWdpbmcgZmlsZSBpcyBkaXNwb3NhYmxlLiIiIgoKaW1wb3J0IGpzb24KaW1wb3J0IG9zCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKU1RBR0lORyA9IFBhdGgoIm9yZGVycy5qc29uLnRtcCIpCgoKZGVmIGxvYWQoKSAtPiBkaWN0W3N0ciwgc3RyXToKICAgIGlmIG5vdCBEQVRBLmV4aXN0cygpOgogICAgICAgIHJldHVybiB7fQogICAgcmV0dXJuIGpzb24ubG9hZHMoREFUQS5yZWFkX3RleHQoZW5jb2Rpbmc9InV0Zi04IikpCgoKZGVmIHNhdmUocmVjb3JkczogZGljdFtzdHIsIHN0cl0pIC0+IE5vbmU6CiAgICB3aXRoIFNUQUdJTkcub3BlbigidyIsIGVuY29kaW5nPSJ1dGYtOCIpIGFzIHN0cmVhbToKICAgICAgICBqc29uLmR1bXAocmVjb3Jkcywgc3RyZWFtLCBzb3J0X2tleXM9VHJ1ZSkKICAgICAgICBzdHJlYW0uZmx1c2goKQogICAgICAgIG9zLmZzeW5jKHN0cmVhbS5maWxlbm8oKSkKICAgIG9zLnJlcGxhY2UoU1RBR0lORywgREFUQSkK"
+     },
+     "duration_s": 0.5397
+    }
+   ],
+   "recovered": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    }
+   ],
+   "expected": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    }
+   ],
+   "lost_records": [],
+   "reason": null
+  }
+ ],
+ "status": "pass",
+ "detail": null,
+ "summary": {
+  "status": "pass",
+  "counts": {
+   "pass": 7,
+   "fail": 0,
+   "unsupported": 0,
+   "inconclusive": 0
+  },
+  "tested": 5,
+  "failures": []
+ },
+ "sandbox": {
+  "mode": "docker",
+  "detail": "docker linux container (linux)",
+  "image": "powercut-engine:860ccc29ea84",
+  "image_digest": "powercut-engine@sha256:726d9ca7a2fa561325032f4fba4f2d1b98a0f35867ed11c411e5777fd428453b",
+  "engine_fingerprint": "860ccc29ea84"
+ },
+ "wall_s": 7.549,
+ "meta": {
+  "created_at": "2026-12-15T06:11:18+00:00",
+  "command": "~/Downloads/fireworks/powercut/__main__.py selfcheck",
+  "scenario": "orders",
+  "repeats": 2,
+  "powercut_version": "0.1.0",
+  "reproduce": "powercut reproduce 20261215T061110-atomic-json-orders-3eb8b4"
+ }
+}

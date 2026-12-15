@@ -1,0 +1,2 @@
+task,arm,started_at,functional,status_public,status_heldout,final_pass,failed_points_public,failed_points_heldout,boundaries,repaired,regression,turns,input_tokens,output_tokens,inference_s,cost_usd,verification_run,heldout_run,model_reported
+queue,generated,2026-12-15T05:55:07+00:00,False,unusable,,False,0,,0,False,False,1,356,528,7.16,0.0207,,,auto

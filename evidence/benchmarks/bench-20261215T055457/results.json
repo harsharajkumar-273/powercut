@@ -1,0 +1,78 @@
+{
+ "run_id": "bench-20261215T055457",
+ "status": "complete",
+ "limit": 1,
+ "turns": 1,
+ "mode": "oneshot",
+ "max_usd": 0.8,
+ "nexus": "Nexus 0.12.8 \u00b7 claude \u2192 api.fireworks.ai \u00b7 key in macos-keychain",
+ "rows": [
+  {
+   "task": "queue",
+   "arm": "generated",
+   "started_at": "2026-12-15T05:55:07+00:00",
+   "functional": false,
+   "status_public": "unusable",
+   "status_heldout": null,
+   "final_pass": false,
+   "failed_points_public": 0,
+   "failed_points_heldout": null,
+   "boundaries": 0,
+   "repaired": false,
+   "regression": false,
+   "turns": 1,
+   "input_tokens": 356,
+   "output_tokens": 528,
+   "inference_s": 7.16,
+   "cost_usd": 0.0207,
+   "verification_run": null,
+   "heldout_run": null,
+   "model_reported": "auto"
+  }
+ ],
+ "started_at": "2026-12-15T05:54:57+00:00",
+ "summary": {
+  "generated_total": 1,
+  "generated_functional": 0,
+  "generated_functional_rate": 0.0,
+  "generated_with_crash_failures": 0,
+  "arms": {
+   "generated": {
+    "n": 1,
+    "final_pass": 0,
+    "status": {
+     "pass": 0,
+     "fail": 0,
+     "unsupported": 0,
+     "inconclusive": 0
+    },
+    "functional_failures": 1,
+    "failed_points": 0,
+    "repaired": 0,
+    "regressions": 0,
+    "turns": 1,
+    "input_tokens": 356,
+    "output_tokens": 528,
+    "cost_usd": 0.0207,
+    "inference_s": 7.2
+   }
+  },
+  "methodology": {
+   "public_scenario": "orders",
+   "heldout_scenario": "heldout",
+   "repeats_per_boundary": null,
+   "fault_model": "SIGKILL at a successful Linux syscall exit, then restart",
+   "verifier": "independent oracle; identical for both arms and for generation",
+   "difference_between_arms": "evidence only: functional results vs crash counterexamples",
+   "same_model_and_budget": true
+  },
+  "limitations": [
+   "Small sample: do not extrapolate to all AI-generated software.",
+   "One persistence interface (whole-snapshot replacement) and one fault model.",
+   "The process-crash model cannot lose data already in page cache; power loss is not tested.",
+   "Generation and review share one Nexus-routed harness; routing is chosen by Nexus Auto."
+  ]
+ },
+ "spent_usd": 0.0207,
+ "finished_at": "2026-12-15T05:55:07+00:00"
+}

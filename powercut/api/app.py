@@ -62,8 +62,8 @@ def targets() -> dict:
 
 
 @app.get("/api/runs")
-def runs(limit: int = 30) -> dict:
-    rows = artifacts.index(limit)
+def runs(limit: int = 50, include_internal: bool = False) -> dict:
+    rows = artifacts.index(limit, include_internal=include_internal)
     for row in rows:
         directory = artifacts.root() / row["run_id"]
         summary_path = directory / "repair" / "summary.json"

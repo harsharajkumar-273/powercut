@@ -27,9 +27,11 @@ Last updated: 2026-12-15 (build day 1 of 6).
 
 ## Measured results
 
-### Control suite — 10/10 campaigns matched their independent expectation
+### Control suite — 20/20 campaigns matched their independent expectation
 
-`python -m powercut suite` (5 targets × `orders`, `shrink`; repeats = 2):
+`python -m powercut suite` (5 targets × `orders`, `shrink`, `ledger`, `unicode`;
+repeats = 2). The table below is the `orders`/`shrink` pair; the extended rows are
+reported after it.
 
 | target | scenario | boundaries | failing | verdict |
 | --- | --- | --- | --- | --- |
@@ -43,6 +45,21 @@ Last updated: 2026-12-15 (build day 1 of 6).
 | tinydb 4.8.2 | shrink | 6 | 2 | fail (as expected) |
 | nexus_orders (agent-written) | orders | 5 | 0 | pass |
 | nexus_orders (agent-written) | shrink | 5 | 0 | pass |
+
+Extended scenarios:
+
+| target | ledger (~30 KB) | unicode |
+| --- | --- | --- |
+| unsafe_json | 6 boundaries, **4 failing** (torn writes) | 3 boundaries, 1 failing |
+| atomic_json | 8 boundaries, 0 failing | 5 boundaries, 0 failing |
+| sqlite_store | 63 boundaries, 0 failing | 23 boundaries, 0 failing |
+| tinydb 4.8.2 | 6 boundaries, 0 failing (growth) | 6 boundaries, **2 failing** (shorter snapshot) |
+| nexus_orders | 8 boundaries, 0 failing | 5 boundaries, 0 failing |
+
+The `ledger` case is why the large scenario exists: a 30 KB snapshot is written in
+several `write(2)` calls, so the unsafe writer now fails at four boundaries instead
+of one. No control changed verdict between scenarios except where the fault model
+predicts it.
 
 First vertical slice, `unsafe_json` / `orders`: the operation issues three
 persistence syscalls (`open_trunc`, `write`, `close`). Killing at `open_trunc`
@@ -72,9 +89,28 @@ model alias `auto`, no tools.
 
 ### Benchmark
 
-See `.powercut/bench-*/results.json` (per-task rows) and `results.csv`. The
-summary block in that file is the authoritative number; this document does not
-duplicate it, because the run is repeatable and results change with sampling.
+Four paired runs, aggregated (one aborted on a transient harness failure — fixed,
+and the rows it had already written are included; one stopped at its budget):
+
+| | count |
+| --- | --- |
+| generation attempts | 12 |
+| usable modules | 10 |
+| replies with no code (recorded) | 2 |
+| functional failures | 0 |
+| **crash-unsafe despite passing functional tests** | **2 of 10 (20%)** |
+| baseline arm final verdicts | 7 pass, 1 unsupported (n=8) |
+| Powercut arm final verdicts | 9 pass, 1 unsupported (n=10) |
+| failures repaired | baseline 1/1, Powercut 2/2 |
+
+Honest reading: the central hypothesis (functional tests miss crash-only data
+loss) is supported, at a modest rate and on a small sample. The differentiation
+hypothesis for repair is **not** supported by this data: with a comparable review
+budget and no counterexample, the same harness fixed the one failure it was shown.
+What the counterexample buys is evidence and enforcement, not capability. Cost per
+arm: $0.26–$0.55; per verification campaign: 1–3 s.
+
+Raw rows: `.powercut/bench-*/results.json` and `results.csv`.
 
 ## Bugs found in Powercut itself (kept, because they were real)
 

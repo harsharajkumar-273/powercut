@@ -1,0 +1,12 @@
+task,arm,started_at,functional,status_public,status_heldout,final_pass,failed_points_public,failed_points_heldout,boundaries,repaired,regression,turns,input_tokens,output_tokens,inference_s,cost_usd,verification_run,heldout_run,model_reported
+queue,generated,2026-12-15T05:58:57+00:00,True,pass,,True,0,,5,False,False,1,4209,1258,3.97,0.0879,20261215T055849-queue-generated-orders-32203e,,auto
+queue,baseline,2026-12-15T06:00:12+00:00,True,pass,pass,True,0,0,6,False,False,2,1263,4504,23.25,0.2857,20261215T055948-queue-baseline-final-orders-6e81c7,20261215T060000-queue-baseline-final-heldout-6e81c7,auto
+queue,powercut,2026-12-15T06:01:25+00:00,True,pass,pass,True,0,0,6,False,False,2,6768,2079,24.92,0.4981,20261215T060100-queue-powercut-final-orders-6c8686,20261215T060112-queue-powercut-final-heldout-6c8686,auto
+cart,generated,2026-12-15T06:01:37+00:00,True,pass,,True,0,,5,False,False,1,453,1121,3.69,0.5627,20261215T060129-cart-generated-orders-b31cce,,auto
+cart,powercut,2026-12-15T06:02:50+00:00,True,pass,pass,True,0,0,6,False,False,2,1316,5427,28.32,0.7633,20261215T060229-cart-powercut-final-orders-49fbc1,20261215T060241-cart-powercut-final-heldout-49fbc1,auto
+cart,baseline,2026-12-15T06:04:11+00:00,True,pass,pass,True,0,0,6,False,False,2,4451,6943,41.05,0.9859,20261215T060351-cart-baseline-final-orders-9fe4c5,20261215T060401-cart-baseline-final-heldout-9fe4c5,auto
+settings,generated,2026-12-15T06:04:25+00:00,True,pass,,True,0,,5,False,False,1,573,697,4.14,1.0089,20261215T060416-settings-generated-orders-3196f2,,auto
+settings,baseline,2026-12-15T06:05:50+00:00,True,pass,pass,True,0,0,6,False,False,2,15355,12625,44.69,1.8665,20261215T060530-settings-baseline-final-orders-b289a3,20261215T060540-settings-baseline-final-heldout-b289a3,auto
+settings,powercut,2026-12-15T06:06:45+00:00,True,unsupported,unsupported,False,0,0,0,False,True,2,10555,9605,45.08,2.1787,20261215T060641-settings-powercut-final-orders-1e5d10,20261215T060643-settings-powercut-final-heldout-1e5d10,auto
+autosave,generated,2026-12-15T06:07:02+00:00,True,pass,,True,0,,5,False,False,1,265,559,7.8,2.1985,20261215T060654-autosave-generated-orders-c780bc,,auto
+autosave,powercut,2026-12-15T06:09:31+00:00,True,pass,pass,True,0,0,6,False,False,2,,,113.12,4.0128,20261215T060915-autosave-powercut-final-orders-0fbab1,20261215T060923-autosave-powercut-final-heldout-0fbab1,auto
