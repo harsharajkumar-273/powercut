@@ -1,10 +1,16 @@
 """Parser, redaction and prompt-assembly behaviour. No network, no sandbox."""
 from __future__ import annotations
 
+import json
+
 import pytest
 
 from powercut.agents import feedback, nexus
 from powercut.verification.contracts import contract_for
+
+
+def json_dumps(payload) -> str:
+    return json.dumps(payload)
 
 
 def test_extracts_fenced_python_block():
@@ -88,3 +94,44 @@ def test_feedback_does_not_leak_the_heldout_contract():
     held = lookup(HELD_OUT)
     for key in held.new:
         assert f'"{key}": "{held.new[key]}"' not in prompt
+
+
+def test_observed_models_are_attributed_per_message():
+    """Nexus Auto routes per request; the gateway names the model on each message."""
+    stream = "\n".join([
+        json_dumps({"type": "system", "subtype": "init", "model": "auto"}),
+        json_dumps({"type": "assistant", "message": {
+            "model": "glm-5p3", "usage": {"input_tokens": 100, "output_tokens": 7},
+            "content": [{"type": "text", "text": "working"}]}}),
+        json_dumps({"type": "assistant", "message": {
+            "model": "glm-5p3", "usage": {"input_tokens": 50, "output_tokens": 3},
+            "content": [{"type": "text", "text": "more"}]}}),
+        json_dumps({"type": "assistant", "message": {
+            "model": "deepseek-v4p1-flash-1017-ultrafast",
+            "usage": {"input_tokens": 20, "output_tokens": 1},
+            "content": [{"type": "text", "text": "done"}]}}),
+    ])
+    _, telemetry = nexus._collect(stream)
+    assert telemetry["model_reported"] == "auto"
+    assert telemetry["models_observed"] == {
+        "glm-5p3": {"messages": 2, "input_tokens": 150, "output_tokens": 10},
+        "deepseek-v4p1-flash-1017-ultrafast": {"messages": 1, "input_tokens": 20,
+                                               "output_tokens": 1},
+    }
+
+
+def test_observed_models_stay_empty_when_the_stream_names_none():
+    _, telemetry = nexus._collect(json_dumps({"type": "system", "subtype": "init"}))
+    assert telemetry["models_observed"] == {}
+
+
+def test_merge_models_sums_across_calls():
+    from powercut.benchmark.runner import _merge_models
+
+    calls = [{"models_observed": {"glm-5p3": {"messages": 1, "input_tokens": 10,
+                                              "output_tokens": 2}}},
+             {"models_observed": {"glm-5p3": {"messages": 2, "input_tokens": 5,
+                                              "output_tokens": 1}}},
+             {}]
+    assert _merge_models(calls) == {"glm-5p3": {"messages": 3, "input_tokens": 15,
+                                               "output_tokens": 3}}

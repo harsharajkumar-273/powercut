@@ -125,7 +125,8 @@ def _collect(stream: str) -> tuple[str, dict]:
     telemetry: dict = {"turns": 0, "model_reported": None, "tools": None,
                        "mcp_servers": None, "cost_usd": None, "input_tokens": None,
                        "output_tokens": None, "cache_read_tokens": None,
-                       "duration_api_ms": None, "model_usage": None, "steps": []}
+                       "duration_api_ms": None, "model_usage": None, "steps": [],
+                       "models_observed": {}}
     for line in stream.splitlines():
         line = line.strip()
         if not line.startswith("{"):
@@ -141,6 +142,17 @@ def _collect(stream: str) -> tuple[str, dict]:
             telemetry["mcp_servers"] = event.get("mcp_servers") or []
         elif kind == "assistant":
             message = event.get("message") or {}
+            # Nexus Auto picks the backend model per request; the gateway names it on
+            # every assistant message, so routing is observable even though only the
+            # "auto" alias can be requested. Attribution only -- never inferred.
+            served = message.get("model")
+            if served:
+                usage = message.get("usage") or {}
+                row = telemetry["models_observed"].setdefault(
+                    served, {"messages": 0, "input_tokens": 0, "output_tokens": 0})
+                row["messages"] += 1
+                row["input_tokens"] += usage.get("input_tokens") or 0
+                row["output_tokens"] += usage.get("output_tokens") or 0
             for block in message.get("content") or []:
                 if block.get("type") == "text" and block.get("text"):
                     text_parts.append(block["text"])
@@ -208,8 +220,10 @@ def ask(prompt: str, *, workspace: Path | None = None, mode: str = "oneshot",
         "nexus_cli": status.get("cli_version"),
         "wall_s": wall,
         "exit_code": result.returncode,
-        "routing_note": ("Nexus Auto chose the backend model; only the reported alias and "
-                         "usage are observable here." if model == "auto" else
+        "routing_note": ("Nexus Auto chose the backend model per request. The alias is "
+                         "\"auto\"; models_observed records the model id the gateway reports "
+                         "on each assistant message. No routing rationale is inferable."
+                         if model == "auto" else
                          "A specific model was requested from the Nexus catalog; the "
                          "reported alias and usage are what the harness observed."),
         "prompt_sha256": _sha(prompt),

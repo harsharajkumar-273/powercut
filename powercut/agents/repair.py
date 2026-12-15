@@ -142,7 +142,8 @@ def repair_run(args) -> int:
             "cost_usd": round(_cost(telemetry), 4),
             "agent": {key: telemetry.get(key) for key in
                       ("model_reported", "input_tokens", "output_tokens",
-                       "duration_api_ms", "wall_s", "turns")},
+                       "duration_api_ms", "wall_s", "turns")}
+                     | {"models_observed": telemetry.get("models_observed") or {}},
         })
         history.append({"iteration": iteration, "summary": verify.bounded_summary(
             public.report if public.status != "pass" else held.report)})

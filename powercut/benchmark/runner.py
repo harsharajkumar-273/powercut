@@ -168,7 +168,24 @@ def _row(task: str, arm: str, calls: list[dict], score: dict, initial: dict | No
         "verification_run": score.get("run_id"),
         "heldout_run": held.get("run_id"),
         "model_reported": next((c.get("model_reported") for c in calls if c.get("model_reported")), None),
+        "models_observed": _merge_models(calls),
     }
+
+
+def _merge_models(calls: list[dict]) -> dict:
+    """Sum the backend models the gateway reported, per arm.
+
+    Toolkit data, not inference: Nexus Auto routes, so the only honest statement is
+    which models actually served the turns we recorded.
+    """
+    merged: dict[str, dict] = {}
+    for call in calls:
+        for name, row in (call.get("models_observed") or {}).items():
+            into = merged.setdefault(name, {"messages": 0, "input_tokens": 0,
+                                            "output_tokens": 0})
+            for key in into:
+                into[key] += row.get(key) or 0
+    return merged
 
 
 def _wilson(successes: int, trials: int, z: float = 1.96) -> list[float] | None:
@@ -326,6 +343,7 @@ def benchmark(args) -> int:
                     "cost_usd": _cost(reply["telemetry"]),
                     "verification_run": None, "heldout_run": None,
                     "model_reported": reply["telemetry"].get("model_reported"),
+                    "models_observed": reply["telemetry"].get("models_observed") or {},
                     "sample": sample + 1,
                 })
                 checkpoint()
