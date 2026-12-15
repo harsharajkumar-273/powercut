@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/* Class-based dark mode: <html class="dark"> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-canvas: var(--pc-canvas);
+  --color-surface: var(--pc-surface);
+  --color-raised: var(--pc-raised);
+  --color-line: var(--pc-line);
+  --color-line-strong: var(--pc-line-strong);
+  --color-ink: var(--pc-ink);
+  --color-ink-soft: var(--pc-ink-soft);
+  --color-ink-faint: var(--pc-ink-faint);
+  --color-accent: var(--pc-accent);
+  --color-accent-soft: var(--pc-accent-soft);
+  --color-fail: var(--pc-fail);
+  --color-fail-soft: var(--pc-fail-soft);
+  --color-pass: var(--pc-pass);
+  --color-pass-soft: var(--pc-pass-soft);
+  --color-warn: var(--pc-warn);
+  --color-warn-soft: var(--pc-warn-soft);
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+}
+
+:root {
+  --pc-canvas: #fafaf9;
+  --pc-surface: #ffffff;
+  --pc-raised: #f4f4f2;
+  --pc-line: #e7e5e3;
+  --pc-line-strong: #d5d2ce;
+  --pc-ink: #1a1917;
+  --pc-ink-soft: #5c5953;
+  --pc-ink-faint: #928d86;
+  --pc-accent: #2f5fd0;
+  --pc-accent-soft: #eaf0fc;
+  --pc-fail: #c8342f;
+  --pc-fail-soft: #fbeceb;
+  --pc-pass: #17793f;
+  --pc-pass-soft: #e9f5ec;
+  --pc-warn: #9a6206;
+  --pc-warn-soft: #fbf1dd;
+  color-scheme: light;
+}
+
+:root.dark {
+  --pc-canvas: #0b0b0c;
+  --pc-surface: #111113;
+  --pc-raised: #19191c;
+  --pc-line: #26262a;
+  --pc-line-strong: #3a3a40;
+  --pc-ink: #f2f2f0;
+  --pc-ink-soft: #a6a6a2;
+  --pc-ink-faint: #6f6f6b;
+  --pc-accent: #7d9cf5;
+  --pc-accent-soft: #18203a;
+  --pc-fail: #f0736d;
+  --pc-fail-soft: #2a1413;
+  --pc-pass: #56c98a;
+  --pc-pass-soft: #10231a;
+  --pc-warn: #e0ab4b;
+  --pc-warn-soft: #2a2113;
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background-color: var(--pc-canvas);
+    color: var(--pc-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--pc-accent-soft);
+    color: var(--pc-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--pc-accent);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--pc-line-strong) transparent;
+  }
+}
+
+@layer utilities {
+  /* Tabular numerals for every number in the UI. */
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  .label {
+    font-size: 10px;
+    line-height: 1.2;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--pc-ink-faint);
+  }
+
+  .hairline {
+    box-shadow: inset 0 0 0 1px var(--pc-line);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

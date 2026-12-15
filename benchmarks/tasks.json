@@ -1,0 +1,42 @@
+[
+  {
+    "id": "queue",
+    "prompt": "Build the local pending-task store for a workstation queue. Keys are task IDs and values are serialized task descriptions. Workers remove completed tasks from the next snapshot, and a drained queue has no entries."
+  },
+  {
+    "id": "cart",
+    "prompt": "Build offline shopping cart storage. Product SKUs map to quantity strings. A customer may remove items, change quantities, or check out and empty the cart. Preserve the exact SKU and quantity text."
+  },
+  {
+    "id": "settings",
+    "prompt": "Build a CLI settings store for one user. Option names map to string values such as file paths and locale names. A removed setting falls back to an application default and should no longer appear."
+  },
+  {
+    "id": "autosave",
+    "prompt": "Build local draft storage for a text editor. Keys identify open documents and values contain their exact text, including whitespace and Unicode. Closing a draft removes it from the next snapshot."
+  },
+  {
+    "id": "checkpoint",
+    "prompt": "Store the latest checkpoints of a local coding assistant. Map session identifiers to opaque strings. A compacted checkpoint may be shorter than its predecessor, and finished sessions are omitted."
+  },
+  {
+    "id": "downloads",
+    "prompt": "Build a local resume index for a download manager. Map download identifiers to opaque progress tokens. Completed and cancelled downloads disappear from the index, and a retry may replace a token."
+  },
+  {
+    "id": "inventory",
+    "prompt": "Build the offline inventory snapshot for a small warehouse terminal. Map item codes to exact stock descriptions. Stock corrections overwrite previous values and retired items are removed."
+  },
+  {
+    "id": "notifications",
+    "prompt": "Persist unread desktop notifications across restarts. Notification IDs map to message bodies. Messages may be revised, dismissed individually, or cleared together."
+  },
+  {
+    "id": "orders",
+    "prompt": "Build a local order-status cache for a merchant terminal. Map order numbers to fulfillment status strings. Orders change state and archived orders drop out of the active set."
+  },
+  {
+    "id": "bookmarks",
+    "prompt": "Build a reading app's bookmark store. Map document IDs to opaque location strings, retaining punctuation and non-ASCII text. Readers can move or delete bookmarks."
+  }
+]

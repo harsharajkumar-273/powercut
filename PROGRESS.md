@@ -1,0 +1,117 @@
+# Progress
+
+Living record of what exists, what was measured, and what is still open. All
+numbers below come from artifacts in `.powercut/`; nothing here is projected.
+
+Last updated: 2026-12-15 (build day 1 of 6).
+
+## Working now
+
+| Area | State | Evidence |
+| --- | --- | --- |
+| ptrace tracer (Linux, x86-64 + arm64) | works | 8 tracer tests, `tests/test_tracer.py` |
+| Boundary discovery + source attribution | works | `trace[].line` in any report |
+| Deterministic replay and SIGKILL at boundary N | works | per-point `attempts`, `reproducible: true` |
+| Fresh-process restart + two-read agreement | works | `points[].recovered` |
+| Independent contract oracle | works | `tests/test_contracts.py` |
+| Coverage self-check (blind-spot detection) | works | `checks.coverage` |
+| Artifacts + single-command reproduction | works | `powercut reproduce <run> --point <id>` |
+| Host CLI (scan/verify/suite/reproduce/report/runs/doctor/repair/benchmark/serve/selfcheck) | works | `python -m powercut --help` |
+| Docker sandbox (no network, one mount, no socket) | works | every run in this repo ran through it |
+| Nexus repair loop with independent re-verification | works | `.powercut/runs/*/repair/summary.json` |
+| Held-out verification for every accepted patch | works | `repair/iteration-*/verification.json` |
+| Paired benchmark (baseline vs Powercut) | works | `.powercut/bench-*/results.{json,csv}` |
+| FastAPI + SSE, live campaigns | works | `powercut serve` |
+| React dashboard | in progress | `frontend/` |
+| CI (unit, engine, docker image) | written, not yet run on GitHub | `.github/workflows/ci.yml` |
+
+## Measured results
+
+### Control suite — 10/10 campaigns matched their independent expectation
+
+`python -m powercut suite` (5 targets × `orders`, `shrink`; repeats = 2):
+
+| target | scenario | boundaries | failing | verdict |
+| --- | --- | --- | --- | --- |
+| unsafe_json | orders | 3 | 1 | fail (as expected) |
+| unsafe_json | shrink | 3 | 1 | fail (as expected) |
+| atomic_json | orders | 5 | 0 | pass |
+| atomic_json | shrink | 5 | 0 | pass |
+| sqlite_store | orders | 23 | 0 | pass |
+| sqlite_store | shrink | 23 | 0 | pass |
+| tinydb 4.8.2 | orders | 6 | 0 | pass (measured, not asserted) |
+| tinydb 4.8.2 | shrink | 6 | 2 | fail (as expected) |
+| nexus_orders (agent-written) | orders | 5 | 0 | pass |
+| nexus_orders (agent-written) | shrink | 5 | 0 | pass |
+
+First vertical slice, `unsafe_json` / `orders`: the operation issues three
+persistence syscalls (`open_trunc`, `write`, `close`). Killing at `open_trunc`
+(source line 16) leaves an empty file; both previously committed records
+(`ORD-101`, `ORD-102`) are unrecoverable. Killing after `write` survives, because
+one completed write(2) is atomic with respect to a process kill — reported as a
+pass, not hidden.
+
+Instrumentation overhead, across 86 recorded campaigns: 1.4×–4.4× in Docker
+(median 2.1×), 2.6×–5.9× with `--sandbox local` (median 3.4×); untraced save
+0.02–0.08 s. Recorded per run in `timing.overhead_ratio`.
+
+Real upstream case: TinyDB 4.8.2 (`JSONStorage`, PyPI wheel pinned by sha256).
+On the `shrink` scenario, killing right after the in-place `write` leaves a
+complete new JSON object followed by the stale tail of the previous one, so the
+store cannot be parsed and the previous snapshot is gone. This is a reproduction
+of the documented in-place-rewrite risk (TinyDB #467) at the storage layer, not
+a claim about TinyDB's documented guarantees.
+
+### Nexus repair loop
+
+`powercut repair <run>` on the unsafe writer: iteration 1 returned a candidate
+that the verifier still could not certify (it discovered boundaries the candidate
+did not make deterministic); iteration 2 was accepted, verified on both the public
+scenario and the held-out scenario. Total: 2 iterations, $0.100 of inference,
+model alias `auto`, no tools.
+
+### Benchmark
+
+See `.powercut/bench-*/results.json` (per-task rows) and `results.csv`. The
+summary block in that file is the authoritative number; this document does not
+duplicate it, because the run is repeatable and results change with sampling.
+
+## Bugs found in Powercut itself (kept, because they were real)
+
+1. Replay prefix included report-only fields, so every replay "diverged" — fixed
+   by keeping the raw event sequence separate from the annotated report copy.
+2. An `O_CLOEXEC` descriptor was handed to the child at fd 3; `dup2(fd, fd)` is a
+   no-op and the annotation channel was closed on exec — fixed with explicit
+   `set_inheritable`.
+3. On Docker Desktop for macOS, procfs reports bind-mounted files through the
+   dentry the mount came from, so file-open events were silently dropped (a false
+   negative: fewer crash points, false pass). Fixed by accepting every dentry
+   prefix of the app directory, and by adding the coverage self-check.
+4. A module that wrote next to `__file__` fell outside the traced directory and
+   was reported unsupported. Fixed by placing the module inside the application
+   directory, so its own directory is in scope.
+5. An earlier revision left dead modules (`powercut/engine.py`, `tracer.py`,
+   `worker.py`, `nexus.py`, `contracts.py`, `benchmark.py`) beside the packages
+   that replaced them. Removed; nothing imported them.
+
+## Known limitations
+
+See `docs/limitations.md`. Headlines: process-crash model only (no power loss),
+one interface shape (whole-snapshot replacement), single process and single
+writer, local filesystem only, the tracer is not a sandbox, small samples.
+
+## Open items
+
+- Frontend build and the five required views (in progress, delegated).
+- Full 10–12 task benchmark: running; results land in `.powercut/bench-*`.
+- A second genuine upstream reproduction (candidates researched; see
+  `docs/reproduction.md`). Time-boxed: the TinyDB case is solid, a second one is
+  upside, not a dependency.
+- Native hook enforcement for the agent loop (today it is a real command, and it
+  is described as such — never as an enforced hook).
+- Submission video and README numbers.
+
+## Next milestone
+
+Freeze the benchmark, publish the dashboard, record the 90-second demo, and
+complete the submission checklist.

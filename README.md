@@ -1,0 +1,254 @@
+# Powercut
+
+**Your AI wrote the code. We crash it before your users do.**
+
+Powercut interrupts a Python application at every persistence boundary it can
+find, restarts it in a fresh process, and checks an independent contract: did the
+data that was already committed survive? When it did not, it hands a deterministic
+counterexample to a coding agent connected through Fireworks Nexus, then verifies
+the agent's patch itself — the agent cannot mark its own homework.
+
+```
+$ powercut scan --target unsafe_json
+
+POWERCUT unsafe_json · scenario orders · fixture
+▸ committing the initial state
+▸ running the operation uninterrupted
+▸ discovering persistence boundaries
+  discovered 3 persistence boundaries · 1.9× one save
+▸ interrupting every boundary
+      FAIL     fp01-e9079d328f · 2 records lost
+      PASS     fp02-08feb2a390
+      PASS     fp03-aed594d072
+
+    FAIL      20261215T060218-unsafe-json-orders-abb12d
+target                unsafe_json (fixture) · sha256 abb12d311d6f
+scenario              orders · 2 committed records → 3
+boundaries            3 passed · 1 failed · 0 unsupported · 0 inconclusive
+matrix                ✗··  3 boundaries
+ordinary tests        passing
+instrumentation       1.92× one save (0.0835s → 0.1604s)
+
+  fp01-e9079d328f  crashed after open_trunc on orders.json (line 16)
+  reason  restarted application could not read its own storage
+  lost    ORD-101, ORD-102
+  after restart [null, null]
+  reproduce   powercut reproduce 20261215T060218-unsafe-json-orders-abb12d --point fp01-e9079d328f
+```
+
+The application above passes every test its developers wrote. It still silently
+destroys two committed customer orders.
+
+## Why this exists
+
+Coding agents are good at writing code that satisfies tests, and tests do not run
+between `open(path, "w")` and the first `write`. A generated store can pass a
+round-trip test all day and still lose data when the process dies mid-update — the
+class of defect that shows up first in production, at the worst moment.
+
+Powercut is the missing test: crash the process at each persistence operation,
+restart it, and check what a real user would see.
+
+## Install
+
+```bash
+git clone <this repo> && cd powercut
+python -m pip install -e .            # needs Python 3.11+
+docker info                           # the engine runs in a Linux container
+python -m powercut doctor             # checks python, docker, fixtures, Nexus
+```
+
+The engine needs Linux (ptrace + procfs). On macOS it runs inside a Docker
+container that gets one writable directory, no network and no Docker socket. On
+Linux, pass `--local` to skip the container.
+
+## Quick start
+
+```bash
+python -m powercut scan --target unsafe_json    # a real, reproducible data loss
+python -m powercut scan --target atomic_json    # the same test on a correct writer
+python -m powercut suite                        # every control, checked against its expectation
+python -m powercut reproduce <run-id>           # replay a recorded campaign
+python -m powercut repair <run-id>              # agent patch + independent verification
+python -m powercut benchmark --tasks 5 --turns 2
+python -m powercut serve                        # dashboard on 127.0.0.1:8000
+```
+
+A target is any Python module with:
+
+```python
+save(records: dict[str, str]) -> None   # replace the whole saved snapshot
+load() -> dict[str, str]                # return it; {} before the first save
+```
+
+## How it works
+
+```text
+host                                  disposable Linux container
+┌──────────────────────────┐          ┌──────────────────────────────────────────┐
+│ powercut <command>       │  docker  │ powercut.engine.runner                   │
+│  · resolves the target   │ ───────▶ │  1 seed: commit the initial state        │
+│  · writes run artifacts  │   /run   │  2 prove the seed round-trips            │
+│  · streams engine events │ ◀─────── │  3 functional run (no fault injection)   │
+│  · stores the report     │  JSONL   │  4 discovery: trace persistence syscalls │
+└──────────────────────────┘          │  5 for each boundary: reset → replay →   │
+        │                             │    SIGKILL → restart twice → judge       │
+        │                             │  6 coverage self-check, then verdict     │
+        │                             └──────────────────────────────────────────┘
+        │
+        ├──▶ .powercut/runs/<run-id>/report.json   (evidence, artifacts, reproducer)
+        ├──▶ fastapi + SSE  ──▶  react dashboard
+        └──▶ agents/repair  ──▶  Fireworks Nexus (Claude Code, auto routing)
+                                    ▲                              │
+                                    └──── counterexample ──────────┘
+                                          re-verified from scratch
+```
+
+The tracer stops the target at every syscall entry and exit
+(`PTRACE_GET_SYSCALL_INFO`), keeps only successful file operations inside the
+application directory, and on replay kills the process with `SIGKILL` exactly at
+the Nth such operation. Boundary identifiers are content hashes of the recorded
+event prefix, so a failing boundary keeps the same name across runs and a patch
+that changes the operation sequence is retraced and re-tested against its new
+boundaries.
+
+Python source attribution comes from an append-only annotation file written by
+the target and interleaved with the tracer's own records: the child is stopped
+while the tracer appends, so the ordering is exact and a boundary maps to a line
+instead of a bare syscall number.
+
+## What is verified
+
+A contract is not "the file parses". For whole-snapshot replacement:
+
+- after an interruption, a restart must observe **exactly** the previous snapshot
+  or **exactly** the new one — never a mixture, never a stale suffix, never empty;
+- two independent restarts must agree;
+- a `save()` that returned normally must be the state a restart observes;
+- records the acknowledged operation deleted must not come back;
+- recovery must not modify storage (a reader that rewrites is a bug);
+- every file that changed must have been traced, or the run cannot pass.
+
+Verdicts are `pass`, `fail`, `unsupported` and `inconclusive`, counted
+separately. `unsupported` and `inconclusive` never count as a pass.
+
+## Measured results
+
+Control suite (`powercut suite`, 5 targets × 2 scenarios, 2 attempts per
+boundary). Expectations are stated in `fixtures/manifest.json` before measurement;
+10/10 campaigns matched.
+
+| target | scenario | boundaries | failing | verdict |
+| --- | --- | --- | --- | --- |
+| `unsafe_json` — in-place overwrite | orders / shrink | 3 | 1 | **fail** (expected) |
+| `atomic_json` — staging + rename | orders / shrink | 5 | 0 | pass (expected) |
+| `sqlite_store` — transaction, DELETE journal, `synchronous=FULL` | orders / shrink | 23 | 0 | pass (expected) |
+| `tinydb` 4.8.2 — `JSONStorage` (PyPI wheel, sha256 pinned) | orders (growth) | 6 | 0 | pass (measured) |
+| `tinydb` 4.8.2 | shrink | 6 | 2 | **fail** (expected) |
+| `nexus_orders` — written by the agent during this build | orders / shrink | 5 | 0 | pass (expected) |
+
+Instrumentation overhead, measured across 86 recorded campaigns: a traced save
+costs **1.4×–4.4×** an untraced one in the Docker sandbox (median 2.1×) and
+2.6×–5.9× with `--sandbox local` (median 3.4×); the untraced save itself is
+0.02–0.08 s. Every run records its own `timing.overhead_ratio` — read that, not a
+single number quoted out of context.
+
+### A real upstream defect, not a fixture
+
+TinyDB 4.8.2 rewrites its JSON file in place: seek to zero, write, flush, fsync,
+truncate. When the replacement is **shorter** than the previous snapshot,
+interrupting the process right after that write leaves a complete new JSON object
+followed by the stale tail of the old one:
+
+```text
+{"_default": {"1": {"ORD-101": "paid", "ORD-102": "sent"}}} shipment", "ORD-103": "cancell…
+└──────────────── complete new snapshot ───────────────┘└──── stale tail ────┘
+```
+
+The store no longer parses, so every previously committed record is gone. The
+adapter drives the real upstream `JSONStorage` from the pinned wheel; this
+reproduces the documented in-place-rewrite risk (TinyDB issue #467) at the storage
+layer, and does not claim TinyDB promises crash atomicity. When the snapshot grows
+the same code passes, which is exactly why round-trip tests miss this.
+
+### Agent repair, with the verifier in charge
+
+```bash
+$ powercut repair <failing-run> --iterations 2
+iteration 1 · budget $1.20
+  agent auto · 3.55s · 6134 in / 1070 out · $0.057
+  verifying public scenario + held-out
+  INCONCLUSIVE public · INCONCLUSIVE held-out
+iteration 2 · budget $1.14
+  agent auto · 5.92s · 6045 in / 290 out · $0.042
+      PASS     public ·     PASS     held-out
+verified · repair accepted after 2 iteration(s) · $0.100 of inference
+```
+
+Iteration 1 is shown because it genuinely failed verification: the candidate did
+not make its own boundaries deterministic. Nothing about that iteration is staged.
+
+## Fireworks Nexus integration
+
+The repair agent is Claude Code routed to Fireworks models by the Nexus CLI.
+`powercut/agents/nexus.py` runs it headless and records only what the harness
+reports: the model alias (`auto`), turns, input/output tokens, `total_cost_usd`,
+`duration_api_ms`, wall time, and a redacted event stream. Nexus Auto decides the
+backend model; Powercut never guesses why and never fabricates routing.
+
+In the default `oneshot` mode the agent is invoked with **all tools disabled**, so
+it can only return text. That is what makes "the repair agent cannot weaken the
+verifier" an enforced property: it cannot read the contracts, edit the oracle, or
+touch recorded evidence. Each returned candidate is written to a new run and
+re-verified from scratch, including a held-out scenario that was never shown to
+it. `--mode tools` exists for richer agent behaviour and is documented as weaker
+isolation.
+
+## Supported fault model
+
+Process crash (`SIGKILL` at a successful Linux syscall exit) plus restart. **Not**
+power loss: page cache and device caches survive, so a single completed `write(2)`
+is atomic under this model and is reported as a pass. Instrumented operations:
+`open`/`openat` with `O_TRUNC` or `O_CREAT`, `write`, `pwrite`, `writev`,
+`truncate`, `ftruncate`, `rename*`, `unlink*`, `fsync`, `fdatasync`, `close`.
+Out-of-model constructs (fork/clone, io_uring, shared writable `mmap`, `sendfile`,
+`copy_file_range`, `splice`, `fallocate`, `pwritev`) are reported as
+`unsupported`, never as pass. Full detail: [`docs/fault-model.md`](docs/fault-model.md).
+
+## Limitations
+
+One interface shape (whole-snapshot replacement), one process, one writer, local
+filesystem only. The tracer is not a sandbox. Inference is nondeterministic, so a
+fresh generation differs from the one in an earlier run. Samples are small and
+should not be extrapolated to all AI-generated software. Full list:
+[`docs/limitations.md`](docs/limitations.md).
+
+## Prior art
+
+Powercut does not claim to be the first system to inject faults into persistence
+code, nor the first to combine fault injection with automated repair. It builds on
+ideas from ALICE, CrashMonkey, Ferrite, LazyFS, Antithesis and PromptCrash. What it
+adds is a small, reproducible loop an agent can actually close: deterministic
+application-level crash counterexamples, an independently locked contract, held-out
+verification of the patch, and honest accounting of what the fault model cannot see.
+
+## Repository layout
+
+```text
+powercut/
+  engine/       tracer (ptrace), worker, campaign runner, workspace snapshots
+  verification/ contracts + the recovery oracle
+  agents/       Nexus invocation, counterexample builder, bounded repair loop
+  benchmark/    paired baseline vs Powercut study, task bank
+  api/          FastAPI + SSE for the dashboard
+  cli.py        scan · verify · suite · reproduce · report · repair · benchmark · serve
+fixtures/       unsafe/atomic/SQLite/TinyDB controls + manifest with expectations
+tests/          oracle, workspace, agents, CLI, tracer, end-to-end engine
+frontend/       React + TypeScript dashboard
+docs/           fault model, reproduction, benchmark methodology, Nexus, limitations
+.powercut/      run artifacts (reports, traces, patches, benchmark rows)
+```
+
+## Licence
+
+MIT.

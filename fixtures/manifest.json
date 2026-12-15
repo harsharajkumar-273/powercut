@@ -1,0 +1,42 @@
+[
+  {
+    "name": "unsafe_json",
+    "kind": "fixture",
+    "label": "In-place JSON overwrite",
+    "expect": {
+      "default": "fail"
+    },
+    "why": "Truncates the destination before writing the replacement. A process crash between open() and the completed write destroys the previous snapshot."
+  },
+  {
+    "name": "atomic_json",
+    "kind": "fixture",
+    "label": "Write-temp-then-rename",
+    "expect": "pass",
+    "why": "Staging file plus os.replace(). Under the process-crash contract the rename is the only visibility boundary."
+  },
+  {
+    "name": "sqlite_store",
+    "kind": "fixture",
+    "label": "SQLite transaction, DELETE journal, synchronous=FULL",
+    "expect": "pass",
+    "why": "One snapshot per explicit transaction. The rollback journal is the recovery mechanism."
+  },
+  {
+    "name": "tinydb",
+    "kind": "upstream-adapter",
+    "label": "TinyDB 4.8.2 JSONStorage (PyPI wheel, sha256 pinned)",
+    "expect": {
+      "shrink": "fail",
+      "default": "any"
+    },
+    "why": "Upstream writes in place: seek(0), write, flush, fsync, truncate. A shorter replacement leaves the stale tail after a complete new JSON object, so the store becomes unreadable. Growth is measured, not asserted."
+  },
+  {
+    "name": "nexus_orders",
+    "kind": "generated",
+    "label": "Nexus-generated order store (Claude Code through Fireworks)",
+    "expect": "pass",
+    "why": "Written by the Nexus-connected agent for the order-status task during this build. Kept as a real generated artefact, verdict measured, not assumed."
+  }
+]

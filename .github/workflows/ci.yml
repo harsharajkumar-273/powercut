@@ -1,0 +1,70 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  unit:
+    name: unit (no sandbox)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pytest tinydb==4.8.2
+      - name: tests that need no engine
+        run: python -m pytest tests -q --ignore=tests/test_engine_integration.py --ignore=tests/test_tracer.py
+      - name: cli surface
+        run: python -m powercut --help && python -m powercut runs
+
+  engine:
+    name: engine (real crashes)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pytest tinydb==4.8.2
+      - name: tracer and engine tests
+        run: python -m pytest tests -q
+      - name: engine self-check (detects the unsafe writer, clears the controls)
+        run: python -m powercut selfcheck --local
+      - name: control suite
+        run: python -m powercut suite --sandbox local
+      - name: fail the build when a control is unsafe
+        run: |
+          set +e
+          python -m powercut verify --target unsafe_json --sandbox local --quiet
+          code=$?
+          set -e
+          test "$code" -eq 1
+      - name: pass the build when a control is safe
+        run: python -m powercut verify --target atomic_json --sandbox local --quiet
+
+  docker-image:
+    name: engine image builds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t powercut-engine:ci .
+      - name: run one campaign through the image
+        run: |
+          mkdir -p /tmp/ci/target
+          cp fixtures/unsafe_json/store.py /tmp/ci/target/store.py
+          printf '%s' '{"run_id":"ci","root":"/run","scenario":"orders","repeats":2,"report_out":"/run/report.json"}' > /tmp/ci/job.json
+          docker run --rm --network none -v /tmp/ci:/run powercut-engine:ci \
+            powercut.engine.runner /run/job.json || true
+          python - <<'PY'
+          import json
+          report = json.load(open("/tmp/ci/report.json"))
+          assert report["status"] == "fail", report["status"]
+          failures = [p for p in report["points"] if p["status"] == "fail"]
+          assert failures and failures[0]["lost_records"], failures
+          print("unsafe writer detected:", failures[0]["point_id"],
+                failures[0]["event"]["op"], "line", failures[0]["line"])
+          PY

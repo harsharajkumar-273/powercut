@@ -1,0 +1,48 @@
+# Demo script (90 seconds)
+
+Target: a cold viewer understands the product by 0:20, believes it by 0:45, and
+sees the loop close by 1:20. Everything on screen comes from a real run on this
+machine; no number is typed by hand.
+
+## Before recording
+
+```bash
+cd /Users/harsharajkumar/Downloads/fireworks
+python -m powercut scan --target unsafe_json     # must print FAIL
+python -m powercut scan --target atomic_json     # must print PASS
+python -m powercut serve --port 8000             # dashboard at 127.0.0.1:8000
+```
+
+Have these tabs ready: **Overview**, a failing run's **Timeline**, the **Crash
+matrix**, the **Repair workspace** with a verified repair, and **Benchmark**.
+
+## Beat sheet
+
+| Time | On screen | Narration |
+| --- | --- | --- |
+| 0:00 | Terminal: `powercut scan --target unsafe_json` | "This application passes every test its developer wrote. Watch what happens when we interrupt one save." |
+| 0:06 | Terminal output: `FAIL fp01-… · 2 records lost` | "Three persistence operations. We crash the process at each one and restart it." |
+| 0:14 | Dashboard timeline | "The crash lands on line 16 — `open(..., 'w')` truncates the file before anything is written. The two committed orders are gone." |
+| 0:24 | Crash matrix, one red cell, click | "Every cell is a real kill and a real restart. The other two pass, and we say so." |
+| 0:32 | `powercut scan --target atomic_json` → PASS | "Write to a staging file, fsync, rename. Five boundaries, no loss. That is what correct looks like under this fault model." |
+| 0:40 | CLI: `powercut repair <run>` | "Now the Nexus-connected coding agent gets the counterexample: the trace, the bytes on disk at the crash, the expected recovery." |
+| 0:50 | Repair workspace: iteration 1 rejected, iteration 2 verified | "Its first patch is not accepted — our verifier still finds a boundary it cannot certify. The second is verified independently, including a held-out scenario the agent never saw." |
+| 1:04 | Before/after view | "Same interface, same tests, and now it survives the crash. Cost: two agent turns, ten cents." |
+| 1:12 | Benchmark view | "Paired arms, same model, same turn budget. The only difference is the evidence the agent gets." |
+| 1:22 | TinyDB run | "This is not a toy: the same check reproduces the in-place-rewrite defect in TinyDB 4.8.2, straight from the PyPI wheel." |
+
+## What must be said out loud
+
+- The fault model is a **process crash**, and power loss is **not** simulated.
+- The agent cannot weaken the verifier: in the default mode it has **no tools**
+  and can only return text; the held-out contract is never shown to it.
+- Nexus Auto chose the backend model; we report the alias and the measured cost,
+  and we do not claim to know why a model was selected.
+
+## Required in the submission
+
+- [ ] Public repository, working install, `README.md` quick start.
+- [ ] Demo video with the beats above.
+- [ ] Nexus usage shown honestly (CLI + reported telemetry artifacts).
+- [ ] Statement of the favourite Nexus feature (per the official video guide).
+- [ ] Built during the competition with a coding agent connected through Nexus.

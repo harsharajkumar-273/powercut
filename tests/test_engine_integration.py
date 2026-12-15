@@ -1,0 +1,97 @@
+"""End-to-end engine test. Needs Linux or Docker; skipped otherwise.
+
+These are the tests that matter most: they assert the verifier's actual verdicts
+on a deliberately unsafe writer and on two correctly implemented controls.
+"""
+from __future__ import annotations
+
+import platform
+import shutil
+from pathlib import Path
+
+import pytest
+
+from powercut import verify
+from powercut.sandbox import Sandbox, SandboxError
+
+REPO = Path(__file__).resolve().parent.parent
+
+
+def _sandbox() -> Sandbox:
+    try:
+        return Sandbox("auto")
+    except SandboxError as exc:  # pragma: no cover - depends on the machine
+        pytest.skip(f"no sandbox available: {exc}")
+
+
+def _fixture(name: str):
+    return (REPO / "fixtures" / name / "store.py").read_text(encoding="utf-8")
+
+
+def test_unsafe_writer_loses_committed_data(tmp_path: Path):
+    sandbox = _sandbox()
+    campaign = verify.run_campaign(_fixture("unsafe_json"), name="unsafe_json",
+                                   kind="fixture", scenario="orders", repeats=2,
+                                   timeout=8.0, budget=300.0, sandbox=sandbox)
+    assert campaign.status == "fail", campaign.report.get("detail")
+    failures = campaign.failures
+    assert failures, "the unsafe writer must expose at least one failing boundary"
+    assert any(point["lost_records"] for point in failures)
+    # The write itself may be atomic with respect to a process kill; truncation
+    # before the write is what destroys the previous snapshot.
+    assert any(point["event"]["op"] == "open_trunc" for point in failures)
+    for point in failures:
+        assert point["reproducible"] is True
+        assert point["line"], "a failing boundary must be attributed to a source line"
+
+
+@pytest.mark.parametrize("name", ["atomic_json", "sqlite_store"])
+def test_controls_satisfy_the_contract(name: str):
+    sandbox = _sandbox()
+    campaign = verify.run_campaign(_fixture(name), name=name, kind="fixture",
+                                   scenario="orders", repeats=2, timeout=8.0,
+                                   budget=300.0, sandbox=sandbox)
+    assert campaign.status == "pass", campaign.report.get("detail")
+    assert campaign.report["checks"]["functional"]["status"] == "pass"
+    assert campaign.report["checks"]["acknowledged"]["status"] == "pass"
+    assert campaign.report["checks"]["coverage"]["status"] == "pass"
+    assert len(campaign.report["points"]) >= 3
+
+
+def test_second_run_is_identical(tmp_path: Path):
+    sandbox = _sandbox()
+    first = verify.run_campaign(_fixture("unsafe_json"), name="unsafe_json", kind="fixture",
+                                scenario="orders", repeats=2, timeout=8.0,
+                                budget=300.0, sandbox=sandbox)
+    second = verify.run_campaign(_fixture("unsafe_json"), name="unsafe_json", kind="fixture",
+                                 scenario="orders", repeats=2, timeout=8.0,
+                                 budget=300.0, sandbox=sandbox)
+    a = [(p["point_id"], p["status"]) for p in first.report["points"]]
+    b = [(p["point_id"], p["status"]) for p in second.report["points"]]
+    assert a == b, "failure-point identifiers and verdicts must be stable"
+
+
+def test_single_point_replay(tmp_path: Path):
+    sandbox = _sandbox()
+    campaign = verify.run_campaign(_fixture("unsafe_json"), name="unsafe_json",
+                                   kind="fixture", scenario="orders", repeats=2,
+                                   timeout=8.0, budget=300.0, sandbox=sandbox)
+    target = campaign.failures[0]["point_id"]
+    replay = verify.run_campaign(_fixture("unsafe_json"), name="unsafe_json",
+                                 kind="fixture", scenario="orders", repeats=2,
+                                 timeout=8.0, budget=300.0, sandbox=sandbox, point=target)
+    assert [p["point_id"] for p in replay.report["points"]] == [target]
+    assert replay.report["points"][0]["status"] == "fail"
+
+
+def test_upstream_tinydb_shrink_is_unsafe():
+    """TinyDB 4.8.2 rewrites its JSON file in place; a shorter snapshot leaves a
+    stale tail, so the store does not survive the interruption."""
+    if not (REPO / "fixtures" / "tinydb" / "store.py").exists():
+        pytest.skip("tinydb fixture missing")
+    sandbox = _sandbox()
+    campaign = verify.run_campaign(_fixture("tinydb"), name="tinydb",
+                                   kind="upstream-adapter", scenario="shrink",
+                                   repeats=2, timeout=8.0, budget=300.0, sandbox=sandbox)
+    assert campaign.status == "fail", "expected the documented upstream defect"
+    assert campaign.failures[0]["reason"]

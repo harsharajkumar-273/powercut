@@ -1,0 +1,9 @@
+**
+!powercut/
+!powercut/*.py
+!requirements.txt
+!fixtures/
+!fixtures/*/
+!fixtures/*/store.py
+!tests/
+!tests/*.py

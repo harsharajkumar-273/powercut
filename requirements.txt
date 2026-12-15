@@ -1,0 +1,1 @@
+tinydb==4.8.2 --hash=sha256:f97030ee5cbc91eeadd1d7af07ab0e48ceb04aa63d4a983adbaca4cba16e86c3

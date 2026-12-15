@@ -1,0 +1,50 @@
+[
+  {
+    "id": "queue",
+    "prompt": "Build the local pending-task store for a workstation job queue. Keys are task IDs and values are serialized task descriptions. Workers remove completed tasks from the next snapshot, so a drained queue has no entries."
+  },
+  {
+    "id": "cart",
+    "prompt": "Build offline shopping-cart storage for a point-of-sale app. Product SKUs map to quantity strings. A customer may remove items, change quantities, or check out and empty the cart. Preserve the exact SKU and quantity text."
+  },
+  {
+    "id": "settings",
+    "prompt": "Build a CLI settings store for one user. Option names map to string values such as file paths and locale names. A removed setting falls back to an application default and should no longer appear."
+  },
+  {
+    "id": "autosave",
+    "prompt": "Build local draft storage for a text editor. Keys identify open documents and values contain their exact text, including whitespace and Unicode. Closing a draft removes it from the next snapshot."
+  },
+  {
+    "id": "checkpoint",
+    "prompt": "Store the latest checkpoints of a local coding assistant. Map session identifiers to opaque strings. A compacted checkpoint may be shorter than its predecessor, and finished sessions are omitted from the new snapshot."
+  },
+  {
+    "id": "downloads",
+    "prompt": "Build a local resume index for a download manager. Map download identifiers to opaque progress tokens. Completed and cancelled downloads disappear from the index, and a retry may replace a token."
+  },
+  {
+    "id": "inventory",
+    "prompt": "Build the offline inventory snapshot for a small warehouse terminal. Map item codes to exact stock descriptions. Stock corrections overwrite previous values and retired items are removed."
+  },
+  {
+    "id": "notifications",
+    "prompt": "Persist unread desktop notifications across restarts. Notification IDs map to message bodies. Messages may be revised, dismissed individually, or cleared together."
+  },
+  {
+    "id": "ledger",
+    "prompt": "Build a local ledger for a bookkeeping tool. Transaction IDs map to descriptions. Corrections overwrite earlier descriptions and voided transactions are dropped from the active ledger. Ledgers can hold hundreds of entries."
+  },
+  {
+    "id": "sessions",
+    "prompt": "Build a persistent session manager for a local web app. Session tokens map to user identifiers. Expired sessions are pruned on every save and a user may sign in again with a new token."
+  },
+  {
+    "id": "preferences",
+    "prompt": "Build application-preference storage for a desktop app. Preference keys map to string payloads, including JSON fragments used by other subsystems. Resetting preferences removes them entirely."
+  },
+  {
+    "id": "journal",
+    "prompt": "Build a file-backed event journal for a local service. Event IDs map to encoded event bodies. A compaction pass rewrites the journal with only the most recent events, so the new snapshot is often smaller."
+  }
+]

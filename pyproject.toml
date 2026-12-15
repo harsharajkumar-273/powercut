@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "powercut"
+version = "0.1.0"
+description = "Deterministic crash verification for local persistence code"
+requires-python = ">=3.11"
+readme = "README.md"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110", "uvicorn>=0.27"]
+upstream = ["tinydb==4.8.2"]
+dev = ["pytest>=8", "fastapi>=0.110", "uvicorn>=0.27", "tinydb==4.8.2"]
+
+[project.scripts]
+powercut = "powercut.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["powercut*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
