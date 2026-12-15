@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "run_id": "20261215T054935-unsafe-json-orders-abb12d",
+ "run_id": "20261215T062533-unsafe-json-orders-abb12d",
  "target": {
   "name": "unsafe_json",
   "kind": "fixture",
@@ -61,9 +61,10 @@
   "seed": {
    "status": "pass",
    "files": [
-    "orders.json"
+    "orders.json",
+    "store.py"
    ],
-   "digest": "75646dbbc04859fb16628de41e6dd11024312917f767cbebbc26904dceba1557"
+   "digest": "dfca19a34ae95b974acc23bd5ba0f7a5b157199b8af5e9be0dcc8421f286132e"
   },
   "recovery_readonly": {
    "status": "pass",
@@ -90,6 +91,16 @@
   "recovery_readonly_after_save": {
    "status": "pass",
    "changed": []
+  },
+  "coverage": {
+   "status": "pass",
+   "changed": [
+    "orders.json"
+   ],
+   "traced": [
+    "orders.json"
+   ],
+   "gap": []
   },
   "acknowledged": {
    "status": "pass",
@@ -126,10 +137,10 @@
   }
  },
  "timing": {
-  "plain_save_s": 0.0835,
-  "traced_save_s": 0.1604,
-  "total_s": 4.483,
-  "overhead_ratio": 1.92
+  "plain_save_s": 0.0832,
+  "traced_save_s": 0.1691,
+  "total_s": 4.57,
+  "overhead_ratio": 2.03
  },
  "trace": [
   {
@@ -204,8 +215,8 @@
      "unreadable": true,
      "storage_unreadable": true,
      "errors": [
-      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/run/target/store.py\", line 12, in load\n    return json.loads(DATA.read_text(encoding=\"utf-8\"))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 338, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 356, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/run/target/store.py\", line 12, in load\n    return json.loads(DATA.read_text(encoding=\"utf-8\"))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 338, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 356, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/run/data/store.py\", line 12, in load\n    return json.loads(DATA.read_text(encoding=\"utf-8\"))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 338, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 356, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/run/data/store.py\", line 12, in load\n    return json.loads(DATA.read_text(encoding=\"utf-8\"))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 338, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 356, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
      ],
      "lost_records": [
       "ORD-101",
@@ -214,9 +225,10 @@
      "signal": "SIGKILL",
      "readonly": "pass",
      "files": {
-      "orders.json": ""
+      "orders.json": "",
+      "store.py": "IiIiRGVsaWJlcmF0ZWx5IHVuc2FmZSBjb250cm9sIGZvciB0aGUgc2luZ2xlLXdyaXRlciBzbmFwc2hvdCBjb250cmFjdC4iIiIKCmltcG9ydCBqc29uCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICByZXR1cm4ganNvbi5sb2FkcyhEQVRBLnJlYWRfdGV4dChlbmNvZGluZz0idXRmLTgiKSkKCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggREFUQS5vcGVuKCJ3IiwgZW5jb2Rpbmc9InV0Zi04IikgYXMgc3RyZWFtOgogICAgICAgIGpzb24uZHVtcChyZWNvcmRzLCBzdHJlYW0sIHNvcnRfa2V5cz1UcnVlKQo="
      },
-     "duration_s": 0.5062
+     "duration_s": 0.5061
     },
     {
      "status": "fail",
@@ -248,8 +260,8 @@
      "unreadable": true,
      "storage_unreadable": true,
      "errors": [
-      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/run/target/store.py\", line 12, in load\n    return json.loads(DATA.read_text(encoding=\"utf-8\"))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 338, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 356, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/run/target/store.py\", line 12, in load\n    return json.loads(DATA.read_text(encoding=\"utf-8\"))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 338, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 356, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/run/data/store.py\", line 12, in load\n    return json.loads(DATA.read_text(encoding=\"utf-8\"))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 338, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 356, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "worker exit 1 Traceback (most recent call last):\n  File \"/app/powercut/engine/worker.py\", line 62, in <module>\n    raise SystemExit(main(sys.argv[1:]))\n                     ^^^^^^^^^^^^^^^^^^\n  File \"/app/powercut/engine/worker.py\", line 53, in main\n    loaded = namespace[\"load\"]()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/run/data/store.py\", line 12, in load\n    return json.loads(DATA.read_text(encoding=\"utf-8\"))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 338, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/json/decoder.py\", line 356, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
      ],
      "lost_records": [
       "ORD-101",
@@ -258,9 +270,10 @@
      "signal": "SIGKILL",
      "readonly": "pass",
      "files": {
-      "orders.json": ""
+      "orders.json": "",
+      "store.py": "IiIiRGVsaWJlcmF0ZWx5IHVuc2FmZSBjb250cm9sIGZvciB0aGUgc2luZ2xlLXdyaXRlciBzbmFwc2hvdCBjb250cmFjdC4iIiIKCmltcG9ydCBqc29uCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICByZXR1cm4ganNvbi5sb2FkcyhEQVRBLnJlYWRfdGV4dChlbmNvZGluZz0idXRmLTgiKSkKCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggREFUQS5vcGVuKCJ3IiwgZW5jb2Rpbmc9InV0Zi04IikgYXMgc3RyZWFtOgogICAgICAgIGpzb24uZHVtcChyZWNvcmRzLCBzdHJlYW0sIHNvcnRfa2V5cz1UcnVlKQo="
      },
-     "duration_s": 0.4982
+     "duration_s": 0.5074
     }
    ],
    "recovered": [
@@ -342,9 +355,10 @@
      "signal": "SIGKILL",
      "readonly": "pass",
      "files": {
-      "orders.json": "eyJPUkQtMTAxIjogInBhaWQiLCAiT1JELTEwMiI6ICJwYWNrZWQiLCAiT1JELTEwMyI6ICJuZXcifQ=="
+      "orders.json": "eyJPUkQtMTAxIjogInBhaWQiLCAiT1JELTEwMiI6ICJwYWNrZWQiLCAiT1JELTEwMyI6ICJuZXcifQ==",
+      "store.py": "IiIiRGVsaWJlcmF0ZWx5IHVuc2FmZSBjb250cm9sIGZvciB0aGUgc2luZ2xlLXdyaXRlciBzbmFwc2hvdCBjb250cmFjdC4iIiIKCmltcG9ydCBqc29uCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICByZXR1cm4ganNvbi5sb2FkcyhEQVRBLnJlYWRfdGV4dChlbmNvZGluZz0idXRmLTgiKSkKCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggREFUQS5vcGVuKCJ3IiwgZW5jb2Rpbmc9InV0Zi04IikgYXMgc3RyZWFtOgogICAgICAgIGpzb24uZHVtcChyZWNvcmRzLCBzdHJlYW0sIHNvcnRfa2V5cz1UcnVlKQo="
      },
-     "duration_s": 0.5014
+     "duration_s": 0.5128
     },
     {
      "status": "pass",
@@ -385,9 +399,10 @@
      "signal": "SIGKILL",
      "readonly": "pass",
      "files": {
-      "orders.json": "eyJPUkQtMTAxIjogInBhaWQiLCAiT1JELTEwMiI6ICJwYWNrZWQiLCAiT1JELTEwMyI6ICJuZXcifQ=="
+      "orders.json": "eyJPUkQtMTAxIjogInBhaWQiLCAiT1JELTEwMiI6ICJwYWNrZWQiLCAiT1JELTEwMyI6ICJuZXcifQ==",
+      "store.py": "IiIiRGVsaWJlcmF0ZWx5IHVuc2FmZSBjb250cm9sIGZvciB0aGUgc2luZ2xlLXdyaXRlciBzbmFwc2hvdCBjb250cmFjdC4iIiIKCmltcG9ydCBqc29uCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICByZXR1cm4ganNvbi5sb2FkcyhEQVRBLnJlYWRfdGV4dChlbmNvZGluZz0idXRmLTgiKSkKCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggREFUQS5vcGVuKCJ3IiwgZW5jb2Rpbmc9InV0Zi04IikgYXMgc3RyZWFtOgogICAgICAgIGpzb24uZHVtcChyZWNvcmRzLCBzdHJlYW0sIHNvcnRfa2V5cz1UcnVlKQo="
      },
-     "duration_s": 0.4661
+     "duration_s": 0.5009
     }
    ],
    "recovered": [
@@ -473,9 +488,10 @@
      "signal": "SIGKILL",
      "readonly": "pass",
      "files": {
-      "orders.json": "eyJPUkQtMTAxIjogInBhaWQiLCAiT1JELTEwMiI6ICJwYWNrZWQiLCAiT1JELTEwMyI6ICJuZXcifQ=="
+      "orders.json": "eyJPUkQtMTAxIjogInBhaWQiLCAiT1JELTEwMiI6ICJwYWNrZWQiLCAiT1JELTEwMyI6ICJuZXcifQ==",
+      "store.py": "IiIiRGVsaWJlcmF0ZWx5IHVuc2FmZSBjb250cm9sIGZvciB0aGUgc2luZ2xlLXdyaXRlciBzbmFwc2hvdCBjb250cmFjdC4iIiIKCmltcG9ydCBqc29uCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICByZXR1cm4ganNvbi5sb2FkcyhEQVRBLnJlYWRfdGV4dChlbmNvZGluZz0idXRmLTgiKSkKCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggREFUQS5vcGVuKCJ3IiwgZW5jb2Rpbmc9InV0Zi04IikgYXMgc3RyZWFtOgogICAgICAgIGpzb24uZHVtcChyZWNvcmRzLCBzdHJlYW0sIHNvcnRfa2V5cz1UcnVlKQo="
      },
-     "duration_s": 0.4831
+     "duration_s": 0.4976
     },
     {
      "status": "pass",
@@ -516,9 +532,10 @@
      "signal": "SIGKILL",
      "readonly": "pass",
      "files": {
-      "orders.json": "eyJPUkQtMTAxIjogInBhaWQiLCAiT1JELTEwMiI6ICJwYWNrZWQiLCAiT1JELTEwMyI6ICJuZXcifQ=="
+      "orders.json": "eyJPUkQtMTAxIjogInBhaWQiLCAiT1JELTEwMiI6ICJwYWNrZWQiLCAiT1JELTEwMyI6ICJuZXcifQ==",
+      "store.py": "IiIiRGVsaWJlcmF0ZWx5IHVuc2FmZSBjb250cm9sIGZvciB0aGUgc2luZ2xlLXdyaXRlciBzbmFwc2hvdCBjb250cmFjdC4iIiIKCmltcG9ydCBqc29uCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKREFUQSA9IFBhdGgoIm9yZGVycy5qc29uIikKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICByZXR1cm4ganNvbi5sb2FkcyhEQVRBLnJlYWRfdGV4dChlbmNvZGluZz0idXRmLTgiKSkKCgpkZWYgc2F2ZShyZWNvcmRzOiBkaWN0W3N0ciwgc3RyXSkgLT4gTm9uZToKICAgIHdpdGggREFUQS5vcGVuKCJ3IiwgZW5jb2Rpbmc9InV0Zi04IikgYXMgc3RyZWFtOgogICAgICAgIGpzb24uZHVtcChyZWNvcmRzLCBzdHJlYW0sIHNvcnRfa2V5cz1UcnVlKQo="
      },
-     "duration_s": 0.4817
+     "duration_s": 0.5113
     }
    ],
    "recovered": [
@@ -553,7 +570,7 @@
  "summary": {
   "status": "fail",
   "counts": {
-   "pass": 3,
+   "pass": 4,
    "fail": 1,
    "unsupported": 0,
    "inconclusive": 0
@@ -566,17 +583,17 @@
  "sandbox": {
   "mode": "docker",
   "detail": "docker linux container (linux)",
-  "image": "powercut-engine:21f31ea25735",
-  "image_digest": "powercut-engine@sha256:c38824196a3269bf28c141cf22761fe951ff003ed408d79b403784afa519ac04",
-  "engine_fingerprint": "21f31ea25735"
+  "image": "powercut-engine:263a15bd0abd",
+  "image_digest": "powercut-engine@sha256:32f7b4704498cef700f02267862d69b6a70c5e1179ac71d787c1436d90b7e88c",
+  "engine_fingerprint": "263a15bd0abd"
  },
- "wall_s": 5.625,
+ "wall_s": 4.936,
  "meta": {
-  "created_at": "2026-12-15T05:49:40+00:00",
-  "command": "~/Downloads/fireworks/powercut/__main__.py scan --target unsafe_json --scenario orders",
+  "created_at": "2026-12-15T06:25:38+00:00",
+  "command": "~/Downloads/fireworks/powercut/__main__.py scan --target unsafe_json",
   "scenario": "orders",
   "repeats": 2,
   "powercut_version": "0.1.0",
-  "reproduce": "powercut reproduce 20261215T054935-unsafe-json-orders-abb12d"
+  "reproduce": "powercut reproduce 20261215T062533-unsafe-json-orders-abb12d"
  }
 }

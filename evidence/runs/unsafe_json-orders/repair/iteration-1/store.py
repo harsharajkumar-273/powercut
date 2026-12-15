@@ -1,4 +1,4 @@
-"""Crash-safe single-writer snapshot store."""
+"""Crash-safe snapshot store: write-then-rename keeps the committed snapshot readable at every syscall boundary."""
 
 import json
 import os
@@ -15,23 +15,16 @@ def load() -> dict[str, str]:
 
 
 def save(records: dict[str, str]) -> None:
-    payload = json.dumps(records, sort_keys=True)
-    directory = DATA.parent
-    fd, tmp_name = tempfile.mkstemp(dir=directory, prefix=".orders-", suffix=".tmp")
+    fd, tmp = tempfile.mkstemp(dir=DATA.parent, prefix=DATA.name + ".", suffix=".tmp")
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as stream:
-            stream.write(payload)
+            json.dump(records, stream, sort_keys=True)
             stream.flush()
             os.fsync(stream.fileno())
-        os.replace(tmp_name, DATA)
-        dir_fd = os.open(directory, os.O_RDONLY)
-        try:
-            os.fsync(dir_fd)
-        finally:
-            os.close(dir_fd)
+        os.replace(tmp, DATA)
     except BaseException:
         try:
-            os.unlink(tmp_name)
+            os.unlink(tmp)
         except FileNotFoundError:
             pass
         raise

@@ -1,50 +1,63 @@
 {
  "public": {
-  "status": "inconclusive",
+  "status": "pass",
   "detail": null,
   "functional": "pass",
   "acknowledged": "pass",
-  "boundaries": 2,
+  "boundaries": 5,
   "counts": {
-   "pass": 1,
+   "pass": 7,
    "fail": 0,
    "unsupported": 0,
-   "inconclusive": 2
+   "inconclusive": 0
   },
   "failures": [],
-  "unreached": [
-   {
-    "point_id": "fp01-11b4d44ecd",
-    "status": "inconclusive"
-   },
-   {
-    "point_id": "fp02-e2d80019d0",
-    "status": "inconclusive"
-   }
-  ],
+  "unreached": [],
   "trace": [
    {
-    "op": "rename",
-    "path": "orders.json",
-    "src": ".orders-iuhlb6d5.tmp",
-    "flags": 0,
+    "op": "open_create",
+    "path": "<tmp:1>",
     "phase": "exit",
     "index": 1,
-    "line": 26
+    "line": 18
+   },
+   {
+    "op": "write",
+    "path": "<tmp:1>",
+    "bytes": 58,
+    "phase": "exit",
+    "index": 2,
+    "line": 22
    },
    {
     "op": "fsync",
-    "path": ".",
+    "path": "<tmp:1>",
     "phase": "exit",
-    "index": 2,
-    "line": 29
+    "index": 3,
+    "line": 23
+   },
+   {
+    "op": "close",
+    "path": "<tmp:1>",
+    "phase": "exit",
+    "index": 4,
+    "line": 23
+   },
+   {
+    "op": "rename",
+    "path": "orders.json",
+    "src": "<tmp:1>",
+    "flags": 0,
+    "phase": "exit",
+    "index": 5,
+    "line": 24
    }
   ],
   "timing": {
-   "plain_save_s": 0.095,
-   "traced_save_s": 0.1928,
-   "total_s": 2.361,
-   "overhead_ratio": 2.03
+   "plain_save_s": 0.0957,
+   "traced_save_s": 0.1904,
+   "total_s": 7.158,
+   "overhead_ratio": 1.99
   },
   "scenario": {
    "name": "orders",
@@ -79,54 +92,67 @@
    "deleted": {},
    "contract_sha256": "a73fc99ec128634a14108699ffb69a5b78135088359ab99824958cf1332a2ac0"
   },
-  "run_id": "20261215T054951-unsafe-json-orders-4e1c46"
+  "run_id": "20261215T062548-unsafe-json-orders-476878"
  },
  "heldout": {
-  "status": "inconclusive",
+  "status": "pass",
   "detail": null,
   "functional": "pass",
   "acknowledged": "pass",
-  "boundaries": 2,
+  "boundaries": 5,
   "counts": {
-   "pass": 1,
+   "pass": 7,
    "fail": 0,
    "unsupported": 0,
-   "inconclusive": 2
+   "inconclusive": 0
   },
   "failures": [],
-  "unreached": [
-   {
-    "point_id": "fp01-8c80d2a3a7",
-    "status": "inconclusive"
-   },
-   {
-    "point_id": "fp02-9d75a7da51",
-    "status": "inconclusive"
-   }
-  ],
+  "unreached": [],
   "trace": [
    {
-    "op": "rename",
-    "path": "orders.json",
-    "src": ".orders-6eeloisd.tmp",
-    "flags": 0,
+    "op": "open_create",
+    "path": "<tmp:1>",
     "phase": "exit",
     "index": 1,
-    "line": 26
+    "line": 18
+   },
+   {
+    "op": "write",
+    "path": "<tmp:1>",
+    "bytes": 48,
+    "phase": "exit",
+    "index": 2,
+    "line": 22
    },
    {
     "op": "fsync",
-    "path": ".",
+    "path": "<tmp:1>",
     "phase": "exit",
-    "index": 2,
-    "line": 29
+    "index": 3,
+    "line": 23
+   },
+   {
+    "op": "close",
+    "path": "<tmp:1>",
+    "phase": "exit",
+    "index": 4,
+    "line": 23
+   },
+   {
+    "op": "rename",
+    "path": "orders.json",
+    "src": "<tmp:1>",
+    "flags": 0,
+    "phase": "exit",
+    "index": 5,
+    "line": 24
    }
   ],
   "timing": {
-   "plain_save_s": 0.098,
-   "traced_save_s": 0.1812,
-   "total_s": 2.293,
-   "overhead_ratio": 1.85
+   "plain_save_s": 0.1013,
+   "traced_save_s": 0.1861,
+   "total_s": 7.189,
+   "overhead_ratio": 1.84
   },
   "scenario": {
    "name": "heldout",
@@ -169,6 +195,6 @@
    },
    "contract_sha256": "333ea0e820b930a8d3d1e7a740421a57edcd1937bd91a3b237308fb05b2cd6ae"
   },
-  "run_id": "20261215T054954-unsafe-json-heldout-4e1c46"
+  "run_id": "20261215T062555-unsafe-json-heldout-476878"
  }
 }

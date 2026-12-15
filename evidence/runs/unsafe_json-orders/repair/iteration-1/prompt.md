@@ -35,6 +35,25 @@ Growth: the operation appends one committed record.
 ## Bytes on disk at the moment of the crash
 --- orders.json (0 bytes) ---
 
+--- store.py (422 bytes) ---
+"""Deliberately unsafe control for the single-writer snapshot contract."""
+
+import json
+from pathlib import Path
+
+DATA = Path("orders.json")
+
+
+def load() -> dict[str, str]:
+    if not DATA.exists():
+        return {}
+    return json.loads(DATA.read_text(encoding="utf-8"))
+
+
+def save(records: dict[str, str]) -> None:
+    with DATA.open("w", encoding="utf-8") as stream:
+        json.dump(records, stream, sort_keys=True)
+
 
 ## Persistence boundaries discovered (uninterrupted run)
 01 open_trunc   L16    orders.json
