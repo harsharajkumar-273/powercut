@@ -30,7 +30,7 @@ the agent's and nothing else's.
 | Telemetry | alias `auto`, 10 turns, 32.2 s, 50273 in / 3484 out tokens, $0.383 |
 | Agent's own verification | `.venv/bin/python -m pytest tests/test_cli.py -q` → exit 0 |
 | My verification | 59 tests in the Linux container; a copy of the real run store pruned to N=1 keeps all 64 evidence runs and removes only disposable passing ones |
-| Commit | `238c137` |
+| Commit | `f55b2ae` |
 
 The agent chose the semantics nobody asked it for and they were kept: a run is
 *evidence* if it has reproducible failures or a repair record, and evidence is never
@@ -108,7 +108,7 @@ this repository claims to know *why* Auto chose one.
 
 The engine (`tracer.py`, `injector`, `executor`), the contracts and oracle, the
 sandbox, the tracer fixes, the dashboard and these documents were written by me
-during the same event. `git log` is the authority: only `238c137` is agent-authored
+during the same event. `git log` is the authority: only `f55b2ae` is agent-authored
 end to end, and it says so in its message.
 
 ## Redaction
