@@ -24,7 +24,7 @@ Last updated: 2026-12-15, after `powercut routes` and `runs --prune`.
 | FastAPI + SSE, live campaigns | works | `powercut serve` |
 | React dashboard (8 views, live scan SSE) | works | `frontend/`, `powercut serve` |
 | Guided "The story" landing view | works | `frontend/src/views/Story.tsx` |
-| `powercut routes` — observed Nexus routing | works | `powercut routes`, 81 calls |
+| `powercut routes` — observed Nexus routing | works | `powercut routes`, 82 calls |
 | CI (unit, engine, docker image) | written, not yet run on GitHub | `.github/workflows/ci.yml` |
 | Example application with its own passing suite | works | `examples/order_desk` (6 pytest tests pass; Powercut fails it at `open_trunc`) |
 | Benchmark base-rate mode (`--generate-only`, `--samples`, Wilson interval) | works | `powercut benchmark` flags |
@@ -212,13 +212,13 @@ re-validated in Linux before any push.
 `nexus model list --json` reports `count: 1` (`auto`); requesting a specific id
 fails with "isn't in this account's model list". The *served* model is still
 reported by the gateway on every assistant message, so `powercut routes` aggregates
-it from the recorded event streams (no inference, 81 calls, 248 messages):
+it from the recorded event streams (no inference, 82 calls, 259 messages):
 
 | served model | share | calls | cost (apportioned) |
 | --- | --- | --- | --- |
-| `deepseek-v4p1-flash-1017-ultrafast` | 64.9% | 49 | $9.19 |
-| `glm-5p3` | 29.8% | 27 | $2.43 |
-| `deepseek-v4p1-flash-1214-ultrafast` | 5.2% | 7 | $0.33 |
+| `deepseek-v4p1-flash-1017-ultrafast` | 62.2% | 49 | $9.19 |
+| `glm-5p3` | 32.8% | 28 | $3.33 |
+| `deepseek-v4p1-flash-1214-ultrafast` | 5.0% | 7 | $0.33 |
 
 One pruning task (32 s, $0.38) was served by all three. Cost is apportioned by
 message share because the harness reports cost per requested alias. A per-model

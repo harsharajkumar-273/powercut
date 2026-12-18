@@ -94,7 +94,7 @@ account's model list", so a *requested*-model comparison is impossible here. The
 served model is still observable: `assistant.message.model` names the backend on
 every message. `models_observed` aggregates that, and `scripts/routing_report.py`
 replays every saved stream to print it (see the README for the current split across
-81 calls and three models).
+82 calls and three models).
 
 What is deliberately not recorded: claims about why a backend model was chosen.
 Powercut reports which model served each message, and the tokens and cost attached

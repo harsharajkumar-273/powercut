@@ -98,7 +98,9 @@ coverage self-check, which reports blind spots instead of hiding them.
 
 Today the repair loop is a real command with real recorded evidence, and it is
 described as exactly that: `oneshot` mode is safe because the agent has no tools,
-not because a hook stops it. There is no native editor/agent hook.
+not because a hook stops it. A Claude Code Stop hook now gates *finishing*
+(`powercut.stop_gate`, see docs/claude-code-gate.md); what is still missing is a
+guard on the agent's *tool calls*.
 
 Scope: an enforcement point in the agent's own execution path that refuses any
 tool call capable of writing to the repository or reading verification inputs,

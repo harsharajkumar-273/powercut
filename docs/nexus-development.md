@@ -90,12 +90,12 @@ recorded rather than guessed. `powercut routes` replays the saved streams:
 
 ```text
 $ powercut routes
-81 recorded calls, 248 messages, 0 without usable events
+82 recorded calls, 259 messages, 0 without usable events
 
 served model                          msgs   share  calls  cost usd
-deepseek-v4p1-flash-1017-ultrafast     161   64.9%     49    9.193*
-glm-5p3                                 74   29.8%     27    2.432*
-deepseek-v4p1-flash-1214-ultrafast      13    5.2%      7    0.330*
+deepseek-v4p1-flash-1017-ultrafast     161   62.2%     49    9.193*
+glm-5p3                                 85   32.8%     28    3.333*
+deepseek-v4p1-flash-1214-ultrafast      13    5.0%      7    0.330*
 
 * cost apportioned by message share: the harness reports cost per requested alias,
   not per served model.

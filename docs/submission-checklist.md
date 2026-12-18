@@ -104,9 +104,11 @@ Checked on 2026-12-15 against the working tree, locally, on macOS.
   workflow had one real defect: `selfcheck --local` is not a flag (`--sandbox local`
   is), so the engine job would have failed on its first step — caught by running the
   job's commands by hand in a Linux container. Re-checked with the corrected flags:
-  62 tests, the example app's 6 tests, `selfcheck` 10/10, the control suite 18/18, the
-  three `verify` gates returning 1/0/1 as the workflow asserts, the Dockerfile
-  building, and the engine image detecting the unsafe writer inside `--network none`.
+  62 tests at the time (71 after the Stop-hook patch: 63 passed, 8 skipped locally on
+  macOS with Docker), the example app's 6 tests, `selfcheck` 10/10, the control suite
+  18/18, the three `verify` gates returning 1/0/1 as the workflow asserts, the
+  Dockerfile building, and the engine image detecting the unsafe writer inside
+  `--network none`.
 - [x] **CI has run on a remote and is green.** Run
   [49618372362](https://github.com/harsharajkumar-273/powercut/actions/runs/49618372362):
   unit, engine (native ptrace) and docker-image all pass. The first run failed for two
@@ -115,7 +117,7 @@ Checked on 2026-12-15 against the working tree, locally, on macOS.
   root-owned so the annotate step hit `EACCES`. `POWERCUT_SANDBOX` now pins the mode.
 - [x] **Historical note.** `.github/workflows/ci.yml` defines unit,
   engine (tracer tests, self-check, control suite, expected-failure gate) and
-  docker-image jobs, but it has only been read, not executed on GitHub.
+  docker-image jobs; it ran green on the remote run linked above.
 
 ## 6. Rule compliance
 
