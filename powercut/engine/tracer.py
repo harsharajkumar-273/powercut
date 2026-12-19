@@ -115,9 +115,12 @@ class _Files:
                 raise Unsupported("writable shared file mapping")
             return None
         if op in ("clone", "fork", "vfork", "clone3", "openat2", "pwritev",
-                  "pwritev2", "io_uring_setup", "sendfile", "copy_file_range",
+                  "pwritev2", "io_uring_setup", "copy_file_range",
                   "splice", "fallocate"):
             raise Unsupported(f"{op} outside supported workload")
+        # sendfile(out_fd, in_fd, ...) copies into the file behind out_fd at its
+        # current position, so it is a write to that file; the source fd may live
+        # outside the traced root (upstream's shutil.copy stages a temp file).
         if op in ("open", "openat"):
             flags = b if op == "open" else c
             if flags & (os.O_TRUNC | os.O_CREAT):
@@ -170,7 +173,7 @@ class _Files:
                 event[field] = self.aliases[raw]
                 if field == "src" or event["op"] == "unlink":
                     del self.aliases[raw]
-        if event["op"] in ("write", "pwrite", "writev"):
+        if event["op"] in ("write", "pwrite", "writev", "sendfile"):
             event["bytes"] = result
         event["phase"] = "exit"
         return event

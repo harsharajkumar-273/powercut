@@ -3,7 +3,8 @@
 Living record of what exists, what was measured, and what is still open. All
 numbers below come from artifacts in `.powercut/`; nothing here is projected.
 
-Last updated: 2026-12-15, after `powercut routes` and `runs --prune`.
+Last updated: 2026-12-19, after the TinyFlux 1.3.1 reproduction, `sendfile`
+modelling, and the foreign-folder Stop hook demo.
 
 ## Working now
 
@@ -30,15 +31,42 @@ Last updated: 2026-12-15, after `powercut routes` and `runs --prune`.
 | Benchmark base-rate mode (`--generate-only`, `--samples`, Wilson interval) | works | `powercut benchmark` flags |
 | `runs --prune N` (written by the Nexus agent) | works | `tests/test_cli.py`, `docs/nexus-development/prune/` |
 | Recovery-rewrite reporting + bounded tracer teardown | works | `report.observation`, `tests/test_engine_integration.py` |
+| Claude Code Stop hook (`powercut.stop_gate`) | works | `tests/test_stop_gate.py`, `docs/claude-code-gate.md` |
+| Stop hook on a fresh folder outside the repo | works | `scripts/foreign_demo.sh`, run 2026-12-19 |
+| Second upstream reproduction: TinyFlux 1.3.1 CSVStorage | works | `fixtures/tinyflux/`, `evidence/runs/tinyflux-shrink/` |
+| `sendfile(2)` modelled as a write boundary | works | `powercut/engine/tracer.py`, `docs/fault-model.md` |
 
 ## Measured results
 
-### Control suite — 18/18 campaigns matched their independent expectation
+### Control suite — 20/20 campaigns matched their independent expectation
 
-`python -m powercut suite`, re-run after the tracer and verdict changes below
-(9 targets × `orders`/`shrink`, repeats = 2, 2026-12-15). An earlier extended run
-over `ledger` and `unicode` (20/20) is reported after this table and predates the
-`observation` field.
+`python -m powercut suite` (Docker sandbox), re-run after the `sendfile` tracer
+change and the TinyFlux fixture (10 targets × `orders`/`shrink`, repeats = 2,
+2026-12-19). An earlier extended run over `ledger` and `unicode` (20/20) is
+reported after this table and predates the `observation` field.
+
+| target | scenario | boundaries | failing | verdict |
+| --- | --- | --- | --- | --- |
+| unsafe_json | orders | 3 | 1 | fail (as expected) |
+| unsafe_json | shrink | 3 | 1 | fail (as expected) |
+| self_repairing (control) | orders | 6 | 0 | pass (measured) |
+| self_repairing (control) | shrink | 6 | 0 | pass (measured) |
+| atomic_json | orders | 5 | 0 | pass |
+| atomic_json | shrink | 5 | 0 | pass |
+| sqlite_store | orders | 23 | 0 | pass |
+| sqlite_store | shrink | 23 | 0 | pass |
+| tinydb 4.8.2 | orders | 6 | 0 | pass (measured, not asserted) |
+| tinydb 4.8.2 | shrink | 6 | 2 | fail (as expected) |
+| tinyflux 1.3.1 | orders | 6 | 0 | pass (measured, not asserted) |
+| tinyflux 1.3.1 | shrink | 13 | 6 | fail (as expected) |
+| nexus_orders (agent-written) | orders | 5 | 0 | pass |
+| nexus_orders (agent-written) | shrink | 5 | 0 | pass |
+| order_desk (example app) | orders | 3 | 1 | fail (as expected) |
+| order_desk (example app) | shrink | 3 | 1 | fail (as expected) |
+| dbm_dumb (stdlib `shelve`) | orders | 17 | 9 | fail (as expected) |
+| dbm_dumb (stdlib `shelve`) | shrink | 17 | 6 | fail (as expected) |
+| shelve + gdbm | orders | 0 | 0 | unsupported (shared mmap) |
+| shelve + gdbm | shrink | 0 | 0 | unsupported (shared mmap) |
 
 | target | scenario | boundaries | failing | verdict |
 | --- | --- | --- | --- | --- |
@@ -102,6 +130,17 @@ Instrumentation overhead, across 86 recorded campaigns: 1.4×–4.4× in Docker
 (median 2.1×), 2.6×–5.9× with `--sandbox local` (median 3.4×); untraced save
 0.02–0.08 s. Recorded per run in `timing.overhead_ratio`.
 
+Second upstream case: TinyFlux 1.3.1 (`CSVStorage`, PyPI wheel pinned by sha256;
+203 GitHub stars, ~2.1k downloads/month, README claiming it "consistently writes
+atomically to file"). Its `update()`/`remove()` rewrite the live CSV through a
+temporary file and `shutil.copy()` — the copy opens the destination with `'wb'`,
+truncating it before the replacement arrives. On `shrink` (one record updated, one
+deleted) 6 of 13 boundaries lose committed data: `open_trunc` leaves an **empty
+store**, and the four boundaries after the first rewrite leave a state that is
+neither old nor new. On `orders` (one insert, the append path) all 6 boundaries
+pass. Finding it required modelling `sendfile(2)` in the tracer, which had
+previously reported the campaign `unsupported`; that fix is kept.
+
 Real upstream case: TinyDB 4.8.2 (`JSONStorage`, PyPI wheel pinned by sha256).
 On the `shrink` scenario, killing right after the in-place `write` leaves a
 complete new JSON object followed by the stale tail of the previous one, so the
@@ -116,6 +155,7 @@ a claim about TinyDB's documented guarantees.
 | `unsafe_json` | 3 | 1 | minimal control |
 | `dbm_dumb` (stdlib `shelve` + `dbm.dumb`) | 17 | 8–9 | 3 unreadable, 6 restart as an **empty** store |
 | `tinydb` 4.8.2 (PyPI wheel, sha256 pinned) | 6 | 2 | stale tail on the shrink path |
+| `tinyflux` 1.3.1 (PyPI wheel, sha256 pinned) | 13 | 6 | 2 leave an **empty** store; 4 an intermediate mixture; `orders` (append path) 6/6 pass |
 | `shelve` + `gdbm` | — | — | `unsupported`: shared mmap, outside the fault model |
 
 `dbm.dumb` is not perfectly deterministic: across three runs the trace was 16 or 17
@@ -185,6 +225,11 @@ What the counterexample buys is evidence and enforcement, not capability.
 6. An earlier revision left dead modules (`powercut/engine.py`, `tracer.py`,
    `worker.py`, `nexus.py`, `contracts.py`, `benchmark.py`) beside the packages
    that replaced them. Removed; nothing imported them.
+7. `sendfile(2)` was rejected as outside the fault model, so the first TinyFlux
+   campaign came back `unsupported`. It is a write into the file behind `out_fd`
+   at that descriptor's current position; it is now reported as a `sendfile`
+   boundary with the byte count. The gap was visible as `unsupported` before the
+   fix, never as a pass.
 
 ## Remote CI
 
@@ -236,9 +281,9 @@ writer, local filesystem only, the tracer is not a sandbox, small samples.
 - Frontend build and the five required views: done, verified against the live API.
 - `docs/nexus-development.md` — the required log of what the agent wrote.
 - Full 10–12 task benchmark: running; results land in `.powercut/bench-*`.
-- A second genuine upstream reproduction (candidates researched; see
-  `docs/reproduction.md`). Time-boxed: the TinyDB case is solid, a second one is
-  upside, not a dependency.
+- A second genuine upstream reproduction: done 2026-12-19 — TinyFlux 1.3.1
+  `CSVStorage`, 6 of 13 boundaries fail on `shrink` (see `docs/upstream.md`).
+  No upstream issue filed; the claim is scoped to Powercut's contract.
 - Native hook enforcement for the agent loop (today it is a real command, and it
   is described as such — never as an enforced hook).
 - Submission video and README numbers.

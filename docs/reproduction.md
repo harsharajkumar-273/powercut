@@ -11,6 +11,7 @@ does and does not establish.
 | Python 3.11 or newer | the package requires `>=3.11` | `python -m powercut doctor` |
 | Linux with procfs and ptrace, or Docker with a Linux daemon | the tracer needs Linux 5.3+ (`PTRACE_GET_SYSCALL_INFO`) | `python -m powercut doctor` |
 | `tinydb==4.8.2` | the upstream fixture imports `JSONStorage` | `python -c "import tinydb; print(tinydb.__version__)"` |
+| `tinyflux==1.3.1` | the upstream fixture imports `TinyFlux` | `python -c "import tinyflux; print(tinyflux.__version__)"` |
 | ~2 GiB free disk | engine image and run artifacts | `python -m powercut doctor` |
 
 The tracing path is Linux-only; on macOS every campaign goes through the engine
@@ -28,10 +29,10 @@ reported as a warning: the verification path does not need it.
 
 ## Control suite
 
-Ten campaigns: five targets under two scenarios, `repeats=2`.
+Twenty campaigns: ten targets under two scenarios, `repeats=2`.
 
 ```bash
-python -m powercut suite                   # all five targets, orders + shrink
+python -m powercut suite                   # all ten targets, orders + shrink
 python -m powercut suite --sandbox local   # same, without the container
 ```
 
@@ -48,6 +49,8 @@ Independent expectations, and what each one is checking:
 | `sqlite_store` | `orders`, `shrink` | pass | transaction plus rollback journal; 23 boundaries, none lossy |
 | `tinydb` (4.8.2) | `shrink` | fail | in-place rewrite leaves a complete new object followed by the stale tail |
 | `tinydb` (4.8.2) | `orders` | measured | growth may not expose the defect; the result is recorded, not asserted |
+| `tinyflux` (1.3.1) | `shrink` | fail | update/remove rewrite the live CSV through a temp file and `shutil.copy`, which truncates it first |
+| `tinyflux` (1.3.1) | `orders` | measured | the growth path is an append; the result is recorded, not asserted |
 | `nexus_orders` | `orders`, `shrink` | pass | agent-written store; verdict measured |
 
 Single targets, if you want one campaign at a time:
@@ -101,6 +104,37 @@ requires the whole old or whole new order map to load on restart; that
 requirement is imposed by this experiment, and it is stated as such. See
 [upstream.md](upstream.md) for the issue-level background and the research leads
 that were not executed.
+
+## The upstream TinyFlux case
+
+[`fixtures/tinyflux/store.py`](../fixtures/tinyflux/store.py) drives the real
+`TinyFlux` database API from the 1.3.1 wheel, pinned by sha256 in
+[`requirements.txt`](../requirements.txt):
+
+```text
+tinyflux==1.3.1 --hash=sha256:395d7729b2fd64bf9a3fb6834f395774216de27393ad40096f11805767d50878
+```
+
+Each order is one point in the `orders` measurement (id as tag, status as field).
+`save()` applies the smallest diff it can: `insert()` for new records, `update()`
+for changed ones, `remove()` for deleted ones. On `shrink` the replacement needs
+both `update()` and `remove()`, which rewrite the live CSV through a temporary
+file and `shutil.copy()` — the copy opens the destination with `'wb'` and truncates
+it before writing with `sendfile(2)`. A crash after that truncation leaves an
+empty store; a crash after the first rewrite leaves a state that is neither the
+old nor the new snapshot. `orders` only inserts and takes the append path.
+
+```bash
+python -m pip install --require-hashes -r requirements.txt
+python -m powercut scan --target tinyflux --scenario shrink
+python -m powercut scan --target tinyflux --scenario orders
+```
+
+Scope of the claim: a **storage-layer reproduction under Powercut's whole-snapshot
+contract**. TinyFlux's README says it "consistently writes atomically to file";
+this shows the rewrite paths do not do so under a process crash. It is not a claim
+that TinyFlux promises crash atomicity beyond that sentence, and no upstream issue
+has been filed. See [upstream.md](upstream.md) for the details.
 
 ## Replaying a recorded run
 

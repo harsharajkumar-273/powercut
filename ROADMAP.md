@@ -17,6 +17,8 @@ Each next item states what it would prove and what it still would not.
 | Recorded artifacts and single-command replay | works | `powercut reproduce <run> --point <id>` |
 | Control suite with independent expectations | works | `powercut suite`, [`fixtures/manifest.json`](fixtures/manifest.json) |
 | Upstream TinyDB 4.8.2 storage-layer reproduction | works | [`fixtures/tinydb/store.py`](fixtures/tinydb/store.py) |
+| Upstream TinyFlux 1.3.1 storage-layer reproduction | works | [`fixtures/tinyflux/store.py`](fixtures/tinyflux/store.py) |
+| Claude Code Stop hook gate + fresh-folder demo | works | [`powercut/stop_gate.py`](powercut/stop_gate.py), [`scripts/foreign_demo.sh`](scripts/foreign_demo.sh) |
 | Nexus repair loop with held-out re-verification | works | [`powercut/agents/repair.py`](powercut/agents/repair.py) |
 | Paired benchmark with a shared verifier | works | [`powercut/benchmark/runner.py`](powercut/benchmark/runner.py) |
 | Dashboard API and live campaign streaming | works | [`powercut/api/app.py`](powercut/api/app.py) |

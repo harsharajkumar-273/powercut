@@ -55,6 +55,63 @@ round-trip test exercises both sizes and never crashes in between. This reproduc
 the in-place-rewrite risk documented in TinyDB issue #467 at the storage layer; it
 does not claim TinyDB promises crash atomicity.
 
+## A second real bug: TinyFlux 1.3.1, which claims the opposite
+
+TinyFlux is a pure-Python time-series database whose README says it "consistently
+writes atomically to file". Its `update()` and `remove()` rewrite the live CSV
+through a temporary file and `shutil.copy()` — and a copy is not a rename: the
+destination is truncated before the replacement arrives. Powercut drives the real
+1.3.1 wheel through its public API (`insert`/`update`/`remove`, one point per
+order; sha256 in `requirements.txt`):
+
+```text
+$ powercut scan --target tinyflux --scenario shrink
+
+POWERCUT tinyflux · scenario shrink · upstream-adapter
+▸ committing the initial state
+▸ running the operation uninterrupted
+▸ discovering persistence boundaries
+  discovered 13 persistence boundaries · 1.8× one save
+▸ interrupting every boundary
+      PASS     fp01-3bda8e5478
+      PASS     fp02-2f5573bc09
+      PASS     fp03-efdc0f61a8
+      FAIL     fp04-a722665da9 · 1 records lost
+      FAIL     fp05-c218e5e227
+      FAIL     fp06-495d8dcc76
+      FAIL     fp07-1c2feb5151
+      FAIL     fp08-8ed47f0ee7
+      FAIL     fp09-cd014c38c1 · 1 records lost
+      PASS     fp10-1f0cba978d
+      PASS     fp11-c0a9412288
+      PASS     fp12-0c509068d3
+      PASS     fp13-32d979dbba
+
+    FAIL      20261219T194502-tinyflux-shrink-2e1f6f
+target                tinyflux (upstream-adapter) · sha256 2e1f6fb7dba9
+scenario              shrink · 3 committed records → 2
+boundaries            7 pass · 6 fail   (13 tested)
+matrix                ···✗✗✗✗✗✗····  13 boundaries
+uninterrupted         round-trips
+instrumentation       1.8× one save (0.1042s → 0.1874s)
+
+  fp04-a722665da9  crashed after open_trunc on orders.csv (line 47)
+  reason  recovered state is neither the committed pre-operation state nor the complete new state
+  lost    ORD-101
+  after restart [{}, {}]
+  reproduce   powercut reproduce 20261219T194502-tinyflux-shrink-2e1f6f --point fp04-a722665da9
+```
+
+`fp04` is the whole finding in one line: the copy truncated `orders.csv` before
+writing the replacement, so a crash there leaves an **empty store** — every
+previously committed point is gone. The other failures land between the two
+rewrites and come back as a state that is neither old nor new. When the workload
+only appends (`--scenario orders`, what a round-trip test does), all six
+boundaries pass. This also earned the engine a fix kept on purpose: upstream's
+`shutil.copy` reaches the file through `sendfile(2)`, which the tracer used to
+reject as unsupported — `sendfile` is now modelled as the write it is. Full
+detail and scope of the claim: [`docs/upstream.md`](docs/upstream.md).
+
 A **scan** traces the target's file syscalls, discovers every persistence boundary,
 kills the process at each one, restarts it twice, and checks whether the previous or
 the new committed snapshot came back intact. The minimal `unsafe_json` fixture shows
@@ -454,8 +511,9 @@ Process crash (`SIGKILL` at a successful Linux syscall exit) plus restart. **Not
 power loss: page cache and device caches survive, so a single completed `write(2)`
 is atomic under this model and is reported as a pass. Instrumented operations:
 `open`/`openat` with `O_TRUNC` or `O_CREAT`, `write`, `pwrite`, `writev`,
-`truncate`, `ftruncate`, `rename*`, `unlink*`, `fsync`, `fdatasync`, `close`.
-Out-of-model constructs (fork/clone, io_uring, shared writable `mmap`, `sendfile`,
+`sendfile`, `truncate`, `ftruncate`, `rename*`, `unlink*`, `fsync`, `fdatasync`,
+`close`.
+Out-of-model constructs (fork/clone, io_uring, shared writable `mmap`,
 `copy_file_range`, `splice`, `fallocate`, `pwritev`) are reported as
 `unsupported`, never as pass. Full detail: [`docs/fault-model.md`](docs/fault-model.md).
 

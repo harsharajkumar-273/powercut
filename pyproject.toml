@@ -13,8 +13,8 @@ dependencies = []
 
 [project.optional-dependencies]
 api = ["fastapi>=0.110", "uvicorn>=0.27"]
-upstream = ["tinydb==4.8.2"]
-dev = ["pytest>=8", "fastapi>=0.110", "uvicorn>=0.27", "tinydb==4.8.2"]
+upstream = ["tinydb==4.8.2", "tinyflux==1.3.1"]
+dev = ["pytest>=8", "fastapi>=0.110", "uvicorn>=0.27", "tinydb==4.8.2", "tinyflux==1.3.1"]
 
 [project.scripts]
 powercut = "powercut.cli:main"

@@ -85,6 +85,8 @@ credentials and absolute home paths and fails if either survives the scan
 | `runs/sqlite-orders/` | a transaction-based control: twenty-three boundaries, no loss. |
 | `runs/tinydb-shrink/` | a genuine upstream defect in TinyDB 4.8.2 `JSONStorage`: a shorter replacement leaves a complete new JSON object followed by the stale tail, so the store becomes unreadable. |
 | `runs/tinydb-orders/` | the same upstream code when the snapshot grows: passes. This is why round-trip tests miss it. |
+| `runs/tinyflux-shrink/` | a second genuine upstream defect, TinyFlux 1.3.1 CSVStorage: its rewrite path copies over the live file, so a crash leaves an empty store or a mixture. |
+| `runs/tinyflux-orders/` | the same upstream code on the append path: passes. Growth hides it. |
 | `benchmarks/*/results.json` | raw per-task rows for the generation base rate and the paired baseline vs Powercut study, including the replies that contained no code. |
 | `rescore/` | the sensitivity sweep: the same generated modules re-scored under a ~30 KB snapshot and a shorter-replacement scenario. |
 | `pooled.json` | pooled figures with a 95% Wilson interval, produced by `scripts/pool_benchmarks.py`. |
@@ -119,6 +121,10 @@ def main() -> int:
         "tinydb-shrink": lambda r: (r.get("target") or {}).get("name") == "tinydb"
         and (r.get("scenario") or {}).get("name") == "shrink",
         "tinydb-orders": lambda r: (r.get("target") or {}).get("name") == "tinydb"
+        and (r.get("scenario") or {}).get("name") == "orders",
+        "tinyflux-shrink": lambda r: (r.get("target") or {}).get("name") == "tinyflux"
+        and (r.get("scenario") or {}).get("name") == "shrink",
+        "tinyflux-orders": lambda r: (r.get("target") or {}).get("name") == "tinyflux"
         and (r.get("scenario") or {}).get("name") == "orders",
         "order_desk-orders": lambda r: (r.get("target") or {}).get("name") == "order_desk"
         and (r.get("scenario") or {}).get("name") == "orders" and r.get("status") == "fail",

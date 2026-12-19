@@ -42,6 +42,16 @@
     "why": "Upstream writes in place: seek(0), write, flush, fsync, truncate. A shorter replacement leaves the stale tail after a complete new JSON object, so the store becomes unreadable. Growth is measured, not asserted."
   },
   {
+    "name": "tinyflux",
+    "kind": "upstream-adapter",
+    "label": "TinyFlux 1.3.1 CSVStorage (PyPI wheel, sha256 pinned)",
+    "expect": {
+      "shrink": "fail",
+      "default": "any"
+    },
+    "why": "Upstream's README says it 'consistently writes atomically to file', but its update/remove paths rewrite the live CSV through a temporary file and shutil.copy(), and _write() truncates the primary in place. A crash during the rewrite destroys the previous snapshot. Growth is measured, not asserted."
+  },
+  {
     "name": "nexus_orders",
     "kind": "generated",
     "label": "Nexus-generated order store (Claude Code through Fireworks)",
