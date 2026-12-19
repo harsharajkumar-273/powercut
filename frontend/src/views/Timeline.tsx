@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { RunDetail } from '../lib/types'
 import { num, seconds, shortSha, timestamp } from '../lib/format'
 import { useFile } from '../lib/api'
+import { hashParam } from '../lib/route'
 import { CodeBlock } from '../components/Code'
 import { Empty, ErrorBox, Loading, PageHeader, Panel, RecordTable, Stat } from '../components/ui'
 import { StatusPill } from '../components/Status'
@@ -42,8 +43,16 @@ export function Timeline({
   const trace = report?.trace ?? []
 
   useEffect(() => {
-    setSelected(0)
-  }, [runId])
+    // `#/timeline?run=…&pt=<point_id>` opens on that boundary; otherwise start at the first.
+    const apply = () => {
+      const wanted = hashParam('pt')
+      const index = wanted ? points.findIndex((entry) => entry.point_id === wanted) : -1
+      setSelected(index >= 0 ? index : 0)
+    }
+    apply()
+    window.addEventListener('hashchange', apply)
+    return () => window.removeEventListener('hashchange', apply)
+  }, [runId, points.length])
 
   const source = useFile(runId, 'target/store.py')
 
@@ -94,7 +103,7 @@ export function Timeline({
           hint={`${trace.length} traced`}
           bodyClassName="!px-0 !py-0"
           actions={
-            <span className="num text-[10.5px] text-ink-faint">↑ ↓ to move</span>
+            <span className="num text-[11px] text-ink-faint">↑ ↓ to move</span>
           }
         >
           <ol className="max-h-[560px] overflow-y-auto" role="list">
@@ -133,24 +142,24 @@ export function Timeline({
                       active ? 'bg-raised' : 'hover:bg-raised/50'
                     }`}
                   >
-                    <span className="num w-[1.4rem] shrink-0 text-right font-mono text-[10.5px] text-ink-faint">
+                    <span className="num w-[1.4rem] shrink-0 text-right font-mono text-[11px] text-ink-faint">
                       {event.index ?? index + 1}
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="flex items-baseline gap-1.5">
                         <span className="truncate font-mono text-[11.5px] text-ink">{event.op}</span>
                         {event.line ? (
-                          <span className="num shrink-0 font-mono text-[10px] text-ink-faint">L{event.line}</span>
+                          <span className="num shrink-0 font-mono text-[11px] text-ink-faint">L{event.line}</span>
                         ) : null}
                       </span>
-                      <span className="block truncate font-mono text-[10px] text-ink-faint">
+                      <span className="block truncate font-mono text-[11px] text-ink-faint">
                         {event.path}
                         {event.bytes !== undefined ? ` · ${event.bytes}B` : ''}
                         {event.offset !== undefined ? ` @${event.offset}` : ''}
                         {event.src ? ` ← ${event.src}` : ''}
                       </span>
                     </span>
-                    {related ? <StatusPill status={related.status} /> : <span className="text-[10px] text-ink-faint">—</span>}
+                    {related ? <StatusPill status={related.status} /> : <span className="text-[11px] text-ink-faint">—</span>}
                   </button>
                 </li>
               )
@@ -172,7 +181,7 @@ export function Timeline({
                 <>
                   <StatusPill status={point.status} />
                   <span
-                    className={`rounded border px-1.5 py-[1px] text-[10.5px] ${
+                    className={`rounded border px-1.5 py-[1px] text-[11px] ${
                       point.reproducible
                         ? 'border-line bg-raised text-ink-soft'
                         : 'border-warn/40 bg-warn-soft text-warn'
@@ -230,7 +239,7 @@ export function Timeline({
                   {lost.map((record) => (
                     <span
                       key={record}
-                      className="rounded border border-fail/35 bg-fail-soft px-1.5 py-[1px] font-mono text-[10.5px] text-fail"
+                      className="rounded border border-fail/35 bg-fail-soft px-1.5 py-[1px] font-mono text-[11px] text-fail"
                     >
                       {record}
                     </span>
@@ -288,15 +297,15 @@ export function Timeline({
                           <div className="flex flex-col gap-1">
                             <StatusPill status={attempt.status} />
                             {attempt.reason ? (
-                              <span className="text-[10.5px] leading-snug text-ink-soft">{attempt.reason}</span>
+                              <span className="text-[11px] leading-snug text-ink-soft">{attempt.reason}</span>
                             ) : null}
                             {attempt.unreadable || attempt.storage_unreadable ? (
-                              <span className="text-[10.5px] text-fail">storage unreadable</span>
+                              <span className="text-[11px] text-fail">storage unreadable</span>
                             ) : null}
                           </div>
                         </td>
                         <td className="px-3 py-1.5 font-mono text-ink-soft">{attempt.signal ?? '—'}</td>
-                        <td className="px-3 py-1.5 font-mono text-[10.5px] text-ink-soft">
+                        <td className="px-3 py-1.5 font-mono text-[11px] text-ink-soft">
                           <RecoveredSummary value={attempt.recovered} />
                         </td>
                         <td className="px-3 py-1.5 font-mono text-ink-soft">{attempt.readonly ?? '—'}</td>
@@ -313,7 +322,7 @@ export function Timeline({
                   <summary className="cursor-pointer text-[11px] text-ink-soft">
                     worker stderr ({attempts.reduce((total, attempt) => total + (attempt.errors?.length ?? 0), 0)} lines)
                   </summary>
-                  <pre className="mt-2 max-h-64 overflow-auto rounded border border-line bg-raised/40 p-2 font-mono text-[10px] leading-relaxed text-ink-soft">
+                  <pre className="mt-2 max-h-64 overflow-auto rounded border border-line bg-raised/40 p-2 font-mono text-[11px] leading-relaxed text-ink-soft">
                     {attempts
                       .flatMap((attempt, index) =>
                         (attempt.errors ?? []).map((error) => `--- attempt ${index + 1} ---\n${error}`),

@@ -27,7 +27,7 @@ export function CodeBlock({
       {caption ? (
         <div className="flex items-center justify-between border-b border-line bg-raised/60 px-3 py-1.5">
           <span className="font-mono text-[11px] text-ink-soft">{caption}</span>
-          <span className="num text-[10.5px] text-ink-faint">{lines.length} lines</span>
+          <span className="num text-[11px] text-ink-faint">{lines.length} lines</span>
         </div>
       ) : null}
       <div className="overflow-auto" style={{ maxHeight }}>
@@ -126,7 +126,7 @@ export function DiffView({
     <div className="min-w-0 overflow-hidden rounded-md border border-line">
       <div className="flex items-center justify-between border-b border-line bg-raised/60 px-3 py-1.5">
         <span className="font-mono text-[11px] text-ink-soft">store.patch</span>
-        <span className="flex items-center gap-2 text-[10.5px]">
+        <span className="flex items-center gap-2 text-[11px]">
           <span className="num font-mono text-pass">+{adds}</span>
           <span className="num font-mono text-fail">−{dels}</span>
         </span>

@@ -183,7 +183,7 @@ export function Matrix({
               <StatusPill status={point.status} />
               <a
                 href={`#/timeline?run=${runId}`}
-                className="rounded border border-line bg-surface px-1.5 py-[2px] text-[10.5px] text-ink-soft hover:text-ink"
+                className="rounded border border-line bg-surface px-1.5 py-[2px] text-[11px] text-ink-soft hover:text-ink"
               >
                 open in timeline
               </a>

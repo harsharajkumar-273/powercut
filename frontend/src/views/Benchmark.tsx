@@ -24,7 +24,7 @@ function MetricRow({
     <tr className="border-b border-line/60 last:border-b-0">
       <td className="px-3 py-1.5">
         <span className="text-[11.5px] text-ink-soft">{label}</span>
-        {hint ? <span className="ml-1.5 text-[10px] text-ink-faint">{hint}</span> : null}
+        {hint ? <span className="ml-1.5 text-[11px] text-ink-faint">{hint}</span> : null}
       </td>
       {cells.map((cell, index) => (
         <td key={index} className="num px-3 py-1.5 text-right font-mono text-[11.5px] text-ink">
@@ -104,7 +104,7 @@ function Comparison({ summary }: { summary: BenchmarkSummary }) {
           </tbody>
         </table>
       </div>
-      <p className="text-[10.5px] leading-relaxed text-ink-faint">
+      <p className="text-[11px] leading-relaxed text-ink-faint">
         Every cell is read from the recorded results file. Baseline and Powercut differ only in the evidence the
         agent sees; the verifier is the same independent oracle. Cost is the amount the harness recorded for each
         arm, not a billed figure.
@@ -164,7 +164,7 @@ function RawRows({ rows }: { rows: BenchmarkDetail['rows'] }) {
               <td className="num px-3 py-1.5 text-right text-ink-soft">
                 {row.costUsd === null ? '—' : usd(row.costUsd, 4)}
               </td>
-              <td className="px-3 py-1.5 font-mono text-[10.5px] text-ink-faint">{row.model ?? '—'}</td>
+              <td className="px-3 py-1.5 font-mono text-[11px] text-ink-faint">{row.model ?? '—'}</td>
             </tr>
           ))}
         </tbody>
