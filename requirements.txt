@@ -1,1 +1,2 @@
 tinydb==4.8.2 --hash=sha256:f97030ee5cbc91eeadd1d7af07ab0e48ceb04aa63d4a983adbaca4cba16e86c3
+tinyflux==1.3.1 --hash=sha256:395d7729b2fd64bf9a3fb6834f395774216de27393ad40096f11805767d50878

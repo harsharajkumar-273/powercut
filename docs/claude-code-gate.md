@@ -16,6 +16,34 @@ installed in that environment (`pip install -e path/to/powercut`).
 The `timeout` of 600 seconds matters: Claude Code's default hook timeout is 60
 seconds, and a full campaign can take longer than that.
 
+The hook verifies the `orders` scenario by default. A store whose defect only
+appears on a rewrite path needs `--scenario shrink` in the hook command — upstream
+TinyFlux 1.3.1 is exactly that case: it passes `orders` (the append path) and is
+blocked on `shrink` (the `update()`/`remove()` rewrite).
+
+## On a fresh folder outside this repository
+
+`scripts/foreign_demo.sh` runs the whole thing in a new temporary folder: an
+ordinary JSON order store (nothing from this project), `.claude/settings.json`
+with the Stop hook above, and then the two Stop events Claude Code would send.
+It takes one settings file to wire up:
+
+```bash
+scripts/foreign_demo.sh
+# == the agent tries to finish ==
+# {"decision": "block", "reason": "... FAIL ... fp01-0398456e0e crashed after
+#   open_trunc on orders.json (line 15) ... lost ORD-101, ORD-102 ..."}
+# == the agent fixes the store and tries to finish again ==
+# {"systemMessage": "Powercut: orders.py verified, committed data survives a crash ..."}
+# == a third stop: unchanged and already verified, served from the hash cache ==
+# (no output above = released)
+```
+
+The hook blocks with the boundary, source line and lost records; after the store
+is rewritten to stage a temporary file, fsync it, rename it over the old one and
+fsync the directory, the same hook releases it. Nothing about the folder is
+special to Powercut.
+
 ## What it does on each stop
 
 | `powercut verify` result | hook answer | agent |
@@ -49,3 +77,10 @@ on macOS: on `fixtures/unsafe_json/store.py` the hook blocked with "crashed afte
 open_trunc on orders.json (line 16) ... lost ORD-101, ORD-102"; on
 `fixtures/atomic_json/store.py` it released with "verified", and the second stop was
 served from the hash cache.
+
+Run again on 2026-12-19 in a fresh folder outside the repository
+(`scripts/foreign_demo.sh`, `--sandbox docker`): the hook blocked the in-place JSON
+store with "crashed after open_trunc on orders.json (line 15) ... lost ORD-101,
+ORD-102", released the fixed store with "verified", and stayed silent on the third
+stop. With `--scenario shrink` the same hook blocked `fixtures/tinyflux/store.py`
+(upstream TinyFlux 1.3.1).

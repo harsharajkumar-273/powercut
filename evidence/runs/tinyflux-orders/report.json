@@ -1,0 +1,1026 @@
+{
+ "schema": 1,
+ "run_id": "20261219T194527-tinyflux-orders-2e1f6f",
+ "target": {
+  "name": "tinyflux",
+  "kind": "upstream-adapter",
+  "source_sha256": "2e1f6fb7dba9149858ea8068379f3173aaf8a0bfb4b57a21e94abf56ca3a0c22",
+  "source_bytes": 1762,
+  "source_lines": 53
+ },
+ "fault_model": {
+  "name": "process-crash",
+  "signal": "SIGKILL",
+  "boundary": "successful Linux syscall exit",
+  "scope": "target data directory only",
+  "power_loss": false,
+  "note": "Page cache and device caches survive. This is not a power-failure model."
+ },
+ "scenario": {
+  "name": "orders",
+  "notes": "Growth: the operation appends one committed record.",
+  "operation": {
+   "kind": "save",
+   "payload": {
+    "ORD-101": "paid",
+    "ORD-102": "packed",
+    "ORD-103": "new"
+   }
+  },
+  "initial": {
+   "ORD-101": "paid",
+   "ORD-102": "packed"
+  },
+  "allowed_recovery": [
+   {
+    "ORD-101": "paid",
+    "ORD-102": "packed"
+   },
+   {
+    "ORD-101": "paid",
+    "ORD-102": "packed",
+    "ORD-103": "new"
+   }
+  ],
+  "protected": {
+   "ORD-101": "paid",
+   "ORD-102": "packed"
+  },
+  "deleted": {},
+  "contract_sha256": "a73fc99ec128634a14108699ffb69a5b78135088359ab99824958cf1332a2ac0"
+ },
+ "environment": {
+  "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.41",
+  "python": "3.12.16",
+  "executable": "/usr/local/bin/python",
+  "sqlite": "3.46.1",
+  "machine": "aarch64",
+  "processor": ""
+ },
+ "checks": {
+  "seed": {
+   "status": "pass",
+   "files": [
+    "orders.csv",
+    "store.py"
+   ],
+   "digest": "52cf52acee4c32a67296ac6e3e4c9181a59181d8d57df11d716cb47136999790"
+  },
+  "recovery_readonly": {
+   "status": "pass",
+   "changed": [],
+   "basis": "2 file(s) present in the seed state",
+   "ignored": []
+  },
+  "functional": {
+   "status": "pass",
+   "ack": "ack",
+   "exit_code": 0,
+   "recovered": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    }
+   ],
+   "errors": []
+  },
+  "recovery_readonly_after_save": {
+   "status": "pass",
+   "changed": [],
+   "basis": "2 file(s) present in the seed state",
+   "ignored": []
+  },
+  "coverage": {
+   "status": "pass",
+   "changed": [
+    "orders.csv"
+   ],
+   "traced": [
+    "orders.csv"
+   ],
+   "gap": []
+  },
+  "acknowledged": {
+   "status": "pass",
+   "reason": null,
+   "acknowledged": true,
+   "stable": true,
+   "recovered": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    }
+   ],
+   "allowed": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    }
+   ],
+   "missing": {},
+   "corrupted": {},
+   "resurrected": {},
+   "unexpected": {},
+   "unreadable": false,
+   "storage_unreadable": false,
+   "errors": [],
+   "lost_records": []
+  }
+ },
+ "timing": {
+  "plain_save_s": 0.1031,
+  "traced_save_s": 0.19,
+  "total_s": 8.748,
+  "overhead_ratio": 1.84
+ },
+ "trace": [
+  {
+   "op": "open_create",
+   "path": "orders.csv",
+   "phase": "exit",
+   "index": 1,
+   "line": 39
+  },
+  {
+   "op": "close",
+   "path": "orders.csv",
+   "phase": "exit",
+   "index": 2,
+   "line": 39
+  },
+  {
+   "op": "write",
+   "path": "orders.csv",
+   "bytes": 71,
+   "phase": "exit",
+   "index": 3,
+   "line": 25
+  },
+  {
+   "op": "fsync",
+   "path": "orders.csv",
+   "phase": "exit",
+   "index": 4,
+   "line": 25
+  },
+  {
+   "op": "ftruncate",
+   "path": "orders.csv",
+   "length": 217,
+   "phase": "exit",
+   "index": 5,
+   "line": 25
+  },
+  {
+   "op": "close",
+   "path": "orders.csv",
+   "phase": "exit",
+   "index": 6,
+   "line": 52
+  }
+ ],
+ "points": [
+  {
+   "index": 1,
+   "point_id": "fp01-9548abf050",
+   "status": "pass",
+   "reproducible": true,
+   "boundary": {
+    "boundary": "syscall-exit",
+    "signal": "SIGKILL"
+   },
+   "event": {
+    "op": "open_create",
+    "path": "orders.csv",
+    "phase": "exit",
+    "index": 1,
+    "line": 39
+   },
+   "line": 39,
+   "attempts": [
+    {
+     "status": "pass",
+     "reason": null,
+     "acknowledged": false,
+     "stable": true,
+     "recovered": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      }
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "missing": {},
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {},
+     "unreadable": false,
+     "storage_unreadable": false,
+     "errors": [],
+     "lost_records": [],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.csv": "MjAyNC0wMS0wMVQwMDowMDowMCxvcmRlcnMsX3RhZ19vcmRlcixPUkQtMTAxLF9maWVsZF9zdGF0dXMsIiIicGFpZCIiIg0KMjAyNC0wMS0wMVQwMDowMDowMCxvcmRlcnMsX3RhZ19vcmRlcixPUkQtMTAyLF9maWVsZF9zdGF0dXMsIiIicGFja2VkIiIiDQo=",
+      "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueUZsdXggMS4zLjEgQ1NWU3RvcmFnZSB0aHJvdWdoIGl0cyBwdWJsaWMgZGF0YWJhc2UgQVBJLgoKT25lIHBvaW50IHBlciBvcmRlciBpbiB0aGUgYGBvcmRlcnNgYCBtZWFzdXJlbWVudDogdGhlIG9yZGVyIGlkIGlzIGEgdGFnLCB0aGUKc3RhdHVzIGlzIGEgZmllbGQuIGBgc2F2ZSgpYGAgYXBwbGllcyB0aGUgc21hbGxlc3QgZGlmZiBpdCBjYW46IGluc2VydHMgYXBwZW5kLApjaGFuZ2VkIHJlY29yZHMgZ28gdGhyb3VnaCBgYHVwZGF0ZSgpYGAgYW5kIHJlbW92ZWQgcmVjb3JkcyB0aHJvdWdoIGBgcmVtb3ZlKClgYCwKd2hpY2ggYXJlIHRoZSBwYXRocyB0aGF0IHJld3JpdGUgdGhlIENTViB0aHJvdWdoIGEgdGVtcG9yYXJ5IGZpbGUgYW5kCmBgc2h1dGlsLmNvcHlgYCBpdCBvdmVyIHRoZSBsaXZlIGZpbGUuCiIiIgoKZnJvbSBkYXRldGltZSBpbXBvcnQgZGF0ZXRpbWUsIHRpbWV6b25lCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKZnJvbSB0aW55Zmx1eCBpbXBvcnQgTWVhc3VyZW1lbnRRdWVyeSwgUG9pbnQsIFRhZ1F1ZXJ5LCBUaW55Rmx1eAoKREFUQSA9IFBhdGgoIm9yZGVycy5jc3YiKQpNRUFTVVJFTUVOVCA9ICJvcmRlcnMiClNUQU1QID0gZGF0ZXRpbWUoMjAyNCwgMSwgMSwgdHppbmZvPXRpbWV6b25lLnV0YykKCgpkZWYgX3F1ZXJ5KCk6CiAgICByZXR1cm4gTWVhc3VyZW1lbnRRdWVyeSgpID09IE1FQVNVUkVNRU5UCgoKZGVmIF9wb2ludChvcmRlcjogc3RyLCBzdGF0dXM6IHN0cikgLT4gUG9pbnQ6CiAgICByZXR1cm4gUG9pbnQobWVhc3VyZW1lbnQ9TUVBU1VSRU1FTlQsIHRpbWU9U1RBTVAsIHRhZ3M9eyJvcmRlciI6IG9yZGVyfSwgZmllbGRzPXsic3RhdHVzIjogc3RhdHVzfSkKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICBkYiA9IFRpbnlGbHV4KHN0cihEQVRBKSkKICAgIHRyeToKICAgICAgICByZXR1cm4ge3BvaW50LnRhZ3NbIm9yZGVyIl06IHN0cihwb2ludC5maWVsZHNbInN0YXR1cyJdKSBmb3IgcG9pbnQgaW4gZGIuc2VhcmNoKF9xdWVyeSgpKX0KICAgIGZpbmFsbHk6CiAgICAgICAgZGIuY2xvc2UoKQoKCmRlZiBzYXZlKHJlY29yZHM6IGRpY3Rbc3RyLCBzdHJdKSAtPiBOb25lOgogICAgZGIgPSBUaW55Rmx1eChzdHIoREFUQSkpCiAgICB0cnk6CiAgICAgICAgcXVlcnkgPSBfcXVlcnkoKQogICAgICAgIGV4aXN0aW5nID0ge3BvaW50LnRhZ3NbIm9yZGVyIl06IHN0cihwb2ludC5maWVsZHNbInN0YXR1cyJdKSBmb3IgcG9pbnQgaW4gZGIuc2VhcmNoKHF1ZXJ5KX0KICAgICAgICBmb3Igb3JkZXIsIHN0YXR1cyBpbiByZWNvcmRzLml0ZW1zKCk6CiAgICAgICAgICAgIGlmIG9yZGVyIG5vdCBpbiBleGlzdGluZzoKICAgICAgICAgICAgICAgIGRiLmluc2VydChfcG9pbnQob3JkZXIsIHN0YXR1cykpCiAgICAgICAgICAgIGVsaWYgZXhpc3Rpbmdbb3JkZXJdICE9IHN0YXR1czoKICAgICAgICAgICAgICAgIGRiLnVwZGF0ZSgoVGFnUXVlcnkoKS5vcmRlciA9PSBvcmRlcikgJiBxdWVyeSwgZmllbGRzPXsic3RhdHVzIjogc3RhdHVzfSkKICAgICAgICBmb3Igb3JkZXIgaW4gZXhpc3Rpbmc6CiAgICAgICAgICAgIGlmIG9yZGVyIG5vdCBpbiByZWNvcmRzOgogICAgICAgICAgICAgICAgZGIucmVtb3ZlKChUYWdRdWVyeSgpLm9yZGVyID09IG9yZGVyKSAmIHF1ZXJ5KQogICAgZmluYWxseToKICAgICAgICBkYi5jbG9zZSgpCg=="
+     },
+     "duration_s": 0.6153
+    },
+    {
+     "status": "pass",
+     "reason": null,
+     "acknowledged": false,
+     "stable": true,
+     "recovered": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      }
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "missing": {},
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {},
+     "unreadable": false,
+     "storage_unreadable": false,
+     "errors": [],
+     "lost_records": [],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.csv": "MjAyNC0wMS0wMVQwMDowMDowMCxvcmRlcnMsX3RhZ19vcmRlcixPUkQtMTAxLF9maWVsZF9zdGF0dXMsIiIicGFpZCIiIg0KMjAyNC0wMS0wMVQwMDowMDowMCxvcmRlcnMsX3RhZ19vcmRlcixPUkQtMTAyLF9maWVsZF9zdGF0dXMsIiIicGFja2VkIiIiDQo=",
+      "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueUZsdXggMS4zLjEgQ1NWU3RvcmFnZSB0aHJvdWdoIGl0cyBwdWJsaWMgZGF0YWJhc2UgQVBJLgoKT25lIHBvaW50IHBlciBvcmRlciBpbiB0aGUgYGBvcmRlcnNgYCBtZWFzdXJlbWVudDogdGhlIG9yZGVyIGlkIGlzIGEgdGFnLCB0aGUKc3RhdHVzIGlzIGEgZmllbGQuIGBgc2F2ZSgpYGAgYXBwbGllcyB0aGUgc21hbGxlc3QgZGlmZiBpdCBjYW46IGluc2VydHMgYXBwZW5kLApjaGFuZ2VkIHJlY29yZHMgZ28gdGhyb3VnaCBgYHVwZGF0ZSgpYGAgYW5kIHJlbW92ZWQgcmVjb3JkcyB0aHJvdWdoIGBgcmVtb3ZlKClgYCwKd2hpY2ggYXJlIHRoZSBwYXRocyB0aGF0IHJld3JpdGUgdGhlIENTViB0aHJvdWdoIGEgdGVtcG9yYXJ5IGZpbGUgYW5kCmBgc2h1dGlsLmNvcHlgYCBpdCBvdmVyIHRoZSBsaXZlIGZpbGUuCiIiIgoKZnJvbSBkYXRldGltZSBpbXBvcnQgZGF0ZXRpbWUsIHRpbWV6b25lCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKZnJvbSB0aW55Zmx1eCBpbXBvcnQgTWVhc3VyZW1lbnRRdWVyeSwgUG9pbnQsIFRhZ1F1ZXJ5LCBUaW55Rmx1eAoKREFUQSA9IFBhdGgoIm9yZGVycy5jc3YiKQpNRUFTVVJFTUVOVCA9ICJvcmRlcnMiClNUQU1QID0gZGF0ZXRpbWUoMjAyNCwgMSwgMSwgdHppbmZvPXRpbWV6b25lLnV0YykKCgpkZWYgX3F1ZXJ5KCk6CiAgICByZXR1cm4gTWVhc3VyZW1lbnRRdWVyeSgpID09IE1FQVNVUkVNRU5UCgoKZGVmIF9wb2ludChvcmRlcjogc3RyLCBzdGF0dXM6IHN0cikgLT4gUG9pbnQ6CiAgICByZXR1cm4gUG9pbnQobWVhc3VyZW1lbnQ9TUVBU1VSRU1FTlQsIHRpbWU9U1RBTVAsIHRhZ3M9eyJvcmRlciI6IG9yZGVyfSwgZmllbGRzPXsic3RhdHVzIjogc3RhdHVzfSkKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICBkYiA9IFRpbnlGbHV4KHN0cihEQVRBKSkKICAgIHRyeToKICAgICAgICByZXR1cm4ge3BvaW50LnRhZ3NbIm9yZGVyIl06IHN0cihwb2ludC5maWVsZHNbInN0YXR1cyJdKSBmb3IgcG9pbnQgaW4gZGIuc2VhcmNoKF9xdWVyeSgpKX0KICAgIGZpbmFsbHk6CiAgICAgICAgZGIuY2xvc2UoKQoKCmRlZiBzYXZlKHJlY29yZHM6IGRpY3Rbc3RyLCBzdHJdKSAtPiBOb25lOgogICAgZGIgPSBUaW55Rmx1eChzdHIoREFUQSkpCiAgICB0cnk6CiAgICAgICAgcXVlcnkgPSBfcXVlcnkoKQogICAgICAgIGV4aXN0aW5nID0ge3BvaW50LnRhZ3NbIm9yZGVyIl06IHN0cihwb2ludC5maWVsZHNbInN0YXR1cyJdKSBmb3IgcG9pbnQgaW4gZGIuc2VhcmNoKHF1ZXJ5KX0KICAgICAgICBmb3Igb3JkZXIsIHN0YXR1cyBpbiByZWNvcmRzLml0ZW1zKCk6CiAgICAgICAgICAgIGlmIG9yZGVyIG5vdCBpbiBleGlzdGluZzoKICAgICAgICAgICAgICAgIGRiLmluc2VydChfcG9pbnQob3JkZXIsIHN0YXR1cykpCiAgICAgICAgICAgIGVsaWYgZXhpc3Rpbmdbb3JkZXJdICE9IHN0YXR1czoKICAgICAgICAgICAgICAgIGRiLnVwZGF0ZSgoVGFnUXVlcnkoKS5vcmRlciA9PSBvcmRlcikgJiBxdWVyeSwgZmllbGRzPXsic3RhdHVzIjogc3RhdHVzfSkKICAgICAgICBmb3Igb3JkZXIgaW4gZXhpc3Rpbmc6CiAgICAgICAgICAgIGlmIG9yZGVyIG5vdCBpbiByZWNvcmRzOgogICAgICAgICAgICAgICAgZGIucmVtb3ZlKChUYWdRdWVyeSgpLm9yZGVyID09IG9yZGVyKSAmIHF1ZXJ5KQogICAgZmluYWxseToKICAgICAgICBkYi5jbG9zZSgpCg=="
+     },
+     "duration_s": 0.5946
+    }
+   ],
+   "recovered": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed"
+    }
+   ],
+   "expected": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    }
+   ],
+   "lost_records": [],
+   "reason": null
+  },
+  {
+   "index": 2,
+   "point_id": "fp02-2f54c5424e",
+   "status": "pass",
+   "reproducible": true,
+   "boundary": {
+    "boundary": "syscall-exit",
+    "signal": "SIGKILL"
+   },
+   "event": {
+    "op": "close",
+    "path": "orders.csv",
+    "phase": "exit",
+    "index": 2,
+    "line": 39
+   },
+   "line": 39,
+   "attempts": [
+    {
+     "status": "pass",
+     "reason": null,
+     "acknowledged": false,
+     "stable": true,
+     "recovered": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      }
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "missing": {},
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {},
+     "unreadable": false,
+     "storage_unreadable": false,
+     "errors": [],
+     "lost_records": [],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.csv": "MjAyNC0wMS0wMVQwMDowMDowMCxvcmRlcnMsX3RhZ19vcmRlcixPUkQtMTAxLF9maWVsZF9zdGF0dXMsIiIicGFpZCIiIg0KMjAyNC0wMS0wMVQwMDowMDowMCxvcmRlcnMsX3RhZ19vcmRlcixPUkQtMTAyLF9maWVsZF9zdGF0dXMsIiIicGFja2VkIiIiDQo=",
+      "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueUZsdXggMS4zLjEgQ1NWU3RvcmFnZSB0aHJvdWdoIGl0cyBwdWJsaWMgZGF0YWJhc2UgQVBJLgoKT25lIHBvaW50IHBlciBvcmRlciBpbiB0aGUgYGBvcmRlcnNgYCBtZWFzdXJlbWVudDogdGhlIG9yZGVyIGlkIGlzIGEgdGFnLCB0aGUKc3RhdHVzIGlzIGEgZmllbGQuIGBgc2F2ZSgpYGAgYXBwbGllcyB0aGUgc21hbGxlc3QgZGlmZiBpdCBjYW46IGluc2VydHMgYXBwZW5kLApjaGFuZ2VkIHJlY29yZHMgZ28gdGhyb3VnaCBgYHVwZGF0ZSgpYGAgYW5kIHJlbW92ZWQgcmVjb3JkcyB0aHJvdWdoIGBgcmVtb3ZlKClgYCwKd2hpY2ggYXJlIHRoZSBwYXRocyB0aGF0IHJld3JpdGUgdGhlIENTViB0aHJvdWdoIGEgdGVtcG9yYXJ5IGZpbGUgYW5kCmBgc2h1dGlsLmNvcHlgYCBpdCBvdmVyIHRoZSBsaXZlIGZpbGUuCiIiIgoKZnJvbSBkYXRldGltZSBpbXBvcnQgZGF0ZXRpbWUsIHRpbWV6b25lCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKZnJvbSB0aW55Zmx1eCBpbXBvcnQgTWVhc3VyZW1lbnRRdWVyeSwgUG9pbnQsIFRhZ1F1ZXJ5LCBUaW55Rmx1eAoKREFUQSA9IFBhdGgoIm9yZGVycy5jc3YiKQpNRUFTVVJFTUVOVCA9ICJvcmRlcnMiClNUQU1QID0gZGF0ZXRpbWUoMjAyNCwgMSwgMSwgdHppbmZvPXRpbWV6b25lLnV0YykKCgpkZWYgX3F1ZXJ5KCk6CiAgICByZXR1cm4gTWVhc3VyZW1lbnRRdWVyeSgpID09IE1FQVNVUkVNRU5UCgoKZGVmIF9wb2ludChvcmRlcjogc3RyLCBzdGF0dXM6IHN0cikgLT4gUG9pbnQ6CiAgICByZXR1cm4gUG9pbnQobWVhc3VyZW1lbnQ9TUVBU1VSRU1FTlQsIHRpbWU9U1RBTVAsIHRhZ3M9eyJvcmRlciI6IG9yZGVyfSwgZmllbGRzPXsic3RhdHVzIjogc3RhdHVzfSkKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICBkYiA9IFRpbnlGbHV4KHN0cihEQVRBKSkKICAgIHRyeToKICAgICAgICByZXR1cm4ge3BvaW50LnRhZ3NbIm9yZGVyIl06IHN0cihwb2ludC5maWVsZHNbInN0YXR1cyJdKSBmb3IgcG9pbnQgaW4gZGIuc2VhcmNoKF9xdWVyeSgpKX0KICAgIGZpbmFsbHk6CiAgICAgICAgZGIuY2xvc2UoKQoKCmRlZiBzYXZlKHJlY29yZHM6IGRpY3Rbc3RyLCBzdHJdKSAtPiBOb25lOgogICAgZGIgPSBUaW55Rmx1eChzdHIoREFUQSkpCiAgICB0cnk6CiAgICAgICAgcXVlcnkgPSBfcXVlcnkoKQogICAgICAgIGV4aXN0aW5nID0ge3BvaW50LnRhZ3NbIm9yZGVyIl06IHN0cihwb2ludC5maWVsZHNbInN0YXR1cyJdKSBmb3IgcG9pbnQgaW4gZGIuc2VhcmNoKHF1ZXJ5KX0KICAgICAgICBmb3Igb3JkZXIsIHN0YXR1cyBpbiByZWNvcmRzLml0ZW1zKCk6CiAgICAgICAgICAgIGlmIG9yZGVyIG5vdCBpbiBleGlzdGluZzoKICAgICAgICAgICAgICAgIGRiLmluc2VydChfcG9pbnQob3JkZXIsIHN0YXR1cykpCiAgICAgICAgICAgIGVsaWYgZXhpc3Rpbmdbb3JkZXJdICE9IHN0YXR1czoKICAgICAgICAgICAgICAgIGRiLnVwZGF0ZSgoVGFnUXVlcnkoKS5vcmRlciA9PSBvcmRlcikgJiBxdWVyeSwgZmllbGRzPXsic3RhdHVzIjogc3RhdHVzfSkKICAgICAgICBmb3Igb3JkZXIgaW4gZXhpc3Rpbmc6CiAgICAgICAgICAgIGlmIG9yZGVyIG5vdCBpbiByZWNvcmRzOgogICAgICAgICAgICAgICAgZGIucmVtb3ZlKChUYWdRdWVyeSgpLm9yZGVyID09IG9yZGVyKSAmIHF1ZXJ5KQogICAgZmluYWxseToKICAgICAgICBkYi5jbG9zZSgpCg=="
+     },
+     "duration_s": 0.5847
+    },
+    {
+     "status": "pass",
+     "reason": null,
+     "acknowledged": false,
+     "stable": true,
+     "recovered": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      }
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "missing": {},
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {},
+     "unreadable": false,
+     "storage_unreadable": false,
+     "errors": [],
+     "lost_records": [],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.csv": "MjAyNC0wMS0wMVQwMDowMDowMCxvcmRlcnMsX3RhZ19vcmRlcixPUkQtMTAxLF9maWVsZF9zdGF0dXMsIiIicGFpZCIiIg0KMjAyNC0wMS0wMVQwMDowMDowMCxvcmRlcnMsX3RhZ19vcmRlcixPUkQtMTAyLF9maWVsZF9zdGF0dXMsIiIicGFja2VkIiIiDQo=",
+      "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueUZsdXggMS4zLjEgQ1NWU3RvcmFnZSB0aHJvdWdoIGl0cyBwdWJsaWMgZGF0YWJhc2UgQVBJLgoKT25lIHBvaW50IHBlciBvcmRlciBpbiB0aGUgYGBvcmRlcnNgYCBtZWFzdXJlbWVudDogdGhlIG9yZGVyIGlkIGlzIGEgdGFnLCB0aGUKc3RhdHVzIGlzIGEgZmllbGQuIGBgc2F2ZSgpYGAgYXBwbGllcyB0aGUgc21hbGxlc3QgZGlmZiBpdCBjYW46IGluc2VydHMgYXBwZW5kLApjaGFuZ2VkIHJlY29yZHMgZ28gdGhyb3VnaCBgYHVwZGF0ZSgpYGAgYW5kIHJlbW92ZWQgcmVjb3JkcyB0aHJvdWdoIGBgcmVtb3ZlKClgYCwKd2hpY2ggYXJlIHRoZSBwYXRocyB0aGF0IHJld3JpdGUgdGhlIENTViB0aHJvdWdoIGEgdGVtcG9yYXJ5IGZpbGUgYW5kCmBgc2h1dGlsLmNvcHlgYCBpdCBvdmVyIHRoZSBsaXZlIGZpbGUuCiIiIgoKZnJvbSBkYXRldGltZSBpbXBvcnQgZGF0ZXRpbWUsIHRpbWV6b25lCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKZnJvbSB0aW55Zmx1eCBpbXBvcnQgTWVhc3VyZW1lbnRRdWVyeSwgUG9pbnQsIFRhZ1F1ZXJ5LCBUaW55Rmx1eAoKREFUQSA9IFBhdGgoIm9yZGVycy5jc3YiKQpNRUFTVVJFTUVOVCA9ICJvcmRlcnMiClNUQU1QID0gZGF0ZXRpbWUoMjAyNCwgMSwgMSwgdHppbmZvPXRpbWV6b25lLnV0YykKCgpkZWYgX3F1ZXJ5KCk6CiAgICByZXR1cm4gTWVhc3VyZW1lbnRRdWVyeSgpID09IE1FQVNVUkVNRU5UCgoKZGVmIF9wb2ludChvcmRlcjogc3RyLCBzdGF0dXM6IHN0cikgLT4gUG9pbnQ6CiAgICByZXR1cm4gUG9pbnQobWVhc3VyZW1lbnQ9TUVBU1VSRU1FTlQsIHRpbWU9U1RBTVAsIHRhZ3M9eyJvcmRlciI6IG9yZGVyfSwgZmllbGRzPXsic3RhdHVzIjogc3RhdHVzfSkKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICBkYiA9IFRpbnlGbHV4KHN0cihEQVRBKSkKICAgIHRyeToKICAgICAgICByZXR1cm4ge3BvaW50LnRhZ3NbIm9yZGVyIl06IHN0cihwb2ludC5maWVsZHNbInN0YXR1cyJdKSBmb3IgcG9pbnQgaW4gZGIuc2VhcmNoKF9xdWVyeSgpKX0KICAgIGZpbmFsbHk6CiAgICAgICAgZGIuY2xvc2UoKQoKCmRlZiBzYXZlKHJlY29yZHM6IGRpY3Rbc3RyLCBzdHJdKSAtPiBOb25lOgogICAgZGIgPSBUaW55Rmx1eChzdHIoREFUQSkpCiAgICB0cnk6CiAgICAgICAgcXVlcnkgPSBfcXVlcnkoKQogICAgICAgIGV4aXN0aW5nID0ge3BvaW50LnRhZ3NbIm9yZGVyIl06IHN0cihwb2ludC5maWVsZHNbInN0YXR1cyJdKSBmb3IgcG9pbnQgaW4gZGIuc2VhcmNoKHF1ZXJ5KX0KICAgICAgICBmb3Igb3JkZXIsIHN0YXR1cyBpbiByZWNvcmRzLml0ZW1zKCk6CiAgICAgICAgICAgIGlmIG9yZGVyIG5vdCBpbiBleGlzdGluZzoKICAgICAgICAgICAgICAgIGRiLmluc2VydChfcG9pbnQob3JkZXIsIHN0YXR1cykpCiAgICAgICAgICAgIGVsaWYgZXhpc3Rpbmdbb3JkZXJdICE9IHN0YXR1czoKICAgICAgICAgICAgICAgIGRiLnVwZGF0ZSgoVGFnUXVlcnkoKS5vcmRlciA9PSBvcmRlcikgJiBxdWVyeSwgZmllbGRzPXsic3RhdHVzIjogc3RhdHVzfSkKICAgICAgICBmb3Igb3JkZXIgaW4gZXhpc3Rpbmc6CiAgICAgICAgICAgIGlmIG9yZGVyIG5vdCBpbiByZWNvcmRzOgogICAgICAgICAgICAgICAgZGIucmVtb3ZlKChUYWdRdWVyeSgpLm9yZGVyID09IG9yZGVyKSAmIHF1ZXJ5KQogICAgZmluYWxseToKICAgICAgICBkYi5jbG9zZSgpCg=="
+     },
+     "duration_s": 0.5756
+    }
+   ],
+   "recovered": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed"
+    }
+   ],
+   "expected": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    }
+   ],
+   "lost_records": [],
+   "reason": null
+  },
+  {
+   "index": 3,
+   "point_id": "fp03-fc6fbd0a77",
+   "status": "pass",
+   "reproducible": true,
+   "boundary": {
+    "boundary": "syscall-exit",
+    "signal": "SIGKILL"
+   },
+   "event": {
+    "op": "write",
+    "path": "orders.csv",
+    "bytes": 71,
+    "phase": "exit",
+    "index": 3,
+    "line": 25
+   },
+   "line": 25,
+   "attempts": [
+    {
+     "status": "pass",
+     "reason": null,
+     "acknowledged": false,
+     "stable": true,
+     "recovered": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "missing": {},
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {},
+     "unreadable": false,
+     "storage_unreadable": false,
+     "errors": [],
+     "lost_records": [],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.csv": "MjAyNC0wMS0wMVQwMDowMDowMCxvcmRlcnMsX3RhZ19vcmRlcixPUkQtMTAxLF9maWVsZF9zdGF0dXMsIiIicGFpZCIiIg0KMjAyNC0wMS0wMVQwMDowMDowMCxvcmRlcnMsX3RhZ19vcmRlcixPUkQtMTAyLF9maWVsZF9zdGF0dXMsIiIicGFja2VkIiIiDQoyMDI0LTAxLTAxVDAwOjAwOjAwLG9yZGVycyxfdGFnX29yZGVyLE9SRC0xMDMsX2ZpZWxkX3N0YXR1cywiIiJuZXciIiINCg==",
+      "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueUZsdXggMS4zLjEgQ1NWU3RvcmFnZSB0aHJvdWdoIGl0cyBwdWJsaWMgZGF0YWJhc2UgQVBJLgoKT25lIHBvaW50IHBlciBvcmRlciBpbiB0aGUgYGBvcmRlcnNgYCBtZWFzdXJlbWVudDogdGhlIG9yZGVyIGlkIGlzIGEgdGFnLCB0aGUKc3RhdHVzIGlzIGEgZmllbGQuIGBgc2F2ZSgpYGAgYXBwbGllcyB0aGUgc21hbGxlc3QgZGlmZiBpdCBjYW46IGluc2VydHMgYXBwZW5kLApjaGFuZ2VkIHJlY29yZHMgZ28gdGhyb3VnaCBgYHVwZGF0ZSgpYGAgYW5kIHJlbW92ZWQgcmVjb3JkcyB0aHJvdWdoIGBgcmVtb3ZlKClgYCwKd2hpY2ggYXJlIHRoZSBwYXRocyB0aGF0IHJld3JpdGUgdGhlIENTViB0aHJvdWdoIGEgdGVtcG9yYXJ5IGZpbGUgYW5kCmBgc2h1dGlsLmNvcHlgYCBpdCBvdmVyIHRoZSBsaXZlIGZpbGUuCiIiIgoKZnJvbSBkYXRldGltZSBpbXBvcnQgZGF0ZXRpbWUsIHRpbWV6b25lCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKZnJvbSB0aW55Zmx1eCBpbXBvcnQgTWVhc3VyZW1lbnRRdWVyeSwgUG9pbnQsIFRhZ1F1ZXJ5LCBUaW55Rmx1eAoKREFUQSA9IFBhdGgoIm9yZGVycy5jc3YiKQpNRUFTVVJFTUVOVCA9ICJvcmRlcnMiClNUQU1QID0gZGF0ZXRpbWUoMjAyNCwgMSwgMSwgdHppbmZvPXRpbWV6b25lLnV0YykKCgpkZWYgX3F1ZXJ5KCk6CiAgICByZXR1cm4gTWVhc3VyZW1lbnRRdWVyeSgpID09IE1FQVNVUkVNRU5UCgoKZGVmIF9wb2ludChvcmRlcjogc3RyLCBzdGF0dXM6IHN0cikgLT4gUG9pbnQ6CiAgICByZXR1cm4gUG9pbnQobWVhc3VyZW1lbnQ9TUVBU1VSRU1FTlQsIHRpbWU9U1RBTVAsIHRhZ3M9eyJvcmRlciI6IG9yZGVyfSwgZmllbGRzPXsic3RhdHVzIjogc3RhdHVzfSkKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICBkYiA9IFRpbnlGbHV4KHN0cihEQVRBKSkKICAgIHRyeToKICAgICAgICByZXR1cm4ge3BvaW50LnRhZ3NbIm9yZGVyIl06IHN0cihwb2ludC5maWVsZHNbInN0YXR1cyJdKSBmb3IgcG9pbnQgaW4gZGIuc2VhcmNoKF9xdWVyeSgpKX0KICAgIGZpbmFsbHk6CiAgICAgICAgZGIuY2xvc2UoKQoKCmRlZiBzYXZlKHJlY29yZHM6IGRpY3Rbc3RyLCBzdHJdKSAtPiBOb25lOgogICAgZGIgPSBUaW55Rmx1eChzdHIoREFUQSkpCiAgICB0cnk6CiAgICAgICAgcXVlcnkgPSBfcXVlcnkoKQogICAgICAgIGV4aXN0aW5nID0ge3BvaW50LnRhZ3NbIm9yZGVyIl06IHN0cihwb2ludC5maWVsZHNbInN0YXR1cyJdKSBmb3IgcG9pbnQgaW4gZGIuc2VhcmNoKHF1ZXJ5KX0KICAgICAgICBmb3Igb3JkZXIsIHN0YXR1cyBpbiByZWNvcmRzLml0ZW1zKCk6CiAgICAgICAgICAgIGlmIG9yZGVyIG5vdCBpbiBleGlzdGluZzoKICAgICAgICAgICAgICAgIGRiLmluc2VydChfcG9pbnQob3JkZXIsIHN0YXR1cykpCiAgICAgICAgICAgIGVsaWYgZXhpc3Rpbmdbb3JkZXJdICE9IHN0YXR1czoKICAgICAgICAgICAgICAgIGRiLnVwZGF0ZSgoVGFnUXVlcnkoKS5vcmRlciA9PSBvcmRlcikgJiBxdWVyeSwgZmllbGRzPXsic3RhdHVzIjogc3RhdHVzfSkKICAgICAgICBmb3Igb3JkZXIgaW4gZXhpc3Rpbmc6CiAgICAgICAgICAgIGlmIG9yZGVyIG5vdCBpbiByZWNvcmRzOgogICAgICAgICAgICAgICAgZGIucmVtb3ZlKChUYWdRdWVyeSgpLm9yZGVyID09IG9yZGVyKSAmIHF1ZXJ5KQogICAgZmluYWxseToKICAgICAgICBkYi5jbG9zZSgpCg=="
+     },
+     "duration_s": 0.5957
+    },
+    {
+     "status": "pass",
+     "reason": null,
+     "acknowledged": false,
+     "stable": true,
+     "recovered": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "missing": {},
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {},
+     "unreadable": false,
+     "storage_unreadable": false,
+     "errors": [],
+     "lost_records": [],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.csv": "MjAyNC0wMS0wMVQwMDowMDowMCxvcmRlcnMsX3RhZ19vcmRlcixPUkQtMTAxLF9maWVsZF9zdGF0dXMsIiIicGFpZCIiIg0KMjAyNC0wMS0wMVQwMDowMDowMCxvcmRlcnMsX3RhZ19vcmRlcixPUkQtMTAyLF9maWVsZF9zdGF0dXMsIiIicGFja2VkIiIiDQoyMDI0LTAxLTAxVDAwOjAwOjAwLG9yZGVycyxfdGFnX29yZGVyLE9SRC0xMDMsX2ZpZWxkX3N0YXR1cywiIiJuZXciIiINCg==",
+      "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueUZsdXggMS4zLjEgQ1NWU3RvcmFnZSB0aHJvdWdoIGl0cyBwdWJsaWMgZGF0YWJhc2UgQVBJLgoKT25lIHBvaW50IHBlciBvcmRlciBpbiB0aGUgYGBvcmRlcnNgYCBtZWFzdXJlbWVudDogdGhlIG9yZGVyIGlkIGlzIGEgdGFnLCB0aGUKc3RhdHVzIGlzIGEgZmllbGQuIGBgc2F2ZSgpYGAgYXBwbGllcyB0aGUgc21hbGxlc3QgZGlmZiBpdCBjYW46IGluc2VydHMgYXBwZW5kLApjaGFuZ2VkIHJlY29yZHMgZ28gdGhyb3VnaCBgYHVwZGF0ZSgpYGAgYW5kIHJlbW92ZWQgcmVjb3JkcyB0aHJvdWdoIGBgcmVtb3ZlKClgYCwKd2hpY2ggYXJlIHRoZSBwYXRocyB0aGF0IHJld3JpdGUgdGhlIENTViB0aHJvdWdoIGEgdGVtcG9yYXJ5IGZpbGUgYW5kCmBgc2h1dGlsLmNvcHlgYCBpdCBvdmVyIHRoZSBsaXZlIGZpbGUuCiIiIgoKZnJvbSBkYXRldGltZSBpbXBvcnQgZGF0ZXRpbWUsIHRpbWV6b25lCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKZnJvbSB0aW55Zmx1eCBpbXBvcnQgTWVhc3VyZW1lbnRRdWVyeSwgUG9pbnQsIFRhZ1F1ZXJ5LCBUaW55Rmx1eAoKREFUQSA9IFBhdGgoIm9yZGVycy5jc3YiKQpNRUFTVVJFTUVOVCA9ICJvcmRlcnMiClNUQU1QID0gZGF0ZXRpbWUoMjAyNCwgMSwgMSwgdHppbmZvPXRpbWV6b25lLnV0YykKCgpkZWYgX3F1ZXJ5KCk6CiAgICByZXR1cm4gTWVhc3VyZW1lbnRRdWVyeSgpID09IE1FQVNVUkVNRU5UCgoKZGVmIF9wb2ludChvcmRlcjogc3RyLCBzdGF0dXM6IHN0cikgLT4gUG9pbnQ6CiAgICByZXR1cm4gUG9pbnQobWVhc3VyZW1lbnQ9TUVBU1VSRU1FTlQsIHRpbWU9U1RBTVAsIHRhZ3M9eyJvcmRlciI6IG9yZGVyfSwgZmllbGRzPXsic3RhdHVzIjogc3RhdHVzfSkKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICBkYiA9IFRpbnlGbHV4KHN0cihEQVRBKSkKICAgIHRyeToKICAgICAgICByZXR1cm4ge3BvaW50LnRhZ3NbIm9yZGVyIl06IHN0cihwb2ludC5maWVsZHNbInN0YXR1cyJdKSBmb3IgcG9pbnQgaW4gZGIuc2VhcmNoKF9xdWVyeSgpKX0KICAgIGZpbmFsbHk6CiAgICAgICAgZGIuY2xvc2UoKQoKCmRlZiBzYXZlKHJlY29yZHM6IGRpY3Rbc3RyLCBzdHJdKSAtPiBOb25lOgogICAgZGIgPSBUaW55Rmx1eChzdHIoREFUQSkpCiAgICB0cnk6CiAgICAgICAgcXVlcnkgPSBfcXVlcnkoKQogICAgICAgIGV4aXN0aW5nID0ge3BvaW50LnRhZ3NbIm9yZGVyIl06IHN0cihwb2ludC5maWVsZHNbInN0YXR1cyJdKSBmb3IgcG9pbnQgaW4gZGIuc2VhcmNoKHF1ZXJ5KX0KICAgICAgICBmb3Igb3JkZXIsIHN0YXR1cyBpbiByZWNvcmRzLml0ZW1zKCk6CiAgICAgICAgICAgIGlmIG9yZGVyIG5vdCBpbiBleGlzdGluZzoKICAgICAgICAgICAgICAgIGRiLmluc2VydChfcG9pbnQob3JkZXIsIHN0YXR1cykpCiAgICAgICAgICAgIGVsaWYgZXhpc3Rpbmdbb3JkZXJdICE9IHN0YXR1czoKICAgICAgICAgICAgICAgIGRiLnVwZGF0ZSgoVGFnUXVlcnkoKS5vcmRlciA9PSBvcmRlcikgJiBxdWVyeSwgZmllbGRzPXsic3RhdHVzIjogc3RhdHVzfSkKICAgICAgICBmb3Igb3JkZXIgaW4gZXhpc3Rpbmc6CiAgICAgICAgICAgIGlmIG9yZGVyIG5vdCBpbiByZWNvcmRzOgogICAgICAgICAgICAgICAgZGIucmVtb3ZlKChUYWdRdWVyeSgpLm9yZGVyID09IG9yZGVyKSAmIHF1ZXJ5KQogICAgZmluYWxseToKICAgICAgICBkYi5jbG9zZSgpCg=="
+     },
+     "duration_s": 0.5888
+    }
+   ],
+   "recovered": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    }
+   ],
+   "expected": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    }
+   ],
+   "lost_records": [],
+   "reason": null
+  },
+  {
+   "index": 4,
+   "point_id": "fp04-4227e7e251",
+   "status": "pass",
+   "reproducible": true,
+   "boundary": {
+    "boundary": "syscall-exit",
+    "signal": "SIGKILL"
+   },
+   "event": {
+    "op": "fsync",
+    "path": "orders.csv",
+    "phase": "exit",
+    "index": 4,
+    "line": 25
+   },
+   "line": 25,
+   "attempts": [
+    {
+     "status": "pass",
+     "reason": null,
+     "acknowledged": false,
+     "stable": true,
+     "recovered": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "missing": {},
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {},
+     "unreadable": false,
+     "storage_unreadable": false,
+     "errors": [],
+     "lost_records": [],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.csv": "MjAyNC0wMS0wMVQwMDowMDowMCxvcmRlcnMsX3RhZ19vcmRlcixPUkQtMTAxLF9maWVsZF9zdGF0dXMsIiIicGFpZCIiIg0KMjAyNC0wMS0wMVQwMDowMDowMCxvcmRlcnMsX3RhZ19vcmRlcixPUkQtMTAyLF9maWVsZF9zdGF0dXMsIiIicGFja2VkIiIiDQoyMDI0LTAxLTAxVDAwOjAwOjAwLG9yZGVycyxfdGFnX29yZGVyLE9SRC0xMDMsX2ZpZWxkX3N0YXR1cywiIiJuZXciIiINCg==",
+      "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueUZsdXggMS4zLjEgQ1NWU3RvcmFnZSB0aHJvdWdoIGl0cyBwdWJsaWMgZGF0YWJhc2UgQVBJLgoKT25lIHBvaW50IHBlciBvcmRlciBpbiB0aGUgYGBvcmRlcnNgYCBtZWFzdXJlbWVudDogdGhlIG9yZGVyIGlkIGlzIGEgdGFnLCB0aGUKc3RhdHVzIGlzIGEgZmllbGQuIGBgc2F2ZSgpYGAgYXBwbGllcyB0aGUgc21hbGxlc3QgZGlmZiBpdCBjYW46IGluc2VydHMgYXBwZW5kLApjaGFuZ2VkIHJlY29yZHMgZ28gdGhyb3VnaCBgYHVwZGF0ZSgpYGAgYW5kIHJlbW92ZWQgcmVjb3JkcyB0aHJvdWdoIGBgcmVtb3ZlKClgYCwKd2hpY2ggYXJlIHRoZSBwYXRocyB0aGF0IHJld3JpdGUgdGhlIENTViB0aHJvdWdoIGEgdGVtcG9yYXJ5IGZpbGUgYW5kCmBgc2h1dGlsLmNvcHlgYCBpdCBvdmVyIHRoZSBsaXZlIGZpbGUuCiIiIgoKZnJvbSBkYXRldGltZSBpbXBvcnQgZGF0ZXRpbWUsIHRpbWV6b25lCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKZnJvbSB0aW55Zmx1eCBpbXBvcnQgTWVhc3VyZW1lbnRRdWVyeSwgUG9pbnQsIFRhZ1F1ZXJ5LCBUaW55Rmx1eAoKREFUQSA9IFBhdGgoIm9yZGVycy5jc3YiKQpNRUFTVVJFTUVOVCA9ICJvcmRlcnMiClNUQU1QID0gZGF0ZXRpbWUoMjAyNCwgMSwgMSwgdHppbmZvPXRpbWV6b25lLnV0YykKCgpkZWYgX3F1ZXJ5KCk6CiAgICByZXR1cm4gTWVhc3VyZW1lbnRRdWVyeSgpID09IE1FQVNVUkVNRU5UCgoKZGVmIF9wb2ludChvcmRlcjogc3RyLCBzdGF0dXM6IHN0cikgLT4gUG9pbnQ6CiAgICByZXR1cm4gUG9pbnQobWVhc3VyZW1lbnQ9TUVBU1VSRU1FTlQsIHRpbWU9U1RBTVAsIHRhZ3M9eyJvcmRlciI6IG9yZGVyfSwgZmllbGRzPXsic3RhdHVzIjogc3RhdHVzfSkKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICBkYiA9IFRpbnlGbHV4KHN0cihEQVRBKSkKICAgIHRyeToKICAgICAgICByZXR1cm4ge3BvaW50LnRhZ3NbIm9yZGVyIl06IHN0cihwb2ludC5maWVsZHNbInN0YXR1cyJdKSBmb3IgcG9pbnQgaW4gZGIuc2VhcmNoKF9xdWVyeSgpKX0KICAgIGZpbmFsbHk6CiAgICAgICAgZGIuY2xvc2UoKQoKCmRlZiBzYXZlKHJlY29yZHM6IGRpY3Rbc3RyLCBzdHJdKSAtPiBOb25lOgogICAgZGIgPSBUaW55Rmx1eChzdHIoREFUQSkpCiAgICB0cnk6CiAgICAgICAgcXVlcnkgPSBfcXVlcnkoKQogICAgICAgIGV4aXN0aW5nID0ge3BvaW50LnRhZ3NbIm9yZGVyIl06IHN0cihwb2ludC5maWVsZHNbInN0YXR1cyJdKSBmb3IgcG9pbnQgaW4gZGIuc2VhcmNoKHF1ZXJ5KX0KICAgICAgICBmb3Igb3JkZXIsIHN0YXR1cyBpbiByZWNvcmRzLml0ZW1zKCk6CiAgICAgICAgICAgIGlmIG9yZGVyIG5vdCBpbiBleGlzdGluZzoKICAgICAgICAgICAgICAgIGRiLmluc2VydChfcG9pbnQob3JkZXIsIHN0YXR1cykpCiAgICAgICAgICAgIGVsaWYgZXhpc3Rpbmdbb3JkZXJdICE9IHN0YXR1czoKICAgICAgICAgICAgICAgIGRiLnVwZGF0ZSgoVGFnUXVlcnkoKS5vcmRlciA9PSBvcmRlcikgJiBxdWVyeSwgZmllbGRzPXsic3RhdHVzIjogc3RhdHVzfSkKICAgICAgICBmb3Igb3JkZXIgaW4gZXhpc3Rpbmc6CiAgICAgICAgICAgIGlmIG9yZGVyIG5vdCBpbiByZWNvcmRzOgogICAgICAgICAgICAgICAgZGIucmVtb3ZlKChUYWdRdWVyeSgpLm9yZGVyID09IG9yZGVyKSAmIHF1ZXJ5KQogICAgZmluYWxseToKICAgICAgICBkYi5jbG9zZSgpCg=="
+     },
+     "duration_s": 0.5834
+    },
+    {
+     "status": "pass",
+     "reason": null,
+     "acknowledged": false,
+     "stable": true,
+     "recovered": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "missing": {},
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {},
+     "unreadable": false,
+     "storage_unreadable": false,
+     "errors": [],
+     "lost_records": [],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.csv": "MjAyNC0wMS0wMVQwMDowMDowMCxvcmRlcnMsX3RhZ19vcmRlcixPUkQtMTAxLF9maWVsZF9zdGF0dXMsIiIicGFpZCIiIg0KMjAyNC0wMS0wMVQwMDowMDowMCxvcmRlcnMsX3RhZ19vcmRlcixPUkQtMTAyLF9maWVsZF9zdGF0dXMsIiIicGFja2VkIiIiDQoyMDI0LTAxLTAxVDAwOjAwOjAwLG9yZGVycyxfdGFnX29yZGVyLE9SRC0xMDMsX2ZpZWxkX3N0YXR1cywiIiJuZXciIiINCg==",
+      "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueUZsdXggMS4zLjEgQ1NWU3RvcmFnZSB0aHJvdWdoIGl0cyBwdWJsaWMgZGF0YWJhc2UgQVBJLgoKT25lIHBvaW50IHBlciBvcmRlciBpbiB0aGUgYGBvcmRlcnNgYCBtZWFzdXJlbWVudDogdGhlIG9yZGVyIGlkIGlzIGEgdGFnLCB0aGUKc3RhdHVzIGlzIGEgZmllbGQuIGBgc2F2ZSgpYGAgYXBwbGllcyB0aGUgc21hbGxlc3QgZGlmZiBpdCBjYW46IGluc2VydHMgYXBwZW5kLApjaGFuZ2VkIHJlY29yZHMgZ28gdGhyb3VnaCBgYHVwZGF0ZSgpYGAgYW5kIHJlbW92ZWQgcmVjb3JkcyB0aHJvdWdoIGBgcmVtb3ZlKClgYCwKd2hpY2ggYXJlIHRoZSBwYXRocyB0aGF0IHJld3JpdGUgdGhlIENTViB0aHJvdWdoIGEgdGVtcG9yYXJ5IGZpbGUgYW5kCmBgc2h1dGlsLmNvcHlgYCBpdCBvdmVyIHRoZSBsaXZlIGZpbGUuCiIiIgoKZnJvbSBkYXRldGltZSBpbXBvcnQgZGF0ZXRpbWUsIHRpbWV6b25lCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKZnJvbSB0aW55Zmx1eCBpbXBvcnQgTWVhc3VyZW1lbnRRdWVyeSwgUG9pbnQsIFRhZ1F1ZXJ5LCBUaW55Rmx1eAoKREFUQSA9IFBhdGgoIm9yZGVycy5jc3YiKQpNRUFTVVJFTUVOVCA9ICJvcmRlcnMiClNUQU1QID0gZGF0ZXRpbWUoMjAyNCwgMSwgMSwgdHppbmZvPXRpbWV6b25lLnV0YykKCgpkZWYgX3F1ZXJ5KCk6CiAgICByZXR1cm4gTWVhc3VyZW1lbnRRdWVyeSgpID09IE1FQVNVUkVNRU5UCgoKZGVmIF9wb2ludChvcmRlcjogc3RyLCBzdGF0dXM6IHN0cikgLT4gUG9pbnQ6CiAgICByZXR1cm4gUG9pbnQobWVhc3VyZW1lbnQ9TUVBU1VSRU1FTlQsIHRpbWU9U1RBTVAsIHRhZ3M9eyJvcmRlciI6IG9yZGVyfSwgZmllbGRzPXsic3RhdHVzIjogc3RhdHVzfSkKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICBkYiA9IFRpbnlGbHV4KHN0cihEQVRBKSkKICAgIHRyeToKICAgICAgICByZXR1cm4ge3BvaW50LnRhZ3NbIm9yZGVyIl06IHN0cihwb2ludC5maWVsZHNbInN0YXR1cyJdKSBmb3IgcG9pbnQgaW4gZGIuc2VhcmNoKF9xdWVyeSgpKX0KICAgIGZpbmFsbHk6CiAgICAgICAgZGIuY2xvc2UoKQoKCmRlZiBzYXZlKHJlY29yZHM6IGRpY3Rbc3RyLCBzdHJdKSAtPiBOb25lOgogICAgZGIgPSBUaW55Rmx1eChzdHIoREFUQSkpCiAgICB0cnk6CiAgICAgICAgcXVlcnkgPSBfcXVlcnkoKQogICAgICAgIGV4aXN0aW5nID0ge3BvaW50LnRhZ3NbIm9yZGVyIl06IHN0cihwb2ludC5maWVsZHNbInN0YXR1cyJdKSBmb3IgcG9pbnQgaW4gZGIuc2VhcmNoKHF1ZXJ5KX0KICAgICAgICBmb3Igb3JkZXIsIHN0YXR1cyBpbiByZWNvcmRzLml0ZW1zKCk6CiAgICAgICAgICAgIGlmIG9yZGVyIG5vdCBpbiBleGlzdGluZzoKICAgICAgICAgICAgICAgIGRiLmluc2VydChfcG9pbnQob3JkZXIsIHN0YXR1cykpCiAgICAgICAgICAgIGVsaWYgZXhpc3Rpbmdbb3JkZXJdICE9IHN0YXR1czoKICAgICAgICAgICAgICAgIGRiLnVwZGF0ZSgoVGFnUXVlcnkoKS5vcmRlciA9PSBvcmRlcikgJiBxdWVyeSwgZmllbGRzPXsic3RhdHVzIjogc3RhdHVzfSkKICAgICAgICBmb3Igb3JkZXIgaW4gZXhpc3Rpbmc6CiAgICAgICAgICAgIGlmIG9yZGVyIG5vdCBpbiByZWNvcmRzOgogICAgICAgICAgICAgICAgZGIucmVtb3ZlKChUYWdRdWVyeSgpLm9yZGVyID09IG9yZGVyKSAmIHF1ZXJ5KQogICAgZmluYWxseToKICAgICAgICBkYi5jbG9zZSgpCg=="
+     },
+     "duration_s": 0.5897
+    }
+   ],
+   "recovered": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    }
+   ],
+   "expected": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    }
+   ],
+   "lost_records": [],
+   "reason": null
+  },
+  {
+   "index": 5,
+   "point_id": "fp05-5b8e40e26f",
+   "status": "pass",
+   "reproducible": true,
+   "boundary": {
+    "boundary": "syscall-exit",
+    "signal": "SIGKILL"
+   },
+   "event": {
+    "op": "ftruncate",
+    "path": "orders.csv",
+    "length": 217,
+    "phase": "exit",
+    "index": 5,
+    "line": 25
+   },
+   "line": 25,
+   "attempts": [
+    {
+     "status": "pass",
+     "reason": null,
+     "acknowledged": false,
+     "stable": true,
+     "recovered": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "missing": {},
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {},
+     "unreadable": false,
+     "storage_unreadable": false,
+     "errors": [],
+     "lost_records": [],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.csv": "MjAyNC0wMS0wMVQwMDowMDowMCxvcmRlcnMsX3RhZ19vcmRlcixPUkQtMTAxLF9maWVsZF9zdGF0dXMsIiIicGFpZCIiIg0KMjAyNC0wMS0wMVQwMDowMDowMCxvcmRlcnMsX3RhZ19vcmRlcixPUkQtMTAyLF9maWVsZF9zdGF0dXMsIiIicGFja2VkIiIiDQoyMDI0LTAxLTAxVDAwOjAwOjAwLG9yZGVycyxfdGFnX29yZGVyLE9SRC0xMDMsX2ZpZWxkX3N0YXR1cywiIiJuZXciIiINCg==",
+      "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueUZsdXggMS4zLjEgQ1NWU3RvcmFnZSB0aHJvdWdoIGl0cyBwdWJsaWMgZGF0YWJhc2UgQVBJLgoKT25lIHBvaW50IHBlciBvcmRlciBpbiB0aGUgYGBvcmRlcnNgYCBtZWFzdXJlbWVudDogdGhlIG9yZGVyIGlkIGlzIGEgdGFnLCB0aGUKc3RhdHVzIGlzIGEgZmllbGQuIGBgc2F2ZSgpYGAgYXBwbGllcyB0aGUgc21hbGxlc3QgZGlmZiBpdCBjYW46IGluc2VydHMgYXBwZW5kLApjaGFuZ2VkIHJlY29yZHMgZ28gdGhyb3VnaCBgYHVwZGF0ZSgpYGAgYW5kIHJlbW92ZWQgcmVjb3JkcyB0aHJvdWdoIGBgcmVtb3ZlKClgYCwKd2hpY2ggYXJlIHRoZSBwYXRocyB0aGF0IHJld3JpdGUgdGhlIENTViB0aHJvdWdoIGEgdGVtcG9yYXJ5IGZpbGUgYW5kCmBgc2h1dGlsLmNvcHlgYCBpdCBvdmVyIHRoZSBsaXZlIGZpbGUuCiIiIgoKZnJvbSBkYXRldGltZSBpbXBvcnQgZGF0ZXRpbWUsIHRpbWV6b25lCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKZnJvbSB0aW55Zmx1eCBpbXBvcnQgTWVhc3VyZW1lbnRRdWVyeSwgUG9pbnQsIFRhZ1F1ZXJ5LCBUaW55Rmx1eAoKREFUQSA9IFBhdGgoIm9yZGVycy5jc3YiKQpNRUFTVVJFTUVOVCA9ICJvcmRlcnMiClNUQU1QID0gZGF0ZXRpbWUoMjAyNCwgMSwgMSwgdHppbmZvPXRpbWV6b25lLnV0YykKCgpkZWYgX3F1ZXJ5KCk6CiAgICByZXR1cm4gTWVhc3VyZW1lbnRRdWVyeSgpID09IE1FQVNVUkVNRU5UCgoKZGVmIF9wb2ludChvcmRlcjogc3RyLCBzdGF0dXM6IHN0cikgLT4gUG9pbnQ6CiAgICByZXR1cm4gUG9pbnQobWVhc3VyZW1lbnQ9TUVBU1VSRU1FTlQsIHRpbWU9U1RBTVAsIHRhZ3M9eyJvcmRlciI6IG9yZGVyfSwgZmllbGRzPXsic3RhdHVzIjogc3RhdHVzfSkKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICBkYiA9IFRpbnlGbHV4KHN0cihEQVRBKSkKICAgIHRyeToKICAgICAgICByZXR1cm4ge3BvaW50LnRhZ3NbIm9yZGVyIl06IHN0cihwb2ludC5maWVsZHNbInN0YXR1cyJdKSBmb3IgcG9pbnQgaW4gZGIuc2VhcmNoKF9xdWVyeSgpKX0KICAgIGZpbmFsbHk6CiAgICAgICAgZGIuY2xvc2UoKQoKCmRlZiBzYXZlKHJlY29yZHM6IGRpY3Rbc3RyLCBzdHJdKSAtPiBOb25lOgogICAgZGIgPSBUaW55Rmx1eChzdHIoREFUQSkpCiAgICB0cnk6CiAgICAgICAgcXVlcnkgPSBfcXVlcnkoKQogICAgICAgIGV4aXN0aW5nID0ge3BvaW50LnRhZ3NbIm9yZGVyIl06IHN0cihwb2ludC5maWVsZHNbInN0YXR1cyJdKSBmb3IgcG9pbnQgaW4gZGIuc2VhcmNoKHF1ZXJ5KX0KICAgICAgICBmb3Igb3JkZXIsIHN0YXR1cyBpbiByZWNvcmRzLml0ZW1zKCk6CiAgICAgICAgICAgIGlmIG9yZGVyIG5vdCBpbiBleGlzdGluZzoKICAgICAgICAgICAgICAgIGRiLmluc2VydChfcG9pbnQob3JkZXIsIHN0YXR1cykpCiAgICAgICAgICAgIGVsaWYgZXhpc3Rpbmdbb3JkZXJdICE9IHN0YXR1czoKICAgICAgICAgICAgICAgIGRiLnVwZGF0ZSgoVGFnUXVlcnkoKS5vcmRlciA9PSBvcmRlcikgJiBxdWVyeSwgZmllbGRzPXsic3RhdHVzIjogc3RhdHVzfSkKICAgICAgICBmb3Igb3JkZXIgaW4gZXhpc3Rpbmc6CiAgICAgICAgICAgIGlmIG9yZGVyIG5vdCBpbiByZWNvcmRzOgogICAgICAgICAgICAgICAgZGIucmVtb3ZlKChUYWdRdWVyeSgpLm9yZGVyID09IG9yZGVyKSAmIHF1ZXJ5KQogICAgZmluYWxseToKICAgICAgICBkYi5jbG9zZSgpCg=="
+     },
+     "duration_s": 0.5799
+    },
+    {
+     "status": "pass",
+     "reason": null,
+     "acknowledged": false,
+     "stable": true,
+     "recovered": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "missing": {},
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {},
+     "unreadable": false,
+     "storage_unreadable": false,
+     "errors": [],
+     "lost_records": [],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.csv": "MjAyNC0wMS0wMVQwMDowMDowMCxvcmRlcnMsX3RhZ19vcmRlcixPUkQtMTAxLF9maWVsZF9zdGF0dXMsIiIicGFpZCIiIg0KMjAyNC0wMS0wMVQwMDowMDowMCxvcmRlcnMsX3RhZ19vcmRlcixPUkQtMTAyLF9maWVsZF9zdGF0dXMsIiIicGFja2VkIiIiDQoyMDI0LTAxLTAxVDAwOjAwOjAwLG9yZGVycyxfdGFnX29yZGVyLE9SRC0xMDMsX2ZpZWxkX3N0YXR1cywiIiJuZXciIiINCg==",
+      "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueUZsdXggMS4zLjEgQ1NWU3RvcmFnZSB0aHJvdWdoIGl0cyBwdWJsaWMgZGF0YWJhc2UgQVBJLgoKT25lIHBvaW50IHBlciBvcmRlciBpbiB0aGUgYGBvcmRlcnNgYCBtZWFzdXJlbWVudDogdGhlIG9yZGVyIGlkIGlzIGEgdGFnLCB0aGUKc3RhdHVzIGlzIGEgZmllbGQuIGBgc2F2ZSgpYGAgYXBwbGllcyB0aGUgc21hbGxlc3QgZGlmZiBpdCBjYW46IGluc2VydHMgYXBwZW5kLApjaGFuZ2VkIHJlY29yZHMgZ28gdGhyb3VnaCBgYHVwZGF0ZSgpYGAgYW5kIHJlbW92ZWQgcmVjb3JkcyB0aHJvdWdoIGBgcmVtb3ZlKClgYCwKd2hpY2ggYXJlIHRoZSBwYXRocyB0aGF0IHJld3JpdGUgdGhlIENTViB0aHJvdWdoIGEgdGVtcG9yYXJ5IGZpbGUgYW5kCmBgc2h1dGlsLmNvcHlgYCBpdCBvdmVyIHRoZSBsaXZlIGZpbGUuCiIiIgoKZnJvbSBkYXRldGltZSBpbXBvcnQgZGF0ZXRpbWUsIHRpbWV6b25lCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKZnJvbSB0aW55Zmx1eCBpbXBvcnQgTWVhc3VyZW1lbnRRdWVyeSwgUG9pbnQsIFRhZ1F1ZXJ5LCBUaW55Rmx1eAoKREFUQSA9IFBhdGgoIm9yZGVycy5jc3YiKQpNRUFTVVJFTUVOVCA9ICJvcmRlcnMiClNUQU1QID0gZGF0ZXRpbWUoMjAyNCwgMSwgMSwgdHppbmZvPXRpbWV6b25lLnV0YykKCgpkZWYgX3F1ZXJ5KCk6CiAgICByZXR1cm4gTWVhc3VyZW1lbnRRdWVyeSgpID09IE1FQVNVUkVNRU5UCgoKZGVmIF9wb2ludChvcmRlcjogc3RyLCBzdGF0dXM6IHN0cikgLT4gUG9pbnQ6CiAgICByZXR1cm4gUG9pbnQobWVhc3VyZW1lbnQ9TUVBU1VSRU1FTlQsIHRpbWU9U1RBTVAsIHRhZ3M9eyJvcmRlciI6IG9yZGVyfSwgZmllbGRzPXsic3RhdHVzIjogc3RhdHVzfSkKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICBkYiA9IFRpbnlGbHV4KHN0cihEQVRBKSkKICAgIHRyeToKICAgICAgICByZXR1cm4ge3BvaW50LnRhZ3NbIm9yZGVyIl06IHN0cihwb2ludC5maWVsZHNbInN0YXR1cyJdKSBmb3IgcG9pbnQgaW4gZGIuc2VhcmNoKF9xdWVyeSgpKX0KICAgIGZpbmFsbHk6CiAgICAgICAgZGIuY2xvc2UoKQoKCmRlZiBzYXZlKHJlY29yZHM6IGRpY3Rbc3RyLCBzdHJdKSAtPiBOb25lOgogICAgZGIgPSBUaW55Rmx1eChzdHIoREFUQSkpCiAgICB0cnk6CiAgICAgICAgcXVlcnkgPSBfcXVlcnkoKQogICAgICAgIGV4aXN0aW5nID0ge3BvaW50LnRhZ3NbIm9yZGVyIl06IHN0cihwb2ludC5maWVsZHNbInN0YXR1cyJdKSBmb3IgcG9pbnQgaW4gZGIuc2VhcmNoKHF1ZXJ5KX0KICAgICAgICBmb3Igb3JkZXIsIHN0YXR1cyBpbiByZWNvcmRzLml0ZW1zKCk6CiAgICAgICAgICAgIGlmIG9yZGVyIG5vdCBpbiBleGlzdGluZzoKICAgICAgICAgICAgICAgIGRiLmluc2VydChfcG9pbnQob3JkZXIsIHN0YXR1cykpCiAgICAgICAgICAgIGVsaWYgZXhpc3Rpbmdbb3JkZXJdICE9IHN0YXR1czoKICAgICAgICAgICAgICAgIGRiLnVwZGF0ZSgoVGFnUXVlcnkoKS5vcmRlciA9PSBvcmRlcikgJiBxdWVyeSwgZmllbGRzPXsic3RhdHVzIjogc3RhdHVzfSkKICAgICAgICBmb3Igb3JkZXIgaW4gZXhpc3Rpbmc6CiAgICAgICAgICAgIGlmIG9yZGVyIG5vdCBpbiByZWNvcmRzOgogICAgICAgICAgICAgICAgZGIucmVtb3ZlKChUYWdRdWVyeSgpLm9yZGVyID09IG9yZGVyKSAmIHF1ZXJ5KQogICAgZmluYWxseToKICAgICAgICBkYi5jbG9zZSgpCg=="
+     },
+     "duration_s": 0.5983
+    }
+   ],
+   "recovered": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    }
+   ],
+   "expected": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    }
+   ],
+   "lost_records": [],
+   "reason": null
+  },
+  {
+   "index": 6,
+   "point_id": "fp06-2122d11ff1",
+   "status": "pass",
+   "reproducible": true,
+   "boundary": {
+    "boundary": "syscall-exit",
+    "signal": "SIGKILL"
+   },
+   "event": {
+    "op": "close",
+    "path": "orders.csv",
+    "phase": "exit",
+    "index": 6,
+    "line": 52
+   },
+   "line": 52,
+   "attempts": [
+    {
+     "status": "pass",
+     "reason": null,
+     "acknowledged": false,
+     "stable": true,
+     "recovered": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "missing": {},
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {},
+     "unreadable": false,
+     "storage_unreadable": false,
+     "errors": [],
+     "lost_records": [],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.csv": "MjAyNC0wMS0wMVQwMDowMDowMCxvcmRlcnMsX3RhZ19vcmRlcixPUkQtMTAxLF9maWVsZF9zdGF0dXMsIiIicGFpZCIiIg0KMjAyNC0wMS0wMVQwMDowMDowMCxvcmRlcnMsX3RhZ19vcmRlcixPUkQtMTAyLF9maWVsZF9zdGF0dXMsIiIicGFja2VkIiIiDQoyMDI0LTAxLTAxVDAwOjAwOjAwLG9yZGVycyxfdGFnX29yZGVyLE9SRC0xMDMsX2ZpZWxkX3N0YXR1cywiIiJuZXciIiINCg==",
+      "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueUZsdXggMS4zLjEgQ1NWU3RvcmFnZSB0aHJvdWdoIGl0cyBwdWJsaWMgZGF0YWJhc2UgQVBJLgoKT25lIHBvaW50IHBlciBvcmRlciBpbiB0aGUgYGBvcmRlcnNgYCBtZWFzdXJlbWVudDogdGhlIG9yZGVyIGlkIGlzIGEgdGFnLCB0aGUKc3RhdHVzIGlzIGEgZmllbGQuIGBgc2F2ZSgpYGAgYXBwbGllcyB0aGUgc21hbGxlc3QgZGlmZiBpdCBjYW46IGluc2VydHMgYXBwZW5kLApjaGFuZ2VkIHJlY29yZHMgZ28gdGhyb3VnaCBgYHVwZGF0ZSgpYGAgYW5kIHJlbW92ZWQgcmVjb3JkcyB0aHJvdWdoIGBgcmVtb3ZlKClgYCwKd2hpY2ggYXJlIHRoZSBwYXRocyB0aGF0IHJld3JpdGUgdGhlIENTViB0aHJvdWdoIGEgdGVtcG9yYXJ5IGZpbGUgYW5kCmBgc2h1dGlsLmNvcHlgYCBpdCBvdmVyIHRoZSBsaXZlIGZpbGUuCiIiIgoKZnJvbSBkYXRldGltZSBpbXBvcnQgZGF0ZXRpbWUsIHRpbWV6b25lCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKZnJvbSB0aW55Zmx1eCBpbXBvcnQgTWVhc3VyZW1lbnRRdWVyeSwgUG9pbnQsIFRhZ1F1ZXJ5LCBUaW55Rmx1eAoKREFUQSA9IFBhdGgoIm9yZGVycy5jc3YiKQpNRUFTVVJFTUVOVCA9ICJvcmRlcnMiClNUQU1QID0gZGF0ZXRpbWUoMjAyNCwgMSwgMSwgdHppbmZvPXRpbWV6b25lLnV0YykKCgpkZWYgX3F1ZXJ5KCk6CiAgICByZXR1cm4gTWVhc3VyZW1lbnRRdWVyeSgpID09IE1FQVNVUkVNRU5UCgoKZGVmIF9wb2ludChvcmRlcjogc3RyLCBzdGF0dXM6IHN0cikgLT4gUG9pbnQ6CiAgICByZXR1cm4gUG9pbnQobWVhc3VyZW1lbnQ9TUVBU1VSRU1FTlQsIHRpbWU9U1RBTVAsIHRhZ3M9eyJvcmRlciI6IG9yZGVyfSwgZmllbGRzPXsic3RhdHVzIjogc3RhdHVzfSkKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICBkYiA9IFRpbnlGbHV4KHN0cihEQVRBKSkKICAgIHRyeToKICAgICAgICByZXR1cm4ge3BvaW50LnRhZ3NbIm9yZGVyIl06IHN0cihwb2ludC5maWVsZHNbInN0YXR1cyJdKSBmb3IgcG9pbnQgaW4gZGIuc2VhcmNoKF9xdWVyeSgpKX0KICAgIGZpbmFsbHk6CiAgICAgICAgZGIuY2xvc2UoKQoKCmRlZiBzYXZlKHJlY29yZHM6IGRpY3Rbc3RyLCBzdHJdKSAtPiBOb25lOgogICAgZGIgPSBUaW55Rmx1eChzdHIoREFUQSkpCiAgICB0cnk6CiAgICAgICAgcXVlcnkgPSBfcXVlcnkoKQogICAgICAgIGV4aXN0aW5nID0ge3BvaW50LnRhZ3NbIm9yZGVyIl06IHN0cihwb2ludC5maWVsZHNbInN0YXR1cyJdKSBmb3IgcG9pbnQgaW4gZGIuc2VhcmNoKHF1ZXJ5KX0KICAgICAgICBmb3Igb3JkZXIsIHN0YXR1cyBpbiByZWNvcmRzLml0ZW1zKCk6CiAgICAgICAgICAgIGlmIG9yZGVyIG5vdCBpbiBleGlzdGluZzoKICAgICAgICAgICAgICAgIGRiLmluc2VydChfcG9pbnQob3JkZXIsIHN0YXR1cykpCiAgICAgICAgICAgIGVsaWYgZXhpc3Rpbmdbb3JkZXJdICE9IHN0YXR1czoKICAgICAgICAgICAgICAgIGRiLnVwZGF0ZSgoVGFnUXVlcnkoKS5vcmRlciA9PSBvcmRlcikgJiBxdWVyeSwgZmllbGRzPXsic3RhdHVzIjogc3RhdHVzfSkKICAgICAgICBmb3Igb3JkZXIgaW4gZXhpc3Rpbmc6CiAgICAgICAgICAgIGlmIG9yZGVyIG5vdCBpbiByZWNvcmRzOgogICAgICAgICAgICAgICAgZGIucmVtb3ZlKChUYWdRdWVyeSgpLm9yZGVyID09IG9yZGVyKSAmIHF1ZXJ5KQogICAgZmluYWxseToKICAgICAgICBkYi5jbG9zZSgpCg=="
+     },
+     "duration_s": 0.5808
+    },
+    {
+     "status": "pass",
+     "reason": null,
+     "acknowledged": false,
+     "stable": true,
+     "recovered": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "allowed": [
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed"
+      },
+      {
+       "ORD-101": "paid",
+       "ORD-102": "packed",
+       "ORD-103": "new"
+      }
+     ],
+     "missing": {},
+     "corrupted": {},
+     "resurrected": {},
+     "unexpected": {},
+     "unreadable": false,
+     "storage_unreadable": false,
+     "errors": [],
+     "lost_records": [],
+     "signal": "SIGKILL",
+     "readonly": "pass",
+     "files": {
+      "orders.csv": "MjAyNC0wMS0wMVQwMDowMDowMCxvcmRlcnMsX3RhZ19vcmRlcixPUkQtMTAxLF9maWVsZF9zdGF0dXMsIiIicGFpZCIiIg0KMjAyNC0wMS0wMVQwMDowMDowMCxvcmRlcnMsX3RhZ19vcmRlcixPUkQtMTAyLF9maWVsZF9zdGF0dXMsIiIicGFja2VkIiIiDQoyMDI0LTAxLTAxVDAwOjAwOjAwLG9yZGVycyxfdGFnX29yZGVyLE9SRC0xMDMsX2ZpZWxkX3N0YXR1cywiIiJuZXciIiINCg==",
+      "store.py": "IiIiRXhlcmNpc2UgdXBzdHJlYW0gVGlueUZsdXggMS4zLjEgQ1NWU3RvcmFnZSB0aHJvdWdoIGl0cyBwdWJsaWMgZGF0YWJhc2UgQVBJLgoKT25lIHBvaW50IHBlciBvcmRlciBpbiB0aGUgYGBvcmRlcnNgYCBtZWFzdXJlbWVudDogdGhlIG9yZGVyIGlkIGlzIGEgdGFnLCB0aGUKc3RhdHVzIGlzIGEgZmllbGQuIGBgc2F2ZSgpYGAgYXBwbGllcyB0aGUgc21hbGxlc3QgZGlmZiBpdCBjYW46IGluc2VydHMgYXBwZW5kLApjaGFuZ2VkIHJlY29yZHMgZ28gdGhyb3VnaCBgYHVwZGF0ZSgpYGAgYW5kIHJlbW92ZWQgcmVjb3JkcyB0aHJvdWdoIGBgcmVtb3ZlKClgYCwKd2hpY2ggYXJlIHRoZSBwYXRocyB0aGF0IHJld3JpdGUgdGhlIENTViB0aHJvdWdoIGEgdGVtcG9yYXJ5IGZpbGUgYW5kCmBgc2h1dGlsLmNvcHlgYCBpdCBvdmVyIHRoZSBsaXZlIGZpbGUuCiIiIgoKZnJvbSBkYXRldGltZSBpbXBvcnQgZGF0ZXRpbWUsIHRpbWV6b25lCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKZnJvbSB0aW55Zmx1eCBpbXBvcnQgTWVhc3VyZW1lbnRRdWVyeSwgUG9pbnQsIFRhZ1F1ZXJ5LCBUaW55Rmx1eAoKREFUQSA9IFBhdGgoIm9yZGVycy5jc3YiKQpNRUFTVVJFTUVOVCA9ICJvcmRlcnMiClNUQU1QID0gZGF0ZXRpbWUoMjAyNCwgMSwgMSwgdHppbmZvPXRpbWV6b25lLnV0YykKCgpkZWYgX3F1ZXJ5KCk6CiAgICByZXR1cm4gTWVhc3VyZW1lbnRRdWVyeSgpID09IE1FQVNVUkVNRU5UCgoKZGVmIF9wb2ludChvcmRlcjogc3RyLCBzdGF0dXM6IHN0cikgLT4gUG9pbnQ6CiAgICByZXR1cm4gUG9pbnQobWVhc3VyZW1lbnQ9TUVBU1VSRU1FTlQsIHRpbWU9U1RBTVAsIHRhZ3M9eyJvcmRlciI6IG9yZGVyfSwgZmllbGRzPXsic3RhdHVzIjogc3RhdHVzfSkKCgpkZWYgbG9hZCgpIC0+IGRpY3Rbc3RyLCBzdHJdOgogICAgaWYgbm90IERBVEEuZXhpc3RzKCk6CiAgICAgICAgcmV0dXJuIHt9CiAgICBkYiA9IFRpbnlGbHV4KHN0cihEQVRBKSkKICAgIHRyeToKICAgICAgICByZXR1cm4ge3BvaW50LnRhZ3NbIm9yZGVyIl06IHN0cihwb2ludC5maWVsZHNbInN0YXR1cyJdKSBmb3IgcG9pbnQgaW4gZGIuc2VhcmNoKF9xdWVyeSgpKX0KICAgIGZpbmFsbHk6CiAgICAgICAgZGIuY2xvc2UoKQoKCmRlZiBzYXZlKHJlY29yZHM6IGRpY3Rbc3RyLCBzdHJdKSAtPiBOb25lOgogICAgZGIgPSBUaW55Rmx1eChzdHIoREFUQSkpCiAgICB0cnk6CiAgICAgICAgcXVlcnkgPSBfcXVlcnkoKQogICAgICAgIGV4aXN0aW5nID0ge3BvaW50LnRhZ3NbIm9yZGVyIl06IHN0cihwb2ludC5maWVsZHNbInN0YXR1cyJdKSBmb3IgcG9pbnQgaW4gZGIuc2VhcmNoKHF1ZXJ5KX0KICAgICAgICBmb3Igb3JkZXIsIHN0YXR1cyBpbiByZWNvcmRzLml0ZW1zKCk6CiAgICAgICAgICAgIGlmIG9yZGVyIG5vdCBpbiBleGlzdGluZzoKICAgICAgICAgICAgICAgIGRiLmluc2VydChfcG9pbnQob3JkZXIsIHN0YXR1cykpCiAgICAgICAgICAgIGVsaWYgZXhpc3Rpbmdbb3JkZXJdICE9IHN0YXR1czoKICAgICAgICAgICAgICAgIGRiLnVwZGF0ZSgoVGFnUXVlcnkoKS5vcmRlciA9PSBvcmRlcikgJiBxdWVyeSwgZmllbGRzPXsic3RhdHVzIjogc3RhdHVzfSkKICAgICAgICBmb3Igb3JkZXIgaW4gZXhpc3Rpbmc6CiAgICAgICAgICAgIGlmIG9yZGVyIG5vdCBpbiByZWNvcmRzOgogICAgICAgICAgICAgICAgZGIucmVtb3ZlKChUYWdRdWVyeSgpLm9yZGVyID09IG9yZGVyKSAmIHF1ZXJ5KQogICAgZmluYWxseToKICAgICAgICBkYi5jbG9zZSgpCg=="
+     },
+     "duration_s": 0.5699
+    }
+   ],
+   "recovered": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    }
+   ],
+   "expected": [
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed"
+    },
+    {
+     "ORD-101": "paid",
+     "ORD-102": "packed",
+     "ORD-103": "new"
+    }
+   ],
+   "lost_records": [],
+   "reason": null
+  }
+ ],
+ "status": "pass",
+ "detail": null,
+ "observation": {
+  "mutating_boundaries": 0,
+  "points": 6,
+  "point_ids": [],
+  "detail": "recovery rewrote files that held committed data; those verdicts describe the state after recovery ran, not the raw crash image"
+ },
+ "summary": {
+  "status": "pass",
+  "counts": {
+   "pass": 6,
+   "fail": 0,
+   "unsupported": 0,
+   "inconclusive": 0
+  },
+  "checks": {
+   "pass": 2,
+   "fail": 0,
+   "unsupported": 0,
+   "inconclusive": 0
+  },
+  "tested": 6,
+  "failures": []
+ },
+ "sandbox": {
+  "mode": "docker",
+  "detail": "docker linux container (linux)",
+  "image": "powercut-engine:1b0789165df8",
+  "image_digest": "powercut-engine@sha256:cb1aa6acdea8b37c63e44ef703f2d5822c96b1bc477b04c566fb4ae4cedd798e",
+  "engine_fingerprint": "1b0789165df8"
+ },
+ "wall_s": 9.113,
+ "meta": {
+  "created_at": "2026-12-19T19:45:36+00:00",
+  "command": "~/Downloads/fireworks/powercut/__main__.py scan --target tinyflux --scenario orders --sandbox docker",
+  "scenario": "orders",
+  "repeats": 2,
+  "powercut_version": "0.1.0",
+  "reproduce": "powercut reproduce 20261219T194527-tinyflux-orders-2e1f6f"
+ }
+}

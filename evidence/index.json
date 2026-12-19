@@ -70,6 +70,26 @@
    "failures": 1,
    "target": "unsafe_json",
    "created_at": "2026-12-15T05:49:40+00:00"
+  },
+  {
+   "run": "tinyflux-shrink",
+   "source_run_id": "20261219T194502-tinyflux-shrink-2e1f6f",
+   "status": "fail",
+   "scenario": "shrink",
+   "boundaries": 13,
+   "failures": 6,
+   "target": "tinyflux",
+   "created_at": "2026-12-19T19:45:19+00:00"
+  },
+  {
+   "run": "tinyflux-orders",
+   "source_run_id": "20261219T194527-tinyflux-orders-2e1f6f",
+   "status": "pass",
+   "scenario": "orders",
+   "boundaries": 6,
+   "failures": 0,
+   "target": "tinyflux",
+   "created_at": "2026-12-19T19:45:36+00:00"
   }
  ],
  "benchmarks": [

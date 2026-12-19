@@ -87,7 +87,12 @@ These raise `Unsupported` in the tracer. The run is reported `unsupported`, neve
 - `clone`, `fork`, `vfork`, `clone3` — concurrent writers and child processes
 - `io_uring_setup` — asynchronous I/O the tracer cannot order
 - `mmap` of a shared writable mapping of a file inside the application directory
-- `sendfile`, `copy_file_range`, `splice`, `fallocate`, `pwritev`, `pwritev2`
+- `copy_file_range`, `splice`, `fallocate`, `pwritev`, `pwritev2`
+
+`sendfile` is modelled: it writes into the file behind `out_fd` at that
+descriptor's current position, so it is reported as a `sendfile` boundary on
+`out_fd` with the byte count the call returned. The source descriptor may live
+outside the traced directory; upstream `shutil.copy` stages a temp file there.
 
 Also `unsupported`: an unknown audit architecture, a pathname longer than 4096
 bytes, a kernel that does not report the syscall phase, a workload that is not on
