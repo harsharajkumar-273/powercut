@@ -73,7 +73,7 @@ export function Layout({
           </span>
           <div className="leading-none">
             <div className="text-[12.5px] font-semibold tracking-[0.06em] text-ink">POWERCUT</div>
-            <div className="mt-1 text-[10px] tracking-[0.02em] text-ink-faint">
+            <div className="mt-1 text-[11px] tracking-[0.02em] text-ink-faint">
               crash consistency, measured
             </div>
           </div>
@@ -88,7 +88,7 @@ export function Layout({
               const id = event.target.value
               window.location.hash = href(route.view, id)
             }}
-            className="w-full rounded-md border border-line bg-canvas px-2 py-[6px] font-mono text-[10.5px] text-ink focus:border-accent focus:outline-none"
+            className="w-full rounded-md border border-line bg-canvas px-2 py-[6px] font-mono text-[11px] text-ink focus:border-accent focus:outline-none"
           >
             {runs.length === 0 ? <option value="">no runs recorded</option> : null}
             {runs.map((run) => (
@@ -98,12 +98,14 @@ export function Layout({
             ))}
           </select>
           {selected ? (
-            <p className="mt-2 break-all font-mono text-[10px] leading-relaxed text-ink-faint">{selected}</p>
+            <p className="mt-2 break-all font-mono text-[11px] leading-relaxed text-ink-faint">{selected}</p>
           ) : null}
         </div>
 
         <nav className="flex-1 overflow-y-auto px-2 py-3">
-          <p className="label px-2.5 pb-1.5">Records</p>
+          <p className="label px-2.5 pb-1.5">Narrative</p>
+          <NavItem view="story" route={route} runId={selected} />
+          <p className="label px-2.5 pb-1.5 pt-4">Records</p>
           <NavItem view="overview" route={route} runId={selected} />
           <NavItem view="benchmark" route={route} runId={selected} />
           <p className="label px-2.5 pb-1.5 pt-4">Evidence</p>
@@ -112,7 +114,7 @@ export function Layout({
           ))}
         </nav>
 
-        <div className="border-t border-line px-3 py-2.5 text-[10.5px] text-ink-faint">
+        <div className="border-t border-line px-3 py-2.5 text-[11px] text-ink-faint">
           <div className="flex items-center justify-between py-[3px]">
             <span className="flex items-center gap-1.5">
               <StatusDot status={health?.sandbox.docker.ok ? 'pass' : 'fail'} />
@@ -160,7 +162,7 @@ export function Layout({
               onChange={(event) => {
                 window.location.hash = href(route.view, event.target.value)
               }}
-              className="w-[186px] rounded-md border border-line bg-surface px-1.5 py-[4px] font-mono text-[10px] text-ink md:hidden"
+              className="w-[186px] rounded-md border border-line bg-surface px-1.5 py-[4px] font-mono text-[11px] text-ink md:hidden"
             >
               {runs.length === 0 ? <option value="">no runs</option> : null}
               {runs.map((run) => (

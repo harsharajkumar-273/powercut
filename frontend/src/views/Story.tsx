@@ -98,7 +98,7 @@ export function Story({
                 key={row.run_id}
                 type="button"
                 onClick={() => navigate('story', row.run_id)}
-                className={`rounded border px-1.5 py-0.5 font-mono text-[10.5px] transition-colors ${
+                className={`rounded border px-1.5 py-0.5 font-mono text-[11px] transition-colors ${
                   row.run_id === runId
                     ? 'border-accent/60 bg-accent/10 text-ink'
                     : 'border-line text-ink-faint hover:border-accent/40 hover:text-ink'
@@ -139,8 +139,10 @@ export function Story({
               key={point.point_id}
               type="button"
               title={`${point.point_id} · ${point.event?.op} · ${point.status}`}
-              onClick={() => navigate('timeline', runId)}
-              className={`h-7 w-7 rounded-sm border font-mono text-[10px] transition-colors ${
+              onClick={() => {
+                window.location.hash = `#/timeline?run=${encodeURIComponent(runId)}&pt=${encodeURIComponent(point.point_id)}`
+              }}
+              className={`h-7 w-7 rounded-sm border font-mono text-[11px] transition-colors ${
                 point.status === 'fail'
                   ? 'border-fail/60 bg-fail/20 text-fail'
                   : point.status === 'pass'
@@ -375,7 +377,7 @@ function Step({
           ? 'bg-warn/10 text-warn border-warn/40'
           : 'bg-surface text-ink-faint border-line'
   return (
-    <section className={`rounded-lg border ${tone} bg-panel p-4`}>
+    <section className={`rounded-lg border ${tone} bg-surface p-4`}>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="flex items-start gap-3">
           <span className="mt-0.5 flex h-6 w-6 items-center justify-center rounded-full border border-line font-mono text-[11px] text-ink-faint">
@@ -386,7 +388,7 @@ function Step({
             <p className="mt-0.5 max-w-3xl text-[11.5px] leading-relaxed text-ink-faint">{note}</p>
           </div>
         </div>
-        <span className={`rounded border px-2 py-0.5 text-[10.5px] uppercase tracking-wide ${chip}`}>
+        <span className={`rounded border px-2 py-0.5 text-[11px] uppercase tracking-wide ${chip}`}>
           {verdictLabel}
         </span>
       </div>

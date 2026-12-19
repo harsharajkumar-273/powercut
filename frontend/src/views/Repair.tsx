@@ -46,7 +46,7 @@ function VerificationCard({ label, arm, runId }: { label: string; arm: Verificat
           </div>
         </div>
         {arm.counts ? (
-          <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 border-t border-line/70 pt-1.5 text-[10.5px] text-ink-soft">
+          <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 border-t border-line/70 pt-1.5 text-[11px] text-ink-soft">
             {Object.entries(arm.counts).map(([status, value]) => (
               <span key={status} className="num">
                 {status} <span className="text-ink">{value}</span>
@@ -59,7 +59,7 @@ function VerificationCard({ label, arm, runId }: { label: string; arm: Verificat
             <p className="label">Unreached boundaries ({arm.unreached.length})</p>
             <ul className="mt-1 flex flex-col gap-[2px]">
               {arm.unreached.map((entry) => (
-                <li key={entry.point_id} className="flex items-center justify-between gap-2 font-mono text-[10.5px]">
+                <li key={entry.point_id} className="flex items-center justify-between gap-2 font-mono text-[11px]">
                   <span className="truncate text-ink-soft">{entry.point_id}</span>
                   <span className="text-warn">{entry.status}</span>
                 </li>
@@ -68,14 +68,14 @@ function VerificationCard({ label, arm, runId }: { label: string; arm: Verificat
           </div>
         ) : null}
         {arm.timing?.overhead_ratio !== undefined ? (
-          <p className="mt-2 border-t border-line/70 pt-1.5 text-[10.5px] text-ink-faint">
+          <p className="mt-2 border-t border-line/70 pt-1.5 text-[11px] text-ink-faint">
             overhead {arm.timing.overhead_ratio.toFixed(2)}× · total {seconds(arm.timing.total_s, 2)}
           </p>
         ) : null}
         {runId ? (
           <a
             href={`#/run?run=${runId}`}
-            className="mt-2 block truncate font-mono text-[10px] text-accent hover:underline"
+            className="mt-2 block truncate font-mono text-[11px] text-accent hover:underline"
           >
             {runId}
           </a>
@@ -146,7 +146,7 @@ function AgentTelemetry({
           </InfoRow>
         ) : null}
         {agent?.routing_note ? (
-          <p className="mt-2 text-[10.5px] leading-relaxed text-ink-faint">{agent.routing_note}</p>
+          <p className="mt-2 text-[11px] leading-relaxed text-ink-faint">{agent.routing_note}</p>
         ) : null}
       </div>
     </div>
@@ -302,7 +302,7 @@ export function Repair({
                         iteration {iteration}
                       </span>
                       {entry ? (
-                        <span className="font-mono text-[10px] text-ink-faint">
+                        <span className="font-mono text-[11px] text-ink-faint">
                           public {entry.public.status} · held-out {entry.heldout?.status ?? '—'}
                         </span>
                       ) : null}

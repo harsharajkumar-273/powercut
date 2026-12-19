@@ -12,7 +12,7 @@ import { Matrix } from './views/Matrix'
 import { Repair } from './views/Repair'
 import { Compare } from './views/Compare'
 import { Benchmark } from './views/Benchmark'
-import { Empty } from './components/ui'
+import { Empty, ErrorBoundary } from './components/ui'
 
 export default function App() {
   const route = useRoute()
@@ -105,7 +105,7 @@ export default function App() {
           <span className="font-mono">.venv/bin/python -m powercut serve --port 8001</span>.
         </div>
       ) : null}
-      {view()}
+      <ErrorBoundary key={`${route.view}:${selectedRunId ?? ''}`}>{view()}</ErrorBoundary>
     </Layout>
   )
 }
