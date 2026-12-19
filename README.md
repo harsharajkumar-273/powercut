@@ -2,42 +2,93 @@
 
 **Your AI wrote the code. We crash it before your users do.**
 
-Powercut interrupts a Python application at every persistence boundary it can
-find, restarts it in a fresh process, and checks an independent contract: did the
-data that was already committed survive? When it did not, it hands a deterministic
-counterexample to a coding agent connected through Fireworks Nexus, then verifies
-the agent's patch itself — the agent cannot mark its own homework.
+Powercut interrupts a Python process at every persistence boundary it can find,
+restarts it in a fresh process, and checks an independent contract: did the data
+that was already committed survive? It also runs inside the agent's loop: a Claude
+Code **Stop hook** runs `powercut verify` and blocks the agent from finishing while
+its store still loses data. Powercut is built with **Fireworks Nexus** — the repair
+agent is Claude Code routed through the Nexus CLI to Fireworks models, and
+`powercut routes` reports which model served each turn.
 
-```
-$ powercut scan --target unsafe_json
+## Start here: a real bug in TinyDB 4.8.2
 
-POWERCUT unsafe_json · scenario orders · fixture
+TinyDB 4.8.2's `JSONStorage` rewrites its JSON file in place — seek to zero, write,
+flush, fsync, truncate. When the replacement is shorter than the previous snapshot,
+a crash after the write leaves a complete new JSON object followed by the stale tail
+of the old one, so the store no longer parses and every committed record is gone.
+The adapter drives the real upstream `JSONStorage` from the pinned PyPI wheel
+(`tinydb==4.8.2`, sha256 in `requirements.txt`); it is not a reimplementation.
+
+```text
+$ powercut scan --target tinydb --scenario shrink
+
+POWERCUT tinydb · scenario shrink · upstream-adapter
 ▸ committing the initial state
 ▸ running the operation uninterrupted
 ▸ discovering persistence boundaries
-  discovered 3 persistence boundaries · 1.9× one save
+  discovered 6 persistence boundaries · 2.0× one save
 ▸ interrupting every boundary
+      PASS     fp01-7f180722e5
+      PASS     fp02-4b06581580
+      FAIL     fp03-d62f7bc153 · 1 records lost
+      FAIL     fp04-d5972c02bf · 1 records lost
+      PASS     fp05-f9b9018386
+      PASS     fp06-95411ea005
+
+    FAIL      20261218T205343-tinydb-shrink-fb0809
+target                tinydb (upstream-adapter) · sha256 fb080947c21f
+scenario              shrink · 3 committed records → 2
+boundaries            4 pass · 2 fail   (6 tested)
+matrix                ··✗✗··  6 boundaries
+uninterrupted         round-trips
+instrumentation       1.96× one save (0.086s → 0.1686s)
+
+  fp03-d62f7bc153  crashed after write on orders.json (line 23)
+  reason  restarted application could not read its own storage
+  lost    ORD-101
+  after restart [null, null]
+  reproduce   powercut reproduce 20261218T205343-tinydb-shrink-fb0809 --point fp03-d62f7bc153
+```
+
+The same code passes when the snapshot grows (`--scenario orders`). An ordinary
+round-trip test exercises both sizes and never crashes in between. This reproduces
+the in-place-rewrite risk documented in TinyDB issue #467 at the storage layer; it
+does not claim TinyDB promises crash atomicity.
+
+A **scan** traces the target's file syscalls, discovers every persistence boundary,
+kills the process at each one, restarts it twice, and checks whether the previous or
+the new committed snapshot came back intact. The minimal `unsafe_json` fixture shows
+the same defect in three boundaries:
+
+```text
+$ powercut scan --target unsafe_json
+
+POWERCUT unsafe_json · scenario orders · fixture
+...
       FAIL     fp01-e9079d328f · 2 records lost
-      PASS     fp02-08feb2a390
-      PASS     fp03-aed594d072
-
+...
     FAIL      20261215T060218-unsafe-json-orders-abb12d
-target                unsafe_json (fixture) · sha256 abb12d311d6f
-scenario              orders · 2 committed records → 3
-boundaries            3 passed · 1 failed · 0 unsupported · 0 inconclusive
-matrix                ✗··  3 boundaries
-ordinary tests        passing
-instrumentation       1.92× one save (0.0835s → 0.1604s)
-
+...
   fp01-e9079d328f  crashed after open_trunc on orders.json (line 16)
   reason  restarted application could not read its own storage
   lost    ORD-101, ORD-102
-  after restart [null, null]
-  reproduce   powercut reproduce 20261215T060218-unsafe-json-orders-abb12d --point fp01-e9079d328f
 ```
 
-The application above passes every test its developers wrote. It still silently
-destroys two committed customer orders.
+When a scan fails, `powercut repair` hands the deterministic counterexample to a
+coding agent connected through Fireworks Nexus and re-verifies its patch from
+scratch — the agent cannot mark its own homework. The **Claude Code Stop hook**
+(`examples/claude-code/settings.json`) runs `powercut verify` when the agent tries
+to stop: it blocks with the verdict while the store still loses data, and releases
+once the store passes ([setup and behaviour](docs/claude-code-gate.md)).
+
+### The result in one paragraph
+
+On a fixed bank of 16 local-store tasks, 44 Nexus generations produced 40 usable
+modules; 2 of 40 (5%, Wilson 95% CI 1.4–16.5%) passed their round-trip test and
+still lost committed data under a crash. In the paired repair experiment there was
+**no difference in repairs**: the baseline arm repaired 1/1 and the Powercut-assisted
+arm repaired 2/2, with the same model and comparable turn budget. Powercut's value is
+the deterministic counterexample and the gate, not a better fixer. Details below.
 
 ### What Powercut is, in three lines
 
@@ -65,8 +116,8 @@ restart it, and check what a real user would see.
 ## Install
 
 ```bash
-git clone <this repo> && cd powercut
-python -m pip install -e .            # needs Python 3.11+
+git clone https://github.com/harsharajkumar-273/powercut.git && cd powercut
+python -m pip install -e ".[dev]"     # Python 3.11+; dev adds pytest, tinydb, fastapi, uvicorn
 docker info                           # the engine runs in a Linux container
 python -m powercut doctor             # checks python, docker, fixtures, Nexus
 ```
@@ -80,15 +131,23 @@ Linux, pass `--sandbox local` to skip the container.
 ```bash
 python -m pytest examples/order_desk -q         # 6 passed — an ordinary app
 python -m powercut scan --target order_desk     # the same app, one save interrupted: 2 orders lost
+python -m powercut scan --target tinydb --scenario shrink  # real TinyDB 4.8.2 defect
 python -m powercut scan --target unsafe_json    # the minimal version of that defect
 python -m powercut scan --target atomic_json    # the same test on a correct writer
-python -m powercut suite                        # every control, checked against its expectation
-python -m powercut reproduce <run-id>           # replay a recorded campaign
-python -m powercut repair <run-id>              # agent patch + independent verification
-python -m powercut benchmark --tasks 5 --turns 2
+python -m powercut suite                        # 18/18 controls, checked against expectations
+python -m powercut runs                         # list local run ids
+python -m powercut reproduce <run-id>           # replay a local campaign (use an id from `runs`)
+python -m powercut repair <run-id>              # agent patch + verification (needs `nexus login`)
+python -m powercut benchmark --tasks 5 --turns 2  # paired study (spends inference)
 python -m powercut serve                        # dashboard on 127.0.0.1:8000
 python -m powercut routes                       # which Fireworks model served each call
 ```
+
+`reproduce` works on runs in the local `.powercut/runs/` store; the curated copies
+in `evidence/` are committed snapshots, not a run store. `routes` reads the local
+event streams under `.powercut/` plus the committed development streams in
+`docs/nexus-development/`, so a fresh clone reports the development calls until you
+run `repair` or `benchmark` yourself.
 
 The dashboard opens on **The story**: one scroll from "a functional test passes" to
 "this is the boundary that loses data" to "the Nexus agent's patch, verified" — every
@@ -155,13 +214,13 @@ separately. `unsupported` and `inconclusive` never count as a pass.
 
 ## Measured results
 
-Control suite (`powercut suite`, 5 targets × 4 scenarios, 2 attempts per
+Control suite (`powercut suite`, 9 targets × 2 scenarios, 2 attempts per
 boundary). Expectations are stated in `fixtures/manifest.json` before measurement;
-18/18 campaigns matched on the current tree (20/20 on an earlier extended run).
-Rows below are the `orders`/`shrink` pair; `ledger`
-(≈30 KB, several `write(2)` calls) and `unicode` behave the same way — except that
-`unsafe_json` then fails **4 of 6** boundaries instead of 1, because a snapshot
-that large is written in several pieces and can be torn.
+18/18 campaigns matched on the current tree. Rows below include the `orders`/`shrink`
+pair and earlier extended runs; `ledger` (≈30 KB, several `write(2)` calls) and
+`unicode` behave the same way — except that `unsafe_json` then fails **4 of 6**
+boundaries instead of 1, because a snapshot that large is written in several pieces
+and can be torn.
 
 | target | scenario | boundaries | failing | verdict |
 | --- | --- | --- | --- | --- |
@@ -210,13 +269,14 @@ write this week, and the result is blunter:
 | target | boundaries | losing committed data | failure mode |
 | --- | --- | --- | --- |
 | `unsafe_json` (minimal in-place write) | 3 | 1 | storage unreadable |
-| **`dbm.dumb`** — Python's own stdlib `shelve` backend | 17 | **8–9** | 3 unreadable, 6 **return an empty store, no error** |
+| **`dbm.dumb`** — the pure-Python `dbm` backend in the stdlib (what `shelve` falls back to when no other `dbm` module is available) | 17 | **8–9** | 3 unreadable, 6 **return an empty store, no error** |
 | **TinyDB 4.8.2** — pinned PyPI wheel | 6 | **2** | stale tail, store unreadable on the shrink path |
 | `shelve` with `gdbm` | — | — | **refused**: gdbm uses a shared mmap, outside the fault model |
 
-Every store above ships in production, passes its own tests, and is used through a
-public API that says nothing about crashes. Two of them are in the Python standard
-library. In `dbm.dumb` the worst case is not an exception — it is a process that
+Apart from the minimal `unsafe_json` fixture, every store above is real shipped
+code that passes its own tests and is used through a public API that says nothing
+about crashes. `dbm.dumb` ships in the Python standard library as the last-resort
+`dbm` backend. In `dbm.dumb` the worst case is not an exception — it is a process that
 restarts cleanly and shows an **empty order book**, which is the failure mode that
 gets discovered days later in a backup.
 
@@ -317,13 +377,41 @@ not know that *this* file was truncated before the write, and it could not check
 its own claim afterwards. Powercut supplied the specific failure and refused the
 patch that did not fix it.
 
+### Gate the agent itself: Claude Code Stop hook
+
+`powercut verify` also runs inside the agent's loop. With the Stop hook in
+[`examples/claude-code/settings.json`](examples/claude-code/settings.json), a Claude
+Code agent that tries to finish while its store still loses data on a crash is
+blocked and handed the verdict (boundary, source line, lost records); it can only
+stop once the store passes, or after a small block budget with the user told it is
+unverified. Setup and behaviour: [docs/claude-code-gate.md](docs/claude-code-gate.md).
+
 ## Fireworks Nexus integration
 
-The repair agent is Claude Code routed to Fireworks models by the Nexus CLI.
-`powercut/agents/nexus.py` runs it headless and records only what the harness
-reports: the model alias (`auto`), turns, input/output tokens, `total_cost_usd`,
-`duration_api_ms`, wall time, and a redacted event stream. Nexus Auto decides the
-backend model; Powercut never guesses why and never fabricates routing.
+Nexus is the model route for every agent call in this project. The repair agent is
+Claude Code routed to Fireworks models by the Nexus CLI.
+
+Where Nexus is used in the code:
+
+- `powercut/agents/nexus.py` — the only place an agent is invoked. It checks
+  `nexus status --json` (signed in, Claude Code installed, inference host exactly
+  `api.fireworks.ai`), runs `claude -p --model auto` through that environment, and
+  records only what the harness reports: the alias (`auto`), turns, input/output
+  tokens, `total_cost_usd`, `duration_api_ms`, wall time, per-message served model
+  ids, and a redacted event stream.
+- `powercut/agents/repair.py` — `powercut repair` sends the crash counterexample to
+  that agent and re-verifies its candidate from scratch, including a held-out
+  scenario.
+- `powercut/benchmark/runner.py` — generation and both benchmark arms call the same
+  `ask()` helper, so model configuration and turn budget are identical across arms.
+- `powercut/agents/routing.py` — `powercut routes` replays the saved event streams to
+  report which Fireworks model served each message.
+- `scripts/nexus_dev.py` — the development harness used for the agent-written changes
+  recorded in [docs/nexus-development.md](docs/nexus-development.md).
+
+Nexus Auto decides the backend model; Powercut never guesses why and never fabricates
+routing. Per-call evidence (`agent.json` and `agent-events.jsonl`) is committed under
+`evidence/runs/*/repair/iteration-*/`.
 
 ### Which model actually ran
 
@@ -331,19 +419,23 @@ backend model; Powercut never guesses why and never fabricates routing.
 `count: 1`; asking the CLI for a specific id answers "isn't in this account's model
 list"), but the gateway names the backend model on every assistant message, so
 routing is *observable* even when it is not *selectable*. Powercut records those ids
-per message, and `scripts/routing_report.py` replays every saved event stream to
-report them -- no inference, no guessing:
+per message, and `scripts/routing_report.py` / `powercut routes` replay the saved
+event streams to report them -- no inference, no guessing:
 
 | served model | share of messages | calls | cost (apportioned) |
 | --- | --- | --- | --- |
-| `deepseek-v4p1-flash-1017-ultrafast` | 64.9% | 49 | $9.19 |
-| `glm-5p3` | 29.8% | 27 | $2.43 |
-| `deepseek-v4p1-flash-1214-ultrafast` | 5.2% | 7 | $0.33 |
+| `deepseek-v4p1-flash-1017-ultrafast` | 62.2% | 49 | $9.19 |
+| `glm-5p3` | 32.8% | 28 | $3.33 |
+| `deepseek-v4p1-flash-1214-ultrafast` | 5.0% | 7 | $0.33 |
 
-81 recorded calls, 128 turns, $11.95 total, one task served by three different
+82 recorded calls, 259 messages, $12.86 total, one task served by three different
 models. Cost is apportioned by message share and marked as such, because the
 harness reports cost per requested alias rather than per served model. Nothing here
-explains *why* Auto chose a model.
+explains *why* Auto chose a model. This is the `powercut routes` output on the build
+machine, which reads the event streams in the git-ignored `.powercut/` store plus the
+two committed development streams in `docs/nexus-development/`; a fresh clone reports
+only the committed development calls (2 calls, 28 messages) until it runs its own
+repair or benchmark.
 
 Which parts of this repository the agent wrote, with the prompts and diffs, is in
 [docs/nexus-development.md](docs/nexus-development.md).
@@ -394,9 +486,11 @@ powercut/
   benchmark/    paired baseline vs Powercut study, task bank
   api/          FastAPI + SSE for the dashboard
   cli.py        scan · verify · suite · reproduce · report · runs · routes · repair · benchmark · serve
-examples/       a small app (order desk) whose own tests pass and whose store does not
+  stop_gate.py  Claude Code Stop hook: blocks the agent until `powercut verify` passes
+examples/       a small app (order desk) whose own tests pass and whose store does not;
+                examples/claude-code/settings.json is the Stop hook snippet
 fixtures/       unsafe/atomic/SQLite/TinyDB controls + manifest with expectations
-tests/          oracle, workspace, agents, CLI, tracer, end-to-end engine
+tests/          oracle, workspace, agents, CLI, tracer, end-to-end engine, stop hook
 frontend/       React + TypeScript dashboard
 docs/           fault model, reproduction, benchmark methodology, Nexus, limitations,
                 and nexus-development.md -- what the agent wrote, with evidence

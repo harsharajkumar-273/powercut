@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "POWERCUT_TARGET=store.py python3 -m powercut.stop_gate --sandbox auto",
+            "timeout": 600
+          }
+        ]
+      }
+    ]
+  }
+}
