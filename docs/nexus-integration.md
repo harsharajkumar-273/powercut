@@ -146,6 +146,26 @@ boundaries.
 - exit code 0 only if a candidate is verified on both scenarios. Otherwise the
   original failure stands and is reported as standing.
 
+### Several candidates per iteration
+
+`--candidates N` (default 1) asks for N patches **in parallel** at the start of
+each iteration and divides the remaining budget between them. Candidates are
+verified one at a time in request order; the first that passes the public and the
+held-out scenario is accepted and the rest of the batch is not verified. A
+candidate is never accepted on a vote or a majority — every patch is judged from
+scratch by the same verifier. With `N > 1` the artifacts live under
+`<run>/repair/iteration-<N>/candidate-<K>/`, and the accepted candidate is also
+copied to `<run>/repair/iteration-<N>/` so existing readers find it; with
+`N = 1` the layout is unchanged.
+
+Why it exists: when inference is fast, buying several independent patches in one
+round trip costs a few seconds more than one and gives the verifier several
+chances to see a correct patch in the first iteration. It is the only place the
+loop is parallel; the verifier stays sequential and deterministic. The unit tests
+in `tests/test_repair.py` cover concurrency, shared budgeting, first-pass-wins
+ordering, artifact layout, and the default single-candidate behaviour; the real
+Nexus run is the same command with `--candidates 3`.
+
 Recorded run: the unsafe writer was repaired in 2 iterations for $0.100 of
 inference, with the second candidate passing the public and the held-out scenario
 and the first one rejected. The evidence is

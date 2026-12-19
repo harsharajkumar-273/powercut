@@ -133,7 +133,9 @@ POWERCUT unsafe_json · scenario orders · fixture
 
 When a scan fails, `powercut repair` hands the deterministic counterexample to a
 coding agent connected through Fireworks Nexus and re-verifies its patch from
-scratch — the agent cannot mark its own homework. The **Claude Code Stop hook**
+scratch — the agent cannot mark its own homework. `--candidates N` asks for N
+patches in parallel per iteration and keeps the first that passes both the public
+and the held-out scenario ([detail](docs/nexus-integration.md)). The **Claude Code Stop hook**
 (`examples/claude-code/settings.json`) runs `powercut verify` when the agent tries
 to stop: it blocks with the verdict while the store still loses data, and releases
 once the store passes ([setup and behaviour](docs/claude-code-gate.md)).
