@@ -113,13 +113,13 @@ export function Overview({
                         <span className="num font-mono text-[11.5px] group-hover:text-accent">
                           {runStamp(run.run_id)}
                         </span>
-                        <span className="font-mono text-[10px] text-ink-faint">{runSuffix(run.run_id)}</span>
+                        <span className="font-mono text-[11px] text-ink-faint">{runSuffix(run.run_id)}</span>
                       </a>
                     </td>
                     <td className="px-3 py-2">
                       <div className="flex flex-col gap-[2px]">
                         <span className="text-ink">{run.target}</span>
-                        <span className="text-[10.5px] text-ink-faint">{run.kind}</span>
+                        <span className="text-[11px] text-ink-faint">{run.kind}</span>
                       </div>
                     </td>
                     <td className="px-3 py-2 text-ink-soft">{run.scenario}</td>
@@ -139,7 +139,7 @@ export function Overview({
                     <td className="px-3 py-2 text-right">
                       <a
                         href={href('run', run.run_id)}
-                        className="inline-flex items-center rounded border border-line bg-surface px-1.5 py-[2px] text-[10.5px] text-ink-soft opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+                        className="inline-flex items-center rounded border border-line bg-surface px-1.5 py-[2px] text-[11px] text-ink-soft opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
                       >
                         open
                       </a>
@@ -162,8 +162,8 @@ export function Overview({
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <span className="font-mono text-[12px] text-ink">{target.name}</span>
                     <span className="flex items-center gap-2">
-                      <span className="text-[10.5px] text-ink-faint">expected {expectLabel(target.expect)}</span>
-                      <span className="num text-[10.5px] text-ink-faint">{runCount} runs</span>
+                      <span className="text-[11px] text-ink-faint">expected {expectLabel(target.expect)}</span>
+                      <span className="num text-[11px] text-ink-faint">{runCount} runs</span>
                     </span>
                   </div>
                   <p className="text-[11px] leading-relaxed text-ink-soft">{target.label} — {target.why}</p>
@@ -181,19 +181,19 @@ export function Overview({
                 <span className="flex items-center gap-1.5 text-[12px] text-ink">
                   <StatusPill status={health.sandbox.docker.ok ? 'pass' : 'fail'} /> Docker
                 </span>
-                <span className="truncate font-mono text-[10.5px] text-ink-faint">{health.sandbox.docker.detail}</span>
+                <span className="truncate font-mono text-[11px] text-ink-faint">{health.sandbox.docker.detail}</span>
               </div>
               <div className="flex items-center justify-between gap-2">
                 <span className="flex items-center gap-1.5 text-[12px] text-ink">
                   <StatusPill status={health.sandbox.local.ok ? 'pass' : 'unsupported'} /> Local tracing
                 </span>
-                <span className="truncate font-mono text-[10.5px] text-ink-faint">{health.sandbox.local.detail}</span>
+                <span className="truncate font-mono text-[11px] text-ink-faint">{health.sandbox.local.detail}</span>
               </div>
               <div className="flex items-center justify-between gap-2">
                 <span className="flex items-center gap-1.5 text-[12px] text-ink">
                   <StatusPill status={health.nexus.ok ? 'pass' : 'fail'} /> Nexus
                 </span>
-                <span className="truncate font-mono text-[10.5px] text-ink-faint">{health.nexus.detail}</span>
+                <span className="truncate font-mono text-[11px] text-ink-faint">{health.nexus.detail}</span>
               </div>
               <div className="mt-1 grid grid-cols-2 gap-3 border-t border-line/70 pt-2.5">
                 <div>
@@ -207,7 +207,7 @@ export function Overview({
               </div>
               <div className="flex items-center justify-between gap-2 border-t border-line/70 pt-2">
                 <span className="label">Latest source sha</span>
-                <span className="font-mono text-[10.5px] text-ink-soft">{shortSha(runs[0]?.source_sha256)}</span>
+                <span className="font-mono text-[11px] text-ink-soft">{shortSha(runs[0]?.source_sha256)}</span>
               </div>
             </div>
           ) : (

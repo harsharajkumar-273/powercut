@@ -56,6 +56,7 @@ export function useApi<T>(path: string | null, fetcher?: () => Promise<T>) {
   const [loading, setLoading] = useState<boolean>(path !== null || Boolean(fetcher))
   const [nonce, setNonce] = useState(0)
   const alive = useRef(true)
+  const lastPath = useRef(path)
 
   useEffect(() => {
     alive.current = true
@@ -68,6 +69,12 @@ export function useApi<T>(path: string | null, fetcher?: () => Promise<T>) {
     if (path === null && !fetcher) {
       setLoading(false)
       return
+    }
+    // Switching to a different resource must not show the previous resource's data
+    // while the new request is in flight; a manual reload keeps it to avoid a flash.
+    if (lastPath.current !== path) {
+      lastPath.current = path
+      setData(null)
     }
     let cancelled = false
     setLoading(true)

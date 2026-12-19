@@ -68,14 +68,14 @@ function CheckRow({ name, check }: { name: string; check: CheckRecord }) {
         <dl className="mt-1.5 flex flex-col gap-[3px]">
           {details.map((detail) => (
             <div key={detail.label} className="grid grid-cols-[128px_1fr] gap-2">
-              <dt className="text-[10.5px] uppercase tracking-[0.06em] text-ink-faint">{detail.label}</dt>
+              <dt className="text-[11px] uppercase tracking-[0.06em] text-ink-faint">{detail.label}</dt>
               <dd className="num break-words font-mono text-[11px] text-ink-soft">{detail.value}</dd>
             </div>
           ))}
         </dl>
       ) : null}
       {check.errors?.length ? (
-        <pre className="mt-1.5 max-h-32 overflow-auto rounded border border-line bg-raised/50 p-2 font-mono text-[10.5px] leading-relaxed text-fail">
+        <pre className="mt-1.5 max-h-32 overflow-auto rounded border border-line bg-raised/50 p-2 font-mono text-[11px] leading-relaxed text-fail">
           {check.errors.join('\n\n')}
         </pre>
       ) : null}
@@ -155,7 +155,7 @@ export function RunDetail({
           </Verdict>
           {report.meta?.reproduce ? (
             <div className="flex items-center gap-2">
-              <code className="rounded border border-line bg-raised px-2 py-1 font-mono text-[10.5px] text-ink-soft">
+              <code className="rounded border border-line bg-raised px-2 py-1 font-mono text-[11px] text-ink-soft">
                 {report.meta.reproduce}
               </code>
               <CopyButton value={report.meta.reproduce} />
@@ -173,12 +173,12 @@ export function RunDetail({
           <Stat label="Recorded" value={recordedAt(report.meta?.created_at)} />
         </div>
         {view.countsFromSummary ? (
-          <p className="mt-2 text-[10.5px] leading-relaxed text-ink-faint">
+          <p className="mt-2 text-[11px] leading-relaxed text-ink-faint">
             Counts are the statuses Powercut aggregated for this campaign: one per tested boundary plus the
             acknowledged and coverage contract checks ({tested} tested boundaries, {failures.length} failing).
           </p>
         ) : (
-          <p className="mt-2 text-[10.5px] leading-relaxed text-warn">
+          <p className="mt-2 text-[11px] leading-relaxed text-warn">
             No campaign summary was recorded for this run ({report.status}), so these counts are per tested
             boundary only.
           </p>
@@ -293,7 +293,7 @@ export function RunDetail({
                     key={`${recordKey(state)}-${index}`}
                     className="flex items-start gap-2 rounded border border-line bg-raised/40 px-2 py-1.5"
                   >
-                    <span className="num mt-[1px] text-[10px] text-ink-faint">{index + 1}</span>
+                    <span className="num mt-[1px] text-[11px] text-ink-faint">{index + 1}</span>
                     <span className="num font-mono text-[11px] leading-relaxed text-ink-soft">
                       {JSON.stringify(state)}
                     </span>

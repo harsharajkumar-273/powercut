@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { Component, useState, type ReactNode } from 'react'
 import { IconCopy } from './Icons'
 
 export function Panel({
@@ -93,7 +93,7 @@ export function Stat({
         </span>
         {unit ? <span className="num text-[11px] text-ink-faint">{unit}</span> : null}
       </span>
-      {hint ? <span className="text-[10.5px] leading-tight text-ink-faint">{hint}</span> : null}
+      {hint ? <span className="text-[11px] leading-tight text-ink-faint">{hint}</span> : null}
     </div>
   )
 }
@@ -124,6 +124,37 @@ export function ErrorBox({ children }: { children: ReactNode }) {
   )
 }
 
+/** Catches a render error in one view so the shell and navigation stay usable. */
+export class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
+  state: { error: Error | null } = { error: null }
+
+  static getDerivedStateFromError(error: Error) {
+    return { error }
+  }
+
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="flex flex-col gap-3">
+          <Empty title="This view failed to render">
+            <span className="font-mono text-[11.5px]">{this.state.error.message}</span>
+          </Empty>
+          <div>
+            <button
+              type="button"
+              onClick={() => this.setState({ error: null })}
+              className="rounded-md border border-line bg-surface px-2.5 py-1 text-[11.5px] text-ink-soft transition-colors hover:border-line-strong hover:text-ink"
+            >
+              Try again
+            </button>
+          </div>
+        </div>
+      )
+    }
+    return this.props.children
+  }
+}
+
 export function CopyButton({ value, label = 'Copy' }: { value: string; label?: string }) {
   const [done, setDone] = useState(false)
   return (
@@ -147,7 +178,7 @@ export function Tag({ children, title }: { children: ReactNode; title?: string }
   return (
     <span
       title={title}
-      className="inline-flex items-center rounded border border-line bg-raised px-1.5 py-[1px] font-mono text-[10.5px] text-ink-soft"
+      className="inline-flex items-center rounded border border-line bg-raised px-1.5 py-[1px] font-mono text-[11px] text-ink-soft"
     >
       {children}
     </span>
