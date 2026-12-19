@@ -420,6 +420,9 @@ def build_parser() -> argparse.ArgumentParser:
     repair = sub.add_parser("repair", help="let the Nexus agent repair a failing run")
     repair.add_argument("run_id")
     repair.add_argument("--iterations", type=int, default=2)
+    repair.add_argument("--candidates", type=int, default=1,
+                        help="patches requested in parallel per iteration; verified in "
+                             "order, the first that passes public and held-out is kept")
     repair.add_argument("--max-usd", type=float, default=1.50)
     repair.add_argument("--mode", default="oneshot", choices=["oneshot", "tools"])
     repair.add_argument("--sandbox", default="auto", choices=["auto", "docker", "local"])
